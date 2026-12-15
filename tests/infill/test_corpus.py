@@ -1,11 +1,27 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
 
-from src.infill.corpus import Windows, conceal
+from src.infill.corpus import EARLY, Windows, conceal, early
 
 
 class CorpusTest(unittest.TestCase):
+    def test_transcripts_exclude_cipher_solutions_and_other_documents(self):
+        with TemporaryDirectory() as root:
+            path = Path(root)
+            for n, name in enumerate(EARLY):
+                (path / name).write_bytes(b"t" * (n + 1) + b"!")
+            for name in ("1969-11-08-340-cipher-solution.txt",
+                         "1969-11-08-340-cipher-solution-corrected.txt",
+                         "1969-12-31-other.txt", "1970-04-20-my-name-is.txt"):
+                (path / name).write_bytes(b"ANSWER")
+            self.assertEqual(list(early(path)), [b"T" * (n + 1) for n in range(7)])
+            (path / EARLY[3]).unlink()
+            with self.assertRaises(FileNotFoundError):
+                list(early(path))
+
     def test_draw_respects_document_boundaries(self):
         documents = [b"A" * 33, b"X", b"B" * 34, b"Z" * 32]
         batch = Windows.of(documents).get(np.arange(6))

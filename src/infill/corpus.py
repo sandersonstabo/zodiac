@@ -8,6 +8,25 @@ def letters(text):
     return bytes(c for c in text.upper() if 65 <= c <= 90)
 
 
+EARLY = (
+    "1969-07-31-letter-sf-examiner.txt",
+    "1969-07-31-letter-vallejo-times-herald.txt",
+    "1969-07-31-letter.txt",
+    "1969-08-04-examiner.txt",
+    "1969-10-13-examiner.txt",
+    "1969-11-09-chronicle.txt",
+    "1969-12-20-melvin.txt",
+)
+
+
+def early(path):
+    for filename in EARLY:
+        word = letters((path / filename).read_bytes())
+        if not word:
+            raise ValueError(f"Empty transcript {filename}")
+        yield word
+
+
 def brown(path, held):
     for i, row in enumerate((path / "cats.txt").read_bytes().splitlines(), 1):
         if (i % 5 == 0) != held:

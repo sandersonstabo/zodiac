@@ -1,5 +1,7 @@
 # How much do RADIANS and INCHES narrow Z13?
 
+**Correction in progress.** Disregard all writer-weighted figures in this version. The input loader previously included two Z340 answer files. Results are being regenerated from the seven letter transcripts alone.
+
 Under [ordinary substitution](clues.md), every Z13 key has room for both words in either order. Under the [shared cycling rule](rotations.md), 23,023,311,208 of the 128,970,316,800 eligible Z13 texts admit both words somewhere in Z32. Allowing two spelling changes in the unit words raises that fraction from **17.85% to 70.11%**. These measures give each distinct Z13 text the same weight. They say nothing about how often someone would write it.
 
 This is a follow-up to the [language search](exhaustive.md). The [plan](unit-plan.md) describes how earlier results influenced the test. The two words come from the [July postscript](https://www.zodiackiller.com/LL5HR.html). Testing literal words and testing an interpretation of the subject are different questions.

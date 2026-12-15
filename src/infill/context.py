@@ -5,7 +5,7 @@ import subprocess
 
 import numpy as np
 
-from .corpus import books, brown, letters
+from .corpus import books, brown, early, letters
 
 
 def accumulate(program, documents, output):
@@ -33,8 +33,7 @@ def solution(source):
 def prepare(program, inputs, output):
     accumulate(program, books(inputs / "general.txt", False), output / "books.freq")
     accumulate(program, brown(inputs / "brown", False), output / "brown.freq")
-    writer = (letters(f.read_bytes()) for f in sorted((inputs / "letters").glob("1969-*.txt")))
-    accumulate(program, writer, output / "author.freq")
+    accumulate(program, early(inputs / "letters"), output / "author.freq")
     for name in ("z408", "z340"):
         accumulate(program, [solution(name)], output / f"{name}.freq")
 

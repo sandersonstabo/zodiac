@@ -1,5 +1,7 @@
 # Can a language score identify Z13?
 
+**Correction in progress.** Disregard all writer-weighted figures in this version. The input loader previously included two Z340 answer files. Results are being regenerated from the seven letter transcripts alone.
+
 **Even the exact highest score is unstable.** A five-letter model with the context from MY NAME IS picks SOUGHTHEHOUSE under two flexible key rules. It cannot produce that winner under either historical capacity profile. The most persuasive-looking split, SOUGHT THE HOUSE, would require a second T. With the two unit words in Z32, the same reading needs at least [three further letter changes](units.md) under perfect cycles. There is no independent evidence for this reading.
 
 The [initial comparison](exhaustive-plan.md) fixed two old capacity profiles before the target searches. The [follow-up](flexible-plan.md) dropped the old capacities and added the preceding four letters where available. All scores allow any sequence of letters. A possible spelling error is scored in its literal form without a dictionary rejection.
