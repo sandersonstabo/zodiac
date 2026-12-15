@@ -69,6 +69,12 @@ struct Hits {
     uint32_t first = absent, second = absent, near = absent;
 };
 
+struct Difference {
+    size_t position;
+    char letter;
+    Weight weight;
+};
+
 class Index {
     std::vector<Form> forms;
     std::vector<Weight> totals;
@@ -124,6 +130,29 @@ public:
     Weight count(uint32_t rank) const { return rank == absent ? 0 : forms[rank].count; }
     Weight heaviest(size_t limit) const { return totals.at(std::min(limit,forms.size())); }
     size_t size() const { return forms.size(); }
+
+    std::vector<Difference> neighbors(std::string_view key) const {
+        if (key.size() != length || !std::ranges::all_of(key,capital))
+            throw std::invalid_argument("Expected complete word");
+        std::vector<Difference> ways;
+        for (size_t block = 0; block < chunks; ++block) {
+            uint64_t exact = ~uint64_t(0);
+            if (block+1 == chunks && size()%64) exact = (uint64_t(1) << (size()%64))-1;
+            uint64_t either = exact;
+            for (size_t j = 0; j < length && either; ++j) {
+                uint64_t same = bits[slot(j,key[j])+block];
+                either = (either & same) | exact;
+                exact &= same;
+            }
+            for (uint64_t ids = either & ~exact; ids; ids &= ids-1) {
+                auto const& item = forms[block*64+std::countr_zero(ids)];
+                size_t pos = 0;
+                while (key[pos] == item.text[pos]) ++pos;
+                ways.push_back({pos,item.text[pos],item.count});
+            }
+        }
+        return ways;
+    }
 
     Hits lookup(std::string_view key) const {
         if (key.size() != length || length > maximum) throw std::invalid_argument("Wrong length");

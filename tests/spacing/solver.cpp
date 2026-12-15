@@ -1,4 +1,4 @@
-#include "../../src/spacing/solver.hpp"
+#include "../../src/spacing/changes.hpp"
 #include <cassert>
 #include <map>
 
@@ -90,10 +90,22 @@ void marginalization() {
     Frequencies words{{"A",2},{"B",4},{"AB",5},{"BAA",1},{"AABBA",3},{"BBABBABA",1}};
     Corpus corpus(words,{1,2,3,4});
     Store store(corpus);
+    Editor editor(corpus);
     for (size_t n = 1; n <= 4; ++n) {
         Strings complete;
         sequences(words,n,"","",1,corpus.tokens,complete);
         auto probabilities = spellings(complete);
+        for (auto const& [source,groups] : complete) {
+            auto edits = editor.revise(source);
+            for (size_t i = 0; i < source.size(); ++i) {
+                auto other = source;
+                for (char c = 'A'; c <= 'Z'; ++c) {
+                    other[i] = c;
+                    Weight expected = c == source[i] ? 0 : probabilities.at(other).first;
+                    assert(edits.ways[i][c-'A'] == expected);
+                }
+            }
+        }
         Weight all = 0;
         for (auto const& [key,f] : probabilities) all += f.first;
         assert(all == corpus.characters*power(corpus.tokens,n-1));
