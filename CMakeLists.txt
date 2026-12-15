@@ -18,9 +18,9 @@ target_include_directories(exact INTERFACE "${GMP_INCLUDE}" "${GMPXX_INCLUDE}")
 
 option(NATIVE "Enable SIMD instructions supported on this machine" ON)
 
-foreach(name IN ITEMS scan joint layout rotation evidence inventory reverse short reorder tolerance reading validation coupling history shape packing passages)
+foreach(name IN ITEMS scan joint layout rotation evidence inventory reverse short reorder tolerance reading validation coupling history shape packing passages quotation)
     add_executable(${name} src/${name}.cpp)
-    if(OpenMP_CXX_FOUND AND name MATCHES "^(validation|coupling|passages)$")
+    if(OpenMP_CXX_FOUND AND name MATCHES "^(validation|coupling|passages|quotation)$")
         target_link_libraries(${name} PRIVATE OpenMP::OpenMP_CXX)
     endif()
     if(name MATCHES "^(rotation|reverse|reorder|tolerance)$")
