@@ -95,6 +95,7 @@ example : Zodiac.Capacities.Support := Zodiac.Capacities.support
 
 example : Zodiac.Placement.Census := Zodiac.Placement.census
 example : Zodiac.Placement.Both := Zodiac.Placement.both
+example : Zodiac.Placement.Leaders := Zodiac.Placement.checked
 
 run_cmd do
   let env ← getEnv
