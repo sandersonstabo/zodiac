@@ -101,3 +101,5 @@ import Zodiac.Grid.Control
 import Zodiac.Appearances.Inversion
 
 import Zodiac.Narrow.Count
+
+import Zodiac.Mixture.Failure

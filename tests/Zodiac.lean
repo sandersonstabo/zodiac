@@ -177,6 +177,10 @@ example : Zodiac.Appearances.Both := Zodiac.Appearances.both
 example : Zodiac.Narrow.Exact := Zodiac.Narrow.exactRows
 example : Zodiac.Narrow.Count := Zodiac.Narrow.count
 
+example : Zodiac.Mixture.Bayes := Zodiac.Mixture.bayes
+example : Zodiac.Mixture.Retention := Zodiac.Mixture.retention
+example : Zodiac.Mixture.Failure := Zodiac.Mixture.failure
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
