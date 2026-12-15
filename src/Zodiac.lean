@@ -69,3 +69,5 @@ import Zodiac.Partial.Criterion
 import Zodiac.Partial.Deletions
 
 import Zodiac.Framed.Census
+
+import Zodiac.Framed.Initial

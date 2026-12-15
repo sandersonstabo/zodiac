@@ -57,4 +57,11 @@ def Classification : Prop :=
     (FitsAt w 1 14 ↔ Base w ∧ Early w) ∧
     ¬Possible w 0
 
+def Beginning (w : Reading) (a : Char) :=
+  ∃ f : Key Char, Carries f w ∧ Matches f (tail 14).tail ∧ f (z32.getD 14 ' ') = a
+
+def InitialLetters : Prop :=
+  ∀ w, inputs w ⊆ alphabet → ∀ a, Beginning w a ↔
+    Base w ∧ Early w ∧ a ∈ alphabet ∧ a ≠ 'D' ∧ a ≠ 'I' ∧ a ≠ w.n
+
 end Zodiac.Framed

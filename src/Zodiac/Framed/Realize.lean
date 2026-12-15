@@ -55,9 +55,9 @@ theorem realize {w : Reading} {t : Plan} (cap : inputs w ⊆ alphabet)
   · rw [material,List.length_append]
     exact size
 
-theorem carried {w : Reading} {t : Plan} (cap : inputs w ⊆ alphabet)
-    (ok : Base w) (use : Applies w t) : FitsAt w (price t) (offset t) := by
-  obtain ⟨f,valid,right,rest⟩ := realize cap ok use
+theorem carries {w : Reading} {t : Plan} {f : Key Char} (cap : inputs w ⊆ alphabet)
+    (valid : Cycling f) (right : Matches f (material w t))
+    (rest : ∀ c, c ∉ signs (material w t) → f c ∈ alphabet) : Carries f w := by
   have known (p : Mark) (hp : p ∈ marks w) := right p (List.mem_append_left _ hp)
   have required (p : Mark) (hp : p ∈ guide t) := right p (List.mem_append_right _ hp)
   have zero : f '0' = ' ' := required ('0',' ') (by simp [guide])
@@ -75,7 +75,7 @@ theorem carried {w : Reading} {t : Plan} (cap : inputs w ⊆ alphabet)
       · exact cap (show a ∈ values (marks w) from value_iff.mpr ⟨c,oldMark⟩)
       · exact (layout _ (plan_mem t)).2.2.2 (c,a) newMark h0 hO
     · exact rest c seen
-  refine ⟨f,⟨valid,?_,caps,frameOK,?_⟩,affordable right use⟩
+  refine ⟨valid,?_,caps,frameOK,?_⟩
   · intro c hc
     by_cases h0 : c = '0'
     · subst c
@@ -93,5 +93,10 @@ theorem carried {w : Reading} {t : Plan} (cap : inputs w ⊆ alphabet)
     have k : f 'K' = w.k := known ('K',w.k) (by simp [marks])
     rw [ten]
     simp [word,hd,hi,ha,e,n,z,k]
+
+theorem carried {w : Reading} {t : Plan} (cap : inputs w ⊆ alphabet)
+    (ok : Base w) (use : Applies w t) : FitsAt w (price t) (offset t) := by
+  obtain ⟨f,valid,right,rest⟩ := realize cap ok use
+  exact ⟨f,carries cap valid right rest,affordable right use⟩
 
 end Zodiac.Framed

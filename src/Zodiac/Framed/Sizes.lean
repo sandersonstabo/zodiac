@@ -16,4 +16,8 @@ def Census : Prop :=
   Counting.Size (ForWord (fun w => Possible w 1)) 271247 ∧
   Counting.Size (ForWord (fun w => Possible w 2 ∧ ¬Possible w 1)) 44378
 
+def InitialCount : Prop :=
+  ∀ w, inputs w ⊆ alphabet → Base w → Early w →
+    Counting.Size (Beginning w) (if w.n = 'I' then 24 else 23)
+
 end Zodiac.Framed

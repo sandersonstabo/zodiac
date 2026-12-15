@@ -58,6 +58,12 @@ The gap maps the hook, A and M to A, D and I respectively. Thus the ten-letter t
 
 The middle column checks that the short text is compatible with cycles before adding the word clues and separately that the three pins match. It does not require that RADIANS fits the cycles. The apparent plateau at 375 reflects the spelling lists. The theorem rules out a general plateau.
 
+## Checking the forced spelling change
+
+For every one of the 270,625 early cases, hold NCHES at 16–20. [InitialLetters and InitialCount](../src/Zodiac/Framed/Initial.lean) prove that the first letter at position 15 can be **any uppercase letter except D, I and q**. There are 24 choices when q is I and 23 otherwise. In particular A and E always work. As historical comparisons, [one correction hypothesis](../data/solutions/edits.tsv) for Z408 reads ANAMAL as ANIMAL. Another reads E NOW in Z340 as I NOW. The letters might have changed during writing, encoding or transcription. Neither example alone establishes a word-initial spelling habit.
+
+Even restricting a six-letter spelling to ANCHES or ENCHES therefore retains every early reading. The [August 1969 transcription](https://raw.githubusercontent.com/doranchak/zodiac-killer-ciphers/64e8da01dec711d432cc0129dcd6e8a2bf72cf88/docs/letters/1969-08-04-examiner.txt) and [July 1970 transcription](https://raw.githubusercontent.com/doranchak/zodiac-killer-ciphers/64e8da01dec711d432cc0129dcd6e8a2bf72cf88/docs/letters/1970-07-26-chronicle.txt) both have the standard spelling. There is no direct precedent in this sample for the proposed change.
+
 ## Reproduction
 
 Use the [birth-name mirror](https://github.com/jsvine/babynames/blob/34f0fa95669f3806f43e540470a7b628906af950/data/name-counts.csv), [2010 census surname distribution](https://www.census.gov/topics/population/genealogy/data/2010_surnames.html) and [1990 surname list](https://www2.census.gov/topics/genealogy/1990surnames/dist.all.last) with the [name pool rules](names.md). Keep each four-letter spelling, ignoring sex, across 1900–1955 inclusive. In build/inputs/population, use births.csv for name-counts.csv, surnames.csv for Names_2010Census.csv decoded from the ZIP, and old.txt for dist.all.last.

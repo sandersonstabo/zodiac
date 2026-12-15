@@ -111,6 +111,9 @@ example : Zodiac.Framed.Classification := Zodiac.Framed.classification
 example : Zodiac.Framed.ExceptionalStart := Zodiac.Framed.exceptionalStart
 example : Zodiac.Framed.Census := Zodiac.Framed.census
 
+example : Zodiac.Framed.InitialLetters := Zodiac.Framed.initialLetters
+example : Zodiac.Framed.InitialCount := Zodiac.Framed.initialCount
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
