@@ -71,6 +71,12 @@ The [completion study](completion.md) proves the exact number of complete upperc
 
 [Placement](../src/Zodiac/Placement/Statements.lean) proves both exact counts of universally available positions and the resulting extension of every Z13 key under ordinary substitution. The [postscript study](clues.md) gives the distinction between movable and fixed words.
 
+[Partial assignments](../src/Zodiac/Partial/Statements.lean) characterize when a consistent distinct-sign assignment covering the short cipher with at most 23 bindings extends to a complete rotating key. Deleting up to k observations is equivalent to matching a subsequence of the required length, even if the observations repeat. [Costs](../src/Zodiac/Placement/Costs.lean) specifies 14 readings. [Leaders](../src/Zodiac/Placement/Leaders.lean) proves the exact minimum number of unit-letter errors in each direction by combining lower bounds with constructive witnesses. The [unit study](units.md) separates those proofs from counts over the entire candidate space.
+
+## A separator interpretation
+
+[Separators](../src/Zodiac/Separators/Statements.lean) treats the circled signs as three spaces. Under the [framed hypothesis](separators.md), the seven signs between the two Os carry RADIANS. [Framed](../src/Zodiac/Framed/Statements.lean) classifies the room for INCHES for every resulting short reading, counts each cost class, and identifies the possible replacement letters for its initial I. The premise that the spaces and frame were intentional remains a hypothesis.
+
 ## Counts by letter capacity
 
 [Intersection, Census and Support](../src/Zodiac/Capacities/Statements.lean) count distinct Z13 readings under the two solved key profiles, separately and together. [The inventory study](inventory.md) distinguishes the proved Z13 capacity tests from the additional construction of a full key with the same capacities.
@@ -78,6 +84,8 @@ The [completion study](completion.md) proves the exact number of complete upperc
 ## Bounds on language searches
 
 [Global and MissingMass](../src/Zodiac/Search/Statements.lean) give sufficient conditions for a search to certify a winner and a bound on the number of unseen competitors. They apply to exact arithmetic under the stated probability assumptions. The measured floating-point scores and the trained language model remain empirical.
+
+[Components](../src/Zodiac/Components/Statements.lean) proves rules for summing independent local costs and retaining enough distinct alternatives under products, unions and a shared Boolean requirement. [Threshold and ExactBelow](../src/Zodiac/Components/Covers.lean) explain which rankings can be recovered from a truncated list. The [search comparison](components.md) evaluates the finite implementation independently.
 
 ## Rechecking the work
 
