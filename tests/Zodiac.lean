@@ -136,6 +136,10 @@ example : Zodiac.Interior.Four := Zodiac.Interior.four
 example : Zodiac.Interior.Characterization := Zodiac.Interior.characterization
 example : Zodiac.Interior.Adjacent := Zodiac.Interior.adjacent
 
+example : Zodiac.Interior.Predecessor := Zodiac.Interior.predecessor
+example : Zodiac.Interior.Restrictions := Zodiac.Interior.restrictions
+example : Zodiac.Interior.Minimal := Zodiac.Interior.minimal
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
