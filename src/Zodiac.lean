@@ -26,3 +26,4 @@ import Zodiac.Lapses.Other
 import Zodiac.Lapses.Floor
 import Zodiac.Lapses.Frontier
 import Zodiac.Lapses.Majority
+import Zodiac.Lapses.Forecast
