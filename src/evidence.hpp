@@ -3,7 +3,6 @@
 #include "rotation.hpp"
 #include "solution.hpp"
 #include <optional>
-#include <ranges>
 
 struct Transition {
     unsigned char from, to;
@@ -79,16 +78,5 @@ struct Observation {
             if (!signs.empty() && std::cmp_less(signs.size(), capacity[i])) signs += char(1);
         }
         return full.exceptions();
-    }
-
-    bool balanced(std::string_view cipher) const {
-        std::array<unsigned, 128> counts{};
-        for (unsigned char sign : cipher) ++counts[sign];
-        for (auto const& cycle : cycles) {
-            if (cycle.signs.size() <= 1) continue;
-            auto [low, high] = std::ranges::minmax(cycle.signs | std::views::transform([&](unsigned char c) { return counts[c]; }));
-            if (high - low > 1) return false;
-        }
-        return true;
     }
 };

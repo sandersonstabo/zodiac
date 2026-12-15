@@ -48,5 +48,5 @@ int main() {
     repeated.read("AAACCC", "EEETTT");
     repeated.read("BD", "ET");
     assert(repeated.exceptions() == 3);
-    assert(!repeated.balanced("AAACCC"));
+    assert(!balanced_counts(repeated.cycles[4].signs, "AAACCC"));
 }

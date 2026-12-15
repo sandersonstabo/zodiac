@@ -15,7 +15,7 @@ struct Summary {
                 return cycle.signs.size() <= 1 || compatible(cycle.signs, x, y, rule);
             });
         };
-        balanced += observed.balanced(x) && observed.balanced(y);
+        balanced += fits(Rule::Reordered);
         independent += fits(Rule::SeparatePools);
         separate_orders += fits(Rule::SeparateOrders);
         auto exceptions = observed.exceptions();

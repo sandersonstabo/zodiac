@@ -75,10 +75,21 @@ inline std::string subset(std::string_view alphabet, uint32_t mask) {
     return group;
 }
 
-enum class Rule { SeparatePools, SeparateOrders, SameOrder };
+enum class Rule { SeparatePools, SeparateOrders, SameOrder, Reordered };
+
+inline bool balanced_counts(std::string_view signs, std::string_view message) {
+    size_t low = message.size(), high = 0;
+    for (char sign : signs) {
+        auto n = static_cast<size_t>(std::ranges::count(message, sign));
+        low = std::min(low, n);
+        high = std::max(high, n);
+    }
+    return high <= low + 1;
+}
 
 inline bool compatible(std::string_view signs, std::string_view x, std::string_view y, Rule rule) {
     if (rule == Rule::SameOrder) return rotations_fit(signs, x, y);
+    if (rule == Rule::Reordered) return balanced_counts(signs, x) && balanced_counts(signs, y);
     auto fits = [&](std::string_view message) {
         if (rule == Rule::SeparateOrders) return rotations_fit(signs, message, "");
         std::string used;
