@@ -11,3 +11,5 @@ import Zodiac.Alphabet.Cost
 import Zodiac.Inventory.Patterns
 import Zodiac.Inventory.Census
 import Zodiac.Inventory.Capacity
+import Zodiac.Clues.Masks
+import Zodiac.Clues.Exclusions

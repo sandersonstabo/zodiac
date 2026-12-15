@@ -20,6 +20,8 @@ example : Zodiac.Alphabet.ThreeNeeded := Zodiac.Alphabet.threeNeeded
 example : Zodiac.Inventory.Census := Zodiac.Inventory.census
 example : Zodiac.Inventory.TightBound := Zodiac.Inventory.tightBound
 
+example : Zodiac.Clues.UnitExclusions := Zodiac.Clues.unitExclusions
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
