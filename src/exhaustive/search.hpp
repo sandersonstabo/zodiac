@@ -19,12 +19,16 @@ constexpr auto offsets() {
 constexpr auto first = offsets();
 using Contexts = std::array<unsigned, width>;
 
-inline Contexts contexts(Sequence const& word) {
+inline Contexts contexts(Sequence const& word, std::string_view prefix = {}) {
+    if (prefix.size() > 4 || !std::ranges::all_of(prefix,uppercase))
+        throw std::invalid_argument("Invalid transition prefix");
     Contexts result{};
     for (int i = 0; i < width; ++i) {
         unsigned address = 0;
+        int extra = static_cast<int>(prefix.size());
+        for (int j = std::max(-extra,i-4); j < 0; ++j) address = 27 * address + (prefix[j+extra]-'A');
         for (int j = std::max(0,i-4); j <= i; ++j) address = 27 * address + word[j];
-        result[i] = first[std::min(i+1,5)] + address;
+        result[i] = first[std::min(i+extra+1,5)] + address;
     }
     return result;
 }
@@ -56,13 +60,13 @@ public:
 
     uint32_t operator[](unsigned id) const { return data[id]; }
 
-    uint32_t score(std::string_view text) const {
+    uint32_t score(std::string_view text, std::string_view prefix = {}) const {
         if (text.size() != width || !std::ranges::all_of(text,uppercase))
             throw std::invalid_argument("Expected a complete reading");
         Sequence word;
         for (int i = 0; i < width; ++i) word[i] = text[i]-'A';
         uint32_t sum = 0;
-        for (unsigned id : contexts(word)) sum += data[id];
+        for (unsigned id : contexts(word,prefix)) sum += data[id];
         return sum;
     }
 };
@@ -198,11 +202,11 @@ class Search {
 public:
     Search(Weights const& model, Collector& collector) : costs(model), output(collector) {}
 
-    Work run(Space const& space) {
+    Work run(Space const& space, std::string_view prefix = {}) {
         work = {};
         word = space.base;
         Node root{};
-        root.address = contexts(word);
+        root.address = contexts(word,prefix);
         for (int i = 0; i < width; ++i) {
             root.cost[i] = costs[root.address[i]];
             root.value += root.cost[i];

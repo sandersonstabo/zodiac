@@ -56,7 +56,10 @@ struct Plan {
     }
 };
 
+enum class Rulebook { historical, rotation, substitution };
+
 class Space {
+    Rulebook rule;
     std::string input, second, unseen;
     std::array<std::string,26> fixed;
     std::array<Bits,1u << max_groups> letters{}, sites{};
@@ -78,7 +81,8 @@ class Space {
     }
 
     bool admissible(std::string const& signs, unsigned capacity) const {
-        if (signs.empty()) return true;
+        if (signs.empty() || rule == Rulebook::substitution) return true;
+        if (rule == Rulebook::rotation) return rotations_fit(signs,input,second);
         if (signs.size() > capacity) return false;
         if (signs.size() < capacity) {
             for (char c : signs) if (std::ranges::count(input, c) > 1) return false;
@@ -91,8 +95,9 @@ public:
     uint64_t total{};
     std::vector<Plan> plans;
 
-    Space(std::string_view cipher, std::string_view shown, Letters const& capacity, std::string_view other = "")
-        : input(cipher), second(other) {
+    Space(std::string_view cipher, std::string_view shown, Letters const& capacity, std::string_view other = "",
+          Rulebook model = Rulebook::historical)
+        : rule(model), input(cipher), second(other) {
         if (input.size() != width || shown.size() != width) throw std::invalid_argument("Invalid sample length");
         if (!second.empty() && shown.find_first_not_of('.') != std::string_view::npos)
             throw std::invalid_argument("The joint projection requires the full short assignment");
@@ -107,7 +112,8 @@ public:
                 if (admissible(signs + fixed[c],capacity[c])) letters[mask] |= 1u << c;
             }
         }
-        Partitions(unseen,input,second).each([&](auto const& blocks) {
+        bool direct = rule == Rulebook::substitution;
+        Partitions(unseen,direct ? "" : input,direct ? "" : second).each([&](auto const& blocks) {
             Plan plan;
             plan.required = alphabet & ~letters[0];
             for (auto g : blocks) {
