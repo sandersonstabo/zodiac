@@ -75,3 +75,5 @@ import Zodiac.Framed.Initial
 import Zodiac.Components.Partition
 
 import Zodiac.Reversal.Costs
+
+import Zodiac.Interior.Cover

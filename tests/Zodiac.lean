@@ -131,6 +131,11 @@ example : Zodiac.Reversal.Alternative := Zodiac.Reversal.alternative
 example : Zodiac.Reversal.PublicCosts := Zodiac.Reversal.publicCosts
 example : Zodiac.Reversal.ShortCosts := Zodiac.Reversal.shortCosts
 
+example : Zodiac.Interior.Compatibility := Zodiac.Interior.compatibility
+example : Zodiac.Interior.Four := Zodiac.Interior.four
+example : Zodiac.Interior.Characterization := Zodiac.Interior.characterization
+example : Zodiac.Interior.Adjacent := Zodiac.Interior.adjacent
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
