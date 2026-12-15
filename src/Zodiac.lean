@@ -23,3 +23,5 @@ import Zodiac.Linkage.Structure
 import Zodiac.Lapses.Minimum
 import Zodiac.Lapses.Source
 import Zodiac.Lapses.Other
+import Zodiac.Lapses.Floor
+import Zodiac.Lapses.Frontier

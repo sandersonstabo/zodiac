@@ -40,6 +40,8 @@ example : Zodiac.Alignment.Restricted := Zodiac.Alignment.restricted
 example : Zodiac.Lapses.Evidence := Zodiac.Lapses.evidence
 example : Zodiac.Lapses.Recognition := Zodiac.Lapses.recognition
 example : Zodiac.Lapses.FullMinimum := Zodiac.Lapses.fullMinimum
+example : Zodiac.Lapses.Tradeoff := Zodiac.Lapses.tradeoff
+example : Zodiac.Lapses.UnitPenalty := Zodiac.Lapses.unitPenalty
 
 run_cmd do
   let env ← getEnv
