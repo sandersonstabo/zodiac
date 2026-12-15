@@ -123,6 +123,14 @@ example : Zodiac.Components.CombineFlags := Zodiac.Components.combineFlags
 example : Zodiac.Components.Additive := Zodiac.Components.additive
 example : Zodiac.Components.Prune := Zodiac.Components.prune
 
+example : Zodiac.Reversal.File := Zodiac.Reversal.file
+example : Zodiac.Reversal.SelfInverse := Zodiac.Reversal.selfInverse
+example : Zodiac.Reversal.General := Zodiac.Reversal.general
+example : Zodiac.Reversal.First := Zodiac.Reversal.first
+example : Zodiac.Reversal.Alternative := Zodiac.Reversal.alternative
+example : Zodiac.Reversal.PublicCosts := Zodiac.Reversal.publicCosts
+example : Zodiac.Reversal.ShortCosts := Zodiac.Reversal.shortCosts
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
