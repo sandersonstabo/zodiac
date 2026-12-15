@@ -75,6 +75,8 @@ example : Zodiac.Completion.Restricted := Zodiac.Completion.restricted
 example : Zodiac.Alternation.PairCriterion := Zodiac.Alternation.pairCriterion
 example : Zodiac.Alternation.SpanCriterion := Zodiac.Alternation.spanCriterion
 example : Zodiac.Alternation.KeyCriterion := Zodiac.Alternation.keyCriterion
+example : Zodiac.Counting.Total := Zodiac.Counting.total
+example : Zodiac.Counting.AddedPhrase := Zodiac.Counting.addedPhrase
 
 run_cmd do
   let env ← getEnv

@@ -50,3 +50,4 @@ import Zodiac.Freedom.Index
 import Zodiac.Search.Bounds
 import Zodiac.Completion.Restricted
 import Zodiac.Alternation.Equivalence
+import Zodiac.Counting.Phrase
