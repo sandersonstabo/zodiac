@@ -89,3 +89,5 @@ import Zodiac.Interior.Checks
 import Zodiac.Interior.Classification
 
 import Zodiac.Spelling.Pairs
+
+import Zodiac.Spelling.Unique

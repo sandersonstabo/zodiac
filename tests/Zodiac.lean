@@ -156,6 +156,8 @@ example : Zodiac.Spelling.Restoration := Zodiac.Spelling.restoration
 example : Zodiac.Spelling.Reference := Zodiac.Spelling.reference
 example : Zodiac.Spelling.Deletion := Zodiac.Spelling.deletion
 
+example : Zodiac.Spelling.Example.Unique := Zodiac.Spelling.Example.unique
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
