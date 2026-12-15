@@ -41,3 +41,4 @@ import Zodiac.Misprint.Classification
 import Zodiac.Misprint.Transfer
 import Zodiac.Misprint.Completions
 import Zodiac.Misprint.Common
+import Zodiac.Misprint.Table

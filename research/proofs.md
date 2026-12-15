@@ -45,6 +45,10 @@ The table counts equality patterns. A pattern that uses more plaintext letters h
 
 The [cycle study](lapses.md) gives all seven minimum-error decisions for the first 272 signs and proves the six affected sign orders unique. The [penalty statements](../src/Zodiac/Lapses/Penalty.lean) classify all optima for every positive rational price of a changed position. The [prediction statement](../src/Zodiac/Lapses/Prediction.lean) specifies four scheduled signs common to all seven fits.
 
+## Correcting printed signs in Z13 and Z32
+
+The [joint sign-error study](sign-errors.md) proves the sharp minimum for the mascot proposal with both unit words. [CompletePatterns](../src/Zodiac/Misprint/Patterns.lean) classifies all 208 choices of placement and changed sites. [ExactLetters and CommonLetters](../src/Zodiac/Misprint/Implications.lean) state what must be readable for a given placement and across all placements. The internal numbering is 1 through 13 for Z13 and 14 through 45 for Z32. Subtract 13 for positions in the long message.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.

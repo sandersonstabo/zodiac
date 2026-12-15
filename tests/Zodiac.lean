@@ -49,6 +49,7 @@ example : Zodiac.Misprint.CompletePatterns := Zodiac.Misprint.completePatterns
 example : Zodiac.Misprint.Consistency := Zodiac.Misprint.consistency
 example : Zodiac.Misprint.ExactLetters := Zodiac.Misprint.exactLetters
 example : Zodiac.Misprint.CommonLetters := Zodiac.Misprint.commonLetters
+example : Zodiac.Misprint.Table := Zodiac.Misprint.table
 
 run_cmd do
   let env ← getEnv
