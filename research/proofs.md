@@ -49,6 +49,16 @@ The [cycle study](lapses.md) gives all seven minimum-error decisions for the fir
 
 The [joint sign-error study](sign-errors.md) proves the sharp minimum for the mascot proposal with both unit words. [CompletePatterns](../src/Zodiac/Misprint/Patterns.lean) classifies all 208 choices of placement and changed sites. [ExactLetters and CommonLetters](../src/Zodiac/Misprint/Implications.lean) state what must be readable for a given placement and across all placements. The internal numbering is 1 through 13 for Z13 and 14 through 45 for Z32. Subtract 13 for positions in the long message.
 
+## Counting sign errors for an arbitrary pair of texts
+
+The [slot statements](../src/Zodiac/Slots/Statements.lean) apply outside the Zodiac data as well. A slot is a letter together with its place in that letter's cycle. The two messages can begin at different places in each cycle.
+
+[Bounded](../src/Zodiac/Slots/Period.lean) removes every sign unused by either of the two excerpts for a letter. [PeriodLimit](../src/Zodiac/Slots/Phase.lean) then gives both directions of a finite test. When at least one excerpt contains the letter, try periods from one through the sum of its two occurrence counts. Start the first excerpt at zero and try offsets in the second excerpt below the period. The pair ABC and CDA needs a cycle of length four even though each excerpt has length three.
+
+[SignBudget](../src/Zodiac/Slots/Matching.lean) assumes the slots have been chosen. It equates a feasible correction budget with omitting at most that many positions so that, among the remaining positions, two slots agree exactly when the observed signs agree. Each unmatched slot may use a distinct new symbol. The proof constructs that extension and proves injectivity. CrossLetter proves that when the same sign is claimed by two different letters, at least one of those two assignments must be entirely relinquished. SingleNewSign and PatternCost justify using one representative of the unseen signs for a single replacement.
+
+These are reductions behind the [computations](misprints.md). They do not establish the C++ implementation, the Hungarian algorithm or the historical accuracy of perfect cycling.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.

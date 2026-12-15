@@ -51,6 +51,15 @@ example : Zodiac.Misprint.ExactLetters := Zodiac.Misprint.exactLetters
 example : Zodiac.Misprint.CommonLetters := Zodiac.Misprint.commonLetters
 example : Zodiac.Misprint.Table := Zodiac.Misprint.table
 
+example : Zodiac.Slots.Bounded := Zodiac.Slots.bounded
+example : Zodiac.Slots.PeriodLimit := Zodiac.Slots.periodLimit
+example : Zodiac.Slots.TwoFragments := Zodiac.Slots.twoFragments
+example : Zodiac.Slots.MatchingCriterion := Zodiac.Slots.matchingCriterion
+example : Zodiac.Slots.CrossLetter := Zodiac.Slots.crossLetter
+example : Zodiac.Slots.SignBudget := Zodiac.Slots.signBudget
+example : Zodiac.Slots.SingleNewSign := Zodiac.Slots.singleNewSign
+example : Zodiac.Slots.PatternCost := Zodiac.Slots.patternCost
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
