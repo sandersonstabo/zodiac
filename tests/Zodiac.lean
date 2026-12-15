@@ -28,6 +28,8 @@ example : Zodiac.Linkage.Factorization := Zodiac.Linkage.factorization
 example : Zodiac.Linkage.Baseline := Zodiac.Linkage.baseline
 example : Zodiac.Linkage.WeightedProjection := Zodiac.Linkage.weightedProjection
 example : Zodiac.Linkage.RankCutoff := Zodiac.Linkage.rankCutoff
+example : Zodiac.Linkage.SharedBias := Zodiac.Linkage.sharedBias
+example : Zodiac.Linkage.RepeatedContext := Zodiac.Linkage.repeatedContext
 
 example : Zodiac.Alignment.Observation := Zodiac.Alignment.observation
 example : Zodiac.Alignment.UniqueShift := Zodiac.Alignment.uniqueShift
