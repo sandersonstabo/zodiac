@@ -40,7 +40,7 @@ The [follow-up](contributions-plan.md) compares all 32 subsets, including the em
 
 The product of the first two values is about 2.20, already close to the score retaining both pairs. Requiring A and M to stay adjacent in that order changes the rank to **11 of 104**. Keeping hook, A and M together leaves only E to move and the observed E ranks first of 13. The latter rank drops to fifth with books at span 3.
 
-The [six placements](alignment.md) that align four signs all have a competitor with a high language score. ELH ranks 19th overall in the main comparison. Its first two links map the adjacent A and E at the beginning of Z13 to adjacent E and L in Z32. Those two alone score 1.9074. Five Xs account for 48.5% of ELH's full score of 3.05265. Excluding assignments with fewer than four different values reverses the order of ELH and the observed placement.
+Of the [six placements](alignment.md) that align four signs, only ELH beats AEM on the full Brown span-3 score. ELH ranks 19th overall in that comparison. Its first two links map the adjacent A and E at the beginning of Z13 to adjacent E and L in Z32. Those two alone score 1.9074. Five Xs account for 48.5% of ELH's full score of 3.05265. Excluding assignments with fewer than four different values reverses the order of ELH and the observed placement.
 
 There is a mathematical reason for caution. For normalized projections f and g and positive normalized reference p, the [Lean identity](../src/Zodiac/Linkage/Structure.lean) states
 
@@ -53,6 +53,8 @@ If the two projections coincide, the excess is a sum of squares divided by posit
 At span 2 the observed rank is 79. The [154 control rows](results/linkage/calibration-brown-2.tsv) give 4 of 77 joint encodings and 5 of 77 independent encodings at rank 79 or better. No row in either group reaches the top 10. The approximate mean ranks from the fixed pilot are 1,292 and 1,416 respectively. This version shows little ability to distinguish the planted keys near the observed threshold. The examples share source passages.
 
 Where the search stopped upon finding 79 rivals, rank_low is a lower bound. For a rank of 79 or better the program examines every triple. The least relative separation from a rival was greater than 0.000014. The [calibration plan](calibration-plan.md) explains the primary threshold at span 3.
+
+The [longer-context sampling test](sampling.md) did not produce reliable rankings. Both samplers missed the known rank even at span 3.
 
 ## Reproduce the direct calculations
 
