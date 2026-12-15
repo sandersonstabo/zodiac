@@ -2,8 +2,8 @@
 #include <cassert>
 #include <random>
 
-unsigned min_cost(std::string a, std::string b) {
-    auto order = Pattern(a + b).distinct;
+unsigned min_cost(std::string a, std::string b, std::string const& unused = {}) {
+    auto order = Pattern(a + b).distinct + unused;
     std::ranges::sort(order);
     unsigned best = 3;
     do {
@@ -31,6 +31,14 @@ int main() {
         observation.read(a, std::string(a.size(), 'E'));
         observation.read(b, std::string(b.size(), 'E'));
         assert(observation.exceptions() == min_cost(a, b));
+        std::array<int, 26> capacity{};
+        auto& e = capacity['E' - 'A'];
+        e = static_cast<int>(Pattern(a + b).distinct.size());
+        assert(observation.constrained(capacity) == min_cost(a, b));
+        --e;
+        assert(!observation.constrained(capacity));
+        e += 3;
+        assert(observation.constrained(capacity) == min_cost(a, b, "XY"));
     }
     Observation independent;
     independent.read("ABACDC", "EEETTT");

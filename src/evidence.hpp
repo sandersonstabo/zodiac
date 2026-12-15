@@ -1,6 +1,7 @@
 #pragma once
 
 #include "rotation.hpp"
+#include <optional>
 #include <ranges>
 
 struct Transition {
@@ -67,6 +68,16 @@ struct Observation {
             if (total > 2) return 3;
         }
         return total;
+    }
+
+    std::optional<unsigned> constrained(std::array<int, 26> const& capacity) const {
+        Observation full = *this;
+        for (size_t i = 0; i < cycles.size(); ++i) {
+            auto& signs = full.cycles[i].signs;
+            if (std::cmp_greater(signs.size(), capacity[i])) return std::nullopt;
+            if (!signs.empty() && std::cmp_less(signs.size(), capacity[i])) signs += char(1);
+        }
+        return full.exceptions();
     }
 
     bool balanced(std::string_view cipher) const {
