@@ -1,0 +1,7 @@
+source	profile	windows	encodable	compatible	repeated	eight	at_most_eight	multiplicities	circles	both	exact	overlaps	duplicates	samples
+known	z408	378	378	289	106	0	0	0	0	0	0	93	0	13
+brown	z408	950185	906065	906065	245480	7	9	0	27	0	0	0	0	0
+books	z408	7159058	6829922	6829922	1803219	145	184	48	152	0	0	15	4	20
+known	z340	328	328	157	71	0	0	0	0	0	0	59	0	12
+brown	z340	950185	812007	812007	246020	20	21	0	24	0	0	0	0	0
+books	z340	7159058	6182843	6182843	2274143	256	276	2	440	0	0	1	0	1
