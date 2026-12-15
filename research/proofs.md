@@ -97,6 +97,10 @@ The [completion study](completion.md) proves the exact number of complete upperc
 
 [Spelling](../src/Zodiac/Spelling/Statements.lean) formalizes the single-edit filter and restoration after dropping a position. [The book control](word-edits.md) has one acceptable repair and placement in the specified search. [Multiplicity](multiplicity.md) proves a uniform lower bound on the remaining Z32 strings. [Catalog](../src/Zodiac/Catalog/Statements.lean) characterizes all legal sign groups by 18 maximal cycles or 164 minimal exclusions, then proves the unique minimum set of ten signs for independent additions. [Grid](../src/Zodiac/Grid/Statements.lean) gives the exact product once those signs have been fixed, including the full count in the book control.
 
+## Counting repeated appearances
+
+[Appearances](../src/Zodiac/Appearances/Statements.lean) proves the two-variable inversion that [the complete-key study](mass.md) uses to count coinciding placements only once. [Narrow](../src/Zodiac/Narrow/Statements.lean) proves the three-parameter description and exact count of the 6,069 possible readings for the [smallest nonempty placement](narrow.md).
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
