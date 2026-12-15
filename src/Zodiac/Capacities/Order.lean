@@ -8,8 +8,12 @@ open Rotation Counting Inventory
 def before (g h : Word) : Bool :=
   closed h || (!closed g && decide (g.length ≤ h.length))
 
+def uniformRemoval : Profile → Bool
+  | .free | .excluding _ => true
+  | _ => false
+
 def inside (q : Profile) (g h : Word) : Bool :=
-  q == .free || (if closed g then g.length == h.length else decide (g.length ≤ h.length))
+  uniformRemoval q || (if closed g then g.length == h.length else decide (g.length ≤ h.length))
 
 def domain (q : Profile) (g : Word) :=
   (List.finRange 26).filter (accepts q g)
@@ -25,7 +29,7 @@ theorem nested {q : Profile} {g h : Word} {a : Letter}
     a ∈ domain q g ↔ inside q g h = true := by
   rw [mem] at ha ⊢
   unfold before at ord
-  cases q <;> simp [accepts,inside,fits] at ha ⊢ <;> grind
+  cases q <;> simp [accepts,inside,fits,uniformRemoval] at ha ⊢ <;> grind
 
 def insertGroup (x : Word) : Pattern → Pattern
   | [] => [x]

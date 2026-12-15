@@ -21,24 +21,31 @@ def request (g : Word) : Demand := (closed g,g.length)
 
 def permits (d : Demand) (k : Nat) := if d.1 then d.2 == k else decide (d.2 ≤ k)
 
-def use (q : Profile) (d : Demand) (s : Nat × Nat) :=
+def breadth (q : Profile) (d : Demand) :=
   match q with
-  | .free => true
-  | .early => permits d s.1
-  | .late => permits d s.2
-  | .both => permits d s.1 && permits d s.2
+  | .free => 26
+  | .excluding letters =>
+    ((List.finRange 26).filter fun a => !d.1 || !(letters.contains (letter a))).length
+  | .early => (sizes.filter fun (s : Nat × Nat) => permits d s.1).length
+  | .late => (sizes.filter fun (s : Nat × Nat) => permits d s.2).length
+  | .both => (sizes.filter fun (s : Nat × Nat) => permits d s.1 && permits d s.2).length
 
 def takeAway (q : Profile) (d e : Demand) :=
-  q == .free || (if d.1 then d.2 == e.2 else decide (d.2 ≤ e.2))
+  uniformRemoval q || (if d.1 then d.2 == e.2 else decide (d.2 ≤ e.2))
 
 def volume (q : Profile) : List Demand → Nat
   | [] => 1
-  | d :: rest => volume q rest * ((sizes.filter (use q d)).length - rest.countP (takeAway q d))
+  | d :: rest => volume q rest * (breadth q d - rest.countP (takeAway q d))
 
 theorem sizeAt (q : Profile) (g : Word) :
-    (domain q g).length = (sizes.filter (use q (request g))).length := by
-  rw [← supplied,List.filter_map,List.length_map]
-  cases q <;> rfl
+    (domain q g).length = breadth q (request g) := by
+  cases q with
+  | free => change ((List.finRange 26).filter fun _ => true).length = 26; decide +kernel
+  | excluding _ => rfl
+  | early | late | both =>
+    simp only [breadth]
+    rw [← supplied,List.filter_map,List.length_map]
+    rfl
 
 theorem equivalent (q : Profile) (p : Pattern) :
     value q p = volume q (p.map request) := by

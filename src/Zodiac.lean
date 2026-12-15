@@ -79,3 +79,5 @@ import Zodiac.Reversal.Costs
 import Zodiac.Interior.Cover
 
 import Zodiac.Interior.Optimal
+
+import Zodiac.Interior.Census

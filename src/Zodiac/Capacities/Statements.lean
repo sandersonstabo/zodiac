@@ -12,6 +12,7 @@ abbrev Assignment := Word → Letter
 
 inductive Profile
   | free
+  | excluding (letters : Word)
   | early
   | late
   | both
@@ -35,6 +36,7 @@ def fits (g : Word) (n : Nat) : Bool := if closed g then g.length == n else g.le
 def accepts (q : Profile) (g : Word) (a : Letter) :=
   match q with
   | .free => true
+  | .excluding letters => !(closed g) || !(letters.contains (letter a))
   | .early => fits g (early a)
   | .late => fits g (late a)
   | .both => fits g (early a) && fits g (late a)
