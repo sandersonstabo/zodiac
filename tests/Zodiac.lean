@@ -37,6 +37,9 @@ example : Zodiac.Alignment.Population := Zodiac.Alignment.population
 example : Zodiac.Alignment.Census := Zodiac.Alignment.census
 example : Zodiac.Alignment.Restricted := Zodiac.Alignment.restricted
 
+example : Zodiac.Lapses.Evidence := Zodiac.Lapses.evidence
+example : Zodiac.Lapses.Recognition := Zodiac.Lapses.recognition
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

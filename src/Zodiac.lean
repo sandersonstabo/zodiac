@@ -20,3 +20,5 @@ import Zodiac.Alignment.Census
 import Zodiac.Alignment.Population
 import Zodiac.Alignment.Marks
 import Zodiac.Linkage.Structure
+import Zodiac.Lapses.Minimum
+import Zodiac.Lapses.Source
