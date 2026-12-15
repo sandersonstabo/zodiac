@@ -3,6 +3,7 @@ import unittest
 
 import numpy as np
 
+from src.infill.frontier import verify
 from src.infill.passages import Passages, fill_order
 from src.infill.search import search
 
@@ -25,6 +26,16 @@ class BeamTest(unittest.TestCase):
         self.assertTrue(two.certified()[0])
         self.assertEqual(two.strings[0, 0].tolist(), [1, 0])
         np.testing.assert_array_equal(two.ranks(rows * 0), [2])
+
+    def test_frontier_recovers_an_initially_pruned_winner(self):
+        rows = np.array([[26, 26]])
+        order = np.array([[0, 1]])
+        greedy = search(rows, order, skew, 1)
+        result = verify(rows[0], order[0], skew, greedy.log_scores[0, 0] - 1e-8, 1)
+        self.assertEqual(result.strings.tolist(), [[1, 0], [0, 0]])
+        self.assertLess(result.discarded, result.scores[-1])
+        self.assertEqual(result.evaluated, 3)
+        self.assertEqual(result.largest, 2)
 
     def test_all_leaves_match_independent_product(self):
         rows = np.array([[26, 26], [26, 26]])
