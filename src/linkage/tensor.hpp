@@ -1,6 +1,8 @@
 #pragma once
 
 #include "model.hpp"
+#include "simd.hpp"
+#include "storage.hpp"
 
 #include <memory>
 #include <string>
@@ -18,10 +20,10 @@ inline std::string subset(std::string_view order, std::string_view included) {
 struct Tensor {
     std::string axes;
     size_t size;
-    std::unique_ptr<double[]> data;
+    Storage data;
 
     Tensor(std::string labels, int base)
-        : axes(std::move(labels)), size(cells(base, axes.size())), data(std::make_unique_for_overwrite<double[]>(size)) {}
+        : axes(std::move(labels)), size(cells(base, axes.size())), data(allocate(size)) {}
 
     bool contains(char c) const {
         return axes.find(c) != std::string::npos;
@@ -80,11 +82,6 @@ struct Locator {
     }
 };
 
-struct Axis {
-    double const* row;
-    size_t increment;
-};
-
 inline Tensor contract(std::string_view order, std::vector<Tensor> const& factors, char pivot, int base) {
     std::string active;
     for (auto const& input : factors) active += input.axes;
@@ -120,6 +117,8 @@ inline Tensor contract(std::string_view order, std::vector<Tensor> const& factor
         std::array<Axis, 48> sv, vv;
         for (size_t i = 0; i < scalars.size(); ++i) sv[i] = {scalars[i].locate(offset, d), scalars[i].pivot};
         for (size_t i = 0; i < vectors.size(); ++i) vv[i] = {vectors[i].locate(offset, d), vectors[i].pivot};
+        if (lanes == 26 && summed == 26 &&
+            packed(result.data.get()+z*26,sv.data(),scalars.size(),vv.data(),vectors.size())) continue;
         alignas(64) double accumulator[32]{};
         for (int j = 0; j < summed; ++j) {
             double value = 1;
