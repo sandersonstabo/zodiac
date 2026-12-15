@@ -76,7 +76,7 @@ if(BUILD_TESTING)
     endforeach()
 endif()
 
-foreach(name IN ITEMS controls rank)
+foreach(name IN ITEMS controls rank occurrences)
     add_executable(${name} src/exhaustive/${name}.cpp)
     if(NATIVE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
         target_compile_options(${name} PRIVATE -march=native)
