@@ -32,12 +32,7 @@ struct Summary {
 
 void control(std::string const& code, size_t length) {
     auto text = read_pattern(code).symbols.substr(0, length);
-    std::ifstream input("data/solutions/" + code + "-key.tsv");
-    std::array<char, 128> key{};
-    char sign, letter;
-    while (input >> sign >> letter) key.at(static_cast<unsigned char>(sign)) = letter;
-    std::string plain;
-    for (unsigned char c : text) plain += key[c];
+    auto plain = Solution(code).decode(text);
     Summary all, five;
     for (size_t i = 0; i + 13 <= text.size(); ++i) {
         auto short_code = std::string_view(text).substr(i, 13);

@@ -43,20 +43,15 @@ int main() {
     if (!std::cin.eof() || strings.empty()) return 2;
     std::cout << "sample\tprofile\tstrings\trotation\tprojected\tperfect\tone\ttwo\tmore\n";
     for (std::string name : {"z408", "z340"}) {
-        auto capacity = load_capacity(name);
+        Solution key(name);
         ShortCounts sample;
-        for (auto const& a : strings) sample.add(x.symbols, a, y.symbols, capacity);
+        for (auto const& a : strings) sample.add(x.symbols, a, y.symbols, key.capacity);
         sample.print("input", name);
         auto source = read_pattern(name).symbols.substr(0, name == "z408" ? 390 : 340);
-        std::ifstream in("data/solutions/" + name + "-key.tsv");
-        std::array<char, 128> key{};
-        char sign, letter;
-        while (in >> sign >> letter) key.at(static_cast<unsigned char>(sign)) = letter;
-        std::string reading;
-        for (unsigned char c : source) reading += key.at(c);
+        auto reading = key.decode(source);
         ShortCounts control;
         for (size_t i = 0; i + 13 <= source.size(); ++i)
-            control.add(std::string_view(source).substr(i, 13), std::string_view(reading).substr(i, 13), "", capacity);
+            control.add(std::string_view(source).substr(i, 13), std::string_view(reading).substr(i, 13), "", key.capacity);
         control.print("solved", name);
     }
 }

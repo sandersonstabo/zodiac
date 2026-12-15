@@ -24,8 +24,8 @@ int main(int argc, char** argv) {
     std::cin.tie(nullptr);
     auto x = read_pattern("z13");
     auto y = read_pattern("z32");
-    auto cap408 = load_capacity("z408");
-    auto cap340 = load_capacity("z340");
+    auto cap408 = Solution("z408").capacity;
+    auto cap340 = Solution("z340").capacity;
     std::string shared = "AEM[z";
     std::string pool;
     for (char sign : y.distinct)

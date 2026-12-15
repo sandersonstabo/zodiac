@@ -1,6 +1,7 @@
 #pragma once
 
 #include "rotation.hpp"
+#include "solution.hpp"
 #include <optional>
 #include <ranges>
 
@@ -70,7 +71,7 @@ struct Observation {
         return total;
     }
 
-    std::optional<unsigned> constrained(std::array<int, 26> const& capacity) const {
+    std::optional<unsigned> constrained(Letters const& capacity) const {
         Observation full = *this;
         for (size_t i = 0; i < cycles.size(); ++i) {
             auto& signs = full.cycles[i].signs;

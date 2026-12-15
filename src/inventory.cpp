@@ -10,7 +10,7 @@ int main() {
     for (std::string name : {"free", "z408", "z340"}) {
         Sizes sizes{};
         if (name != "free")
-            for (auto n : load_capacity(name)) ++sizes.at(n);
+            for (auto n : Solution(name).capacity) ++sizes.at(n);
         std::array<uint64_t, 9> short_count{}, joint_count{}, short_partitions{}, joint_partitions{};
         Partitions(x.distinct, x.symbols, "").each([&](auto const& blocks) {
             std::vector<Demand> demands;

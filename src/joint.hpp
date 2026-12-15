@@ -1,6 +1,7 @@
 #pragma once
 
 #include "pattern.hpp"
+#include "solution.hpp"
 #include <array>
 #include <bit>
 #include <cstdint>
@@ -107,17 +108,6 @@ public:
         visit(target, available, 0, 0, emit);
     }
 };
-
-using Letters = std::array<int, 26>;
-
-inline Letters load_capacity(std::string const& name) {
-    std::ifstream input("data/solutions/" + name + "-key.tsv");
-    Letters capacity{};
-    char sign, letter;
-    while (input >> sign >> letter) ++capacity[letter - 'A'];
-    if (!input.eof()) throw std::runtime_error("Invalid capacity table");
-    return capacity;
-}
 
 inline Letters usage(Pattern const& pattern, std::string_view text, std::string_view skip = {}) {
     Letters result{};
