@@ -4,3 +4,7 @@ import Zodiac.Rotation.Walk
 import Zodiac.Rotation.Exclusions
 import Zodiac.Rotation.Groups
 import Zodiac.Rotation.Extension
+import Zodiac.Alphabet.Restriction
+import Zodiac.Alphabet.Lower
+import Zodiac.Alphabet.Construction
+import Zodiac.Alphabet.Cost

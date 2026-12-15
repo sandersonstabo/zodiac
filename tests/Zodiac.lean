@@ -12,6 +12,11 @@ example : Zodiac.Rotation.IsolatedCircle := Zodiac.Rotation.isolatedCircle
 example : Zodiac.Rotation.SmallNClass := Zodiac.Rotation.smallNClass
 example : Zodiac.Rotation.ExtensionCriterion := Zodiac.Rotation.extension
 
+example : Zodiac.Alphabet.ExactCost := Zodiac.Alphabet.exactCost
+example : Zodiac.Alphabet.SixNeeded := Zodiac.Alphabet.sixNeeded
+example : Zodiac.Alphabet.SixEnough := Zodiac.Alphabet.sixEnough
+example : Zodiac.Alphabet.ThreeNeeded := Zodiac.Alphabet.threeNeeded
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
