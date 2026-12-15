@@ -37,7 +37,7 @@ Every surviving grouping extends to a full 26-letter mapping. Give C, the open t
 | ABB | 1,603 | 1,487 | 215 |
 | ABC | 30,304 | 28,399 | 3,776 |
 
-A and B here are abstract labels for like shapes. The last column assumes the cycles carry on across the message boundary without any unobserved steps. [Counts and ranks](results/circles.tsv) include each variant separately. Treating the two hooked marks as different signs removes both exclusions and all 255 canonical Z13 partitions can extend with fresh starts.
+A, B and C here are abstract labels for like shapes. The last column assumes the cycles carry on across the message boundary without any unobserved steps. [Counts and ranks](results/circles.tsv) include each variant separately. Treating the two hooked marks as different signs removes both exclusions and all 255 canonical Z13 partitions can extend with fresh starts.
 
 ## Counting complete keys
 

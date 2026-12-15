@@ -4,15 +4,6 @@
 
 using Corpus = std::unordered_map<std::string, Frequency>;
 
-Letters load_capacity(std::string const& name) {
-    std::ifstream input("data/solutions/" + name + "-key.tsv");
-    Letters capacity{};
-    char sign, letter;
-    while (input >> sign >> letter) ++capacity[letter - 'A'];
-    if (!input.eof()) throw std::runtime_error("Invalid capacity table");
-    return capacity;
-}
-
 void write_table(Assignments const& table, std::string_view test, std::string_view fixed) {
     for (auto const& [signs, counts] : table.values) {
         if (signs.empty()) continue;
