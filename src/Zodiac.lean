@@ -56,3 +56,6 @@ import Zodiac.Columns.Shared
 import Zodiac.Agreement.Minimum
 import Zodiac.Tail.Weak
 import Zodiac.Tail.Counts
+
+import Zodiac.Capacities.Census
+import Zodiac.Capacities.Support

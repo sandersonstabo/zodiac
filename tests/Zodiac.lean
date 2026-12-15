@@ -89,6 +89,10 @@ example : Zodiac.Agreement.Characterization := Zodiac.Agreement.characterization
 example : Zodiac.Tail.Weak := Zodiac.Tail.weak
 example : Zodiac.Tail.Counts := Zodiac.Tail.counts
 
+example : Zodiac.Capacities.Intersection := Zodiac.Capacities.intersection
+example : Zodiac.Capacities.Census := Zodiac.Capacities.census
+example : Zodiac.Capacities.Support := Zodiac.Capacities.support
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

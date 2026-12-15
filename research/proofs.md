@@ -67,6 +67,10 @@ The [completion study](completion.md) proves the exact number of complete upperc
 
 [Agreement](../src/Zodiac/Agreement/Statements.lean) proves optimality for arbitrary finite observations, including ties. [Columns](../src/Zodiac/Columns/Statements.lean) tests the shared seats against Z408 and proves both attainable word-placement bounds. [Tail](../src/Zodiac/Tail/Statements.lean) covers the 1,080 rearrangements of signs within the same plaintext letter and tests all six Z13 alignments. See the [column study](columns.md) for assumptions, controls and separate measurements.
 
+## Counts by letter capacity
+
+[Intersection, Census and Support](../src/Zodiac/Capacities/Statements.lean) count distinct Z13 readings under the two solved key profiles, separately and together. [The inventory study](inventory.md) distinguishes the proved Z13 capacity tests from the additional construction of a full key with the same capacities.
+
 ## Bounds on language searches
 
 [Global and MissingMass](../src/Zodiac/Search/Statements.lean) give sufficient conditions for a search to certify a winner and a bound on the number of unseen competitors. They apply to exact arithmetic under the stated probability assumptions. The measured floating-point scores and the trained language model remain empirical.

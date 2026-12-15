@@ -12,6 +12,23 @@ A homophone here is one of several signs representing the same letter. The histo
 
 These are counts of different **13-letter strings**. Each is counted once regardless of how many 32-letter continuations it allows. Counting compatible full keys answers a different question. Word frequency, names and grammar play no role in this table.
 
+## Requiring both historical profiles
+
+The same Z13 text sometimes fits both profiles, with a separate extension permitted for each. The [Lean statements](../src/Zodiac/Capacities/Statements.lean) define this intersection. They apply the profile test to the Z13 groups and ask for an extension to Z32 under free cycle lengths. The fixed-capacity completion argument below is separate. Requiring a single full key to have two different sizes for the same letter would make no sense.
+
+There are **1,930,448** such texts before adding Z32 and **1,858,524** afterwards. The [intersection proof](../src/Zodiac/Capacities/Shape.lean) shows that testing both profiles on one Z13 assignment gives exactly the same set as intersecting the two sets of readings. The [counting proof](../src/Zodiac/Capacities/Binding.lean) partitions by the sets of signs that share letters. Each reading is in just one part and its distinct letters are counted without replacement. The [final computation](../src/Zodiac/Capacities/Census.lean) checks all eight totals in the kernel using the two solved key files as input.
+
+The [support proof](../src/Zodiac/Capacities/Support.lean) gives the exact possibilities for each sign that returns in Z13, after requiring an extension.
+
+| Z13 sign | Possible letters in the intersection |
+| --- | --- |
+| A | C G L M O S V |
+| N | C G L M V |
+| Circled mark | C G M V |
+| M | C G L M V |
+
+The table gives marginal possibilities. Arbitrary combinations need not work. For instance, grouping N with the crosshair, K and the hook would permit a four-sign cycle for O or S in Z13 alone. It fails the [shared order test](rotations.md). Each entry still listed has a witness. The two profiles come from separate ciphers. No historical clue requires both. This is a test of robustness to a model choice.
+
 ## Why seven and eight always survive
 
 The [two forbidden triples](rotations.md) each require three different Z13 signs to represent a single letter. With eight sign types, such a merger leaves at most six distinct letters. Any Z13 key using at least seven letters avoids both triples. The argument below shows that it always has enough room to finish Z32 under either historical profile.
