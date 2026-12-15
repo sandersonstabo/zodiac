@@ -86,6 +86,9 @@ example : Zodiac.Columns.Partial := Zodiac.Columns.partialResult
 example : Zodiac.Agreement.Optimal := Zodiac.Agreement.optimal
 example : Zodiac.Agreement.Characterization := Zodiac.Agreement.characterization
 
+example : Zodiac.Tail.Weak := Zodiac.Tail.weak
+example : Zodiac.Tail.Counts := Zodiac.Tail.counts
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

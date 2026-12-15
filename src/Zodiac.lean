@@ -54,3 +54,5 @@ import Zodiac.Counting.Phrase
 import Zodiac.Columns.Partial
 import Zodiac.Columns.Shared
 import Zodiac.Agreement.Minimum
+import Zodiac.Tail.Weak
+import Zodiac.Tail.Counts
