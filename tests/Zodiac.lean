@@ -69,6 +69,8 @@ example : Zodiac.Freedom.Lower := Zodiac.Freedom.lower
 example : Zodiac.Freedom.Phrases := Zodiac.Freedom.phrases
 example : Zodiac.Search.Global := Zodiac.Search.global
 example : Zodiac.Search.MissingMass := Zodiac.Search.missingMass
+example : Zodiac.Completion.Canonical := Zodiac.Completion.canonical
+example : Zodiac.Completion.Characterization := Zodiac.Completion.characterization
 
 run_cmd do
   let env ← getEnv
