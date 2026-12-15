@@ -2,6 +2,8 @@
 
 The writer reused much of the symbol inventory. The two solved messages provide little evidence for copying the substitution key. Of 47 shared symbols, 42 change letters. The five stable assignments are P → I, k → I, N → E, D → N and l → A.
 
+See [the joint Z13 and Z32 investigation](joint.md) for the rotation tests, corpus comparison and limitations.
+
 ## Layout and repetition
 
 | Cipher | Rows | Distinct symbols | Most useful comparison |
