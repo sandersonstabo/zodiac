@@ -7,6 +7,11 @@ example : Zodiac.DirectCriterion := Zodiac.direct
 example : Zodiac.EndingCriterion := Zodiac.ending
 example : Zodiac.NeumanMinimum := Zodiac.neuman
 
+example : Zodiac.Rotation.TwoExclusions := Zodiac.Rotation.twoExclusions
+example : Zodiac.Rotation.IsolatedCircle := Zodiac.Rotation.isolatedCircle
+example : Zodiac.Rotation.SmallNClass := Zodiac.Rotation.smallNClass
+example : Zodiac.Rotation.ExtensionCriterion := Zodiac.Rotation.extension
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
