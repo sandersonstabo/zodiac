@@ -14,8 +14,8 @@ int main(int argc, char** argv) {
     std::string order;
     for (char sign : y.symbols)
         if (x.distinct.find(sign) != std::string::npos) order += sign;
-    if (order.size() != 5 || Pattern(order).distinct.size() != 5)
-        throw std::invalid_argument("Expected five shared signs, each occurring once in the second text");
+    if (order.empty() || order.size() > 5 || Pattern(order).distinct.size() != order.size())
+        throw std::invalid_argument("Expected one to five shared signs, each occurring once in the second text");
     std::cout << "order\tshort\treset\tcontinuous\tcore_partitions\tkeys\tseparate_orders\tseparate_pools\n";
     auto base = Partitions(x.distinct, x.symbols, "").count();
     auto permutation = order;
