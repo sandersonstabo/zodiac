@@ -83,7 +83,7 @@ public:
         }
     }
 
-    Alternatives generate(unsigned order, unsigned changes) {
+    Alternatives generate(unsigned order, unsigned changes, unsigned preserve = 0) {
         Alternatives stats;
         std::unordered_set<Family,Hash> available;
         for (auto entry : layout.positions.at(order)) {
@@ -103,7 +103,7 @@ public:
                     entry.text[i] = old;
                 }
             };
-            omit(omit,0,changes);
+            omit(omit,preserve,changes);
         }
         stats.unique = available.size();
         std::vector<std::pair<unsigned,Family>> ranked;
