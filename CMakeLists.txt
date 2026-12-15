@@ -147,3 +147,11 @@ if(BUILD_TESTING)
     target_compile_options(test_components PRIVATE -UNDEBUG)
     add_test(NAME infill_components COMMAND test_components)
 endif()
+
+add_executable(reversal src/reversal/census.cpp)
+
+if(BUILD_TESTING)
+    add_executable(test_directions tests/reversal/directions.cpp)
+    target_compile_options(test_directions PRIVATE -UNDEBUG)
+    add_test(NAME reversal_directions COMMAND test_directions WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+endif()
