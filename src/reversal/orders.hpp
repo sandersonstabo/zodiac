@@ -179,6 +179,15 @@ class UnitCheck {
 public:
     UnitCheck(std::string first, std::string second): x(std::move(first)),y(std::move(second)) {}
 
+    enum class Stage { plain, cycling, reversed, ordinary };
+
+    Stage evaluate(std::string const& word) {
+        if (!supported(x,y,word)) return Stage::plain;
+        if (good(word,0)) return Stage::ordinary;
+        if (good(word,1) || good(word,2) || good(word,3)) return Stage::reversed;
+        return Stage::cycling;
+    }
+
     Combined run(std::vector<Hit> const& hits) {
         Once exact, rotation, fwd, any;
         for (auto const& h : hits) {

@@ -50,7 +50,8 @@ struct Phrase {
 };
 
 template<class Visit>
-void phrases(std::string_view line, Visit visit) {
+void phrases(std::string_view line, Visit visit, unsigned width = extent) {
+    if (width < 2 || width > 14) throw std::invalid_argument("Invalid window width");
     std::vector<std::string_view> words;
     while (!line.empty()) {
         auto p = line.find(' ');
@@ -62,8 +63,8 @@ void phrases(std::string_view line, Visit visit) {
     }
     unsigned offset = 0, total = 0, right = 0;
     for (unsigned i = 0; i < words.size(); ++i) {
-        while (right < words.size() && total < extent) total += words[right++].size();
-        if (total == extent && right > i+1) {
+        while (right < words.size() && total < width) total += words[right++].size();
+        if (total == width && right > i+1) {
             Phrase phrase;
             for (unsigned j = i; j < right; ++j) phrase.append(words[j]);
             visit(phrase,offset);

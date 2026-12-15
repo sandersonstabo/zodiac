@@ -2,27 +2,9 @@
 #include "route.hpp"
 #include <iostream>
 #include <set>
-#if defined(_OPENMP)
-#include <omp.h>
-#endif
+#include "workers.hpp"
 
 namespace reversal {
-unsigned workers() {
-#if defined(_OPENMP)
-    return omp_get_max_threads();
-#else
-    return 1;
-#endif
-}
-
-unsigned current() {
-#if defined(_OPENMP)
-    return omp_get_thread_num();
-#else
-    return 0;
-#endif
-}
-
 std::ostream& operator<<(std::ostream& out, Count const& c) {
     return out << '\t' << c.direct << '\t' << c.one << '\t' << c.any << '\t' << c.extra();
 }
