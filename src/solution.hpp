@@ -29,10 +29,14 @@ public:
         if (!input.eof()) throw std::runtime_error("Cannot read key");
     }
 
+    char assignment(unsigned char sign) const {
+        return key.at(sign);
+    }
+
     std::string decode(std::string_view cipher) const {
         std::string plain;
         for (unsigned char sign : cipher) {
-            auto letter = key.at(sign);
+            auto letter = assignment(sign);
             if (!letter) throw std::invalid_argument("Sign missing from key");
             plain += letter;
         }

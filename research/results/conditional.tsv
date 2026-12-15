@@ -1,0 +1,11 @@
+key	condition	combinations	permutations	higher	ties
+z340	six	360	720	30	2
+z340	frequency	18	36	0	2
+z340	shared	48	48	2	1
+z340	both	4	4	0	1
+z340	all	7609640	342014400	3971187	216
+z408	six	360	720	52	2
+z408	frequency	36	36	2	1
+z408	shared	48	48	2	1
+z408	both	4	4	0	1
+z408	all	7462550	213127200	12357491	112
