@@ -22,3 +22,4 @@ import Zodiac.Alignment.Marks
 import Zodiac.Linkage.Structure
 import Zodiac.Lapses.Minimum
 import Zodiac.Lapses.Source
+import Zodiac.Lapses.Other
