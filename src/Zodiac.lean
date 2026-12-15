@@ -49,3 +49,4 @@ import Zodiac.Misprint.Continuation
 import Zodiac.Freedom.Index
 import Zodiac.Search.Bounds
 import Zodiac.Completion.Restricted
+import Zodiac.Alternation.Equivalence
