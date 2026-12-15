@@ -145,6 +145,8 @@ example : Zodiac.Interior.Census := Zodiac.Interior.census
 example : Zodiac.Profiles.General := Zodiac.Profiles.general
 example : Zodiac.Profiles.Thirteen := Zodiac.Profiles.thirteen
 
+example : Zodiac.Interior.Complete := Zodiac.Interior.complete
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
