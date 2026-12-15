@@ -61,6 +61,12 @@ This exercise does not constitute new blind evidence. It exposes the one systema
 
 The reusable conclusion is an exact structural relationship and a way to reject two interpretations. I did not locate this exact four-sign alignment and count in the prior sources checked, including the [observation index](https://zodiackillerciphers.com/wiki/index.php?title=Encyclopedia_of_observations), [earlier computational report](https://github.com/winchxyz/zodiac-z13-z32/blob/283893b0f6ebf50c8e84f2fa9a45e3311d04c398/REPORT.md) and [separate Z32 investigation](https://explorer.imd.fun/jobs/56d5a596-b2cb-41bc-8448-09176dc07108?steps=round-5). Priority is unverified.
 
+## Proof of the simple rotation count
+
+Lean reads the same two raw files. The [observation and uniqueness proof](../src/Zodiac/Alignment/Uniqueness.lean) identifies the shared slots and the shortage of one column at the hook. It proves that two acceptable offsets share at least one exact match among E, the hook and the crosshair. Such a match determines the offset.
+
+The [population theorem](../src/Zodiac/Alignment/Population.lean) counts ordered draws without replacement. The [blocks](../src/Zodiac/Alignment/Blocks.lean) enumerate by the one possible missing sign, with a separate block for five exact matches. After checking [the counts for offset zero](../src/Zodiac/Alignment/Count.lean), the [census](../src/Zodiac/Alignment/Census.lean) transports each set by a bijection and proves that their union is disjoint. This certifies the first row of the table. The broader search over other projections remains a C++ result.
+
 ## Reproduction
 
 Run `build/alignment` for the enumerations. The [implementation](../src/alignment.hpp) records matching offsets in bitsets and tests all five possible four-way intersections. The [tests](../tests/alignment.cpp) compare to reading each alignment directly. For the remaining tables use `build/strip build/inputs` with final argument `predict`, `cost` or `alphabet`. [Strip tests](../tests/strip.cpp) check the merging of equalities, hidden symbol predictions, alphabet orderings and masked scores. The [design record](alignment-design.md) separates the initial observation from subsequent checks.

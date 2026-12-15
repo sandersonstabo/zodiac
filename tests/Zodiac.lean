@@ -29,6 +29,11 @@ example : Zodiac.Linkage.Baseline := Zodiac.Linkage.baseline
 example : Zodiac.Linkage.WeightedProjection := Zodiac.Linkage.weightedProjection
 example : Zodiac.Linkage.RankCutoff := Zodiac.Linkage.rankCutoff
 
+example : Zodiac.Alignment.Observation := Zodiac.Alignment.observation
+example : Zodiac.Alignment.UniqueShift := Zodiac.Alignment.uniqueShift
+example : Zodiac.Alignment.Population := Zodiac.Alignment.population
+example : Zodiac.Alignment.Census := Zodiac.Alignment.census
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
