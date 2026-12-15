@@ -150,6 +150,12 @@ example : Zodiac.Interior.Complete := Zodiac.Interior.complete
 example : Zodiac.Interior.Classification := Zodiac.Interior.classification
 example : Zodiac.Interior.Forced := Zodiac.Interior.forced
 
+example : Zodiac.Spelling.Basis := Zodiac.Spelling.basis
+example : Zodiac.Spelling.Filter := Zodiac.Spelling.filter
+example : Zodiac.Spelling.Restoration := Zodiac.Spelling.restoration
+example : Zodiac.Spelling.Reference := Zodiac.Spelling.reference
+example : Zodiac.Spelling.Deletion := Zodiac.Spelling.deletion
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
