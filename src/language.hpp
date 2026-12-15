@@ -34,6 +34,18 @@ inline std::string document(Path const& path, bool tagged = false) {
     return text;
 }
 
+inline Documents general(Path const& dir) {
+    std::ifstream input(dir / "general.txt");
+    Documents texts;
+    std::string line;
+    while (std::getline(input, line)) {
+        if (line.empty()) throw std::invalid_argument("Empty reference document");
+        texts.emplace_back(std::move(line));
+    }
+    if (!input.eof() || texts.empty()) throw std::runtime_error("Missing general corpus");
+    return texts;
+}
+
 struct Sources {
     Documents train;
     Documents held;
