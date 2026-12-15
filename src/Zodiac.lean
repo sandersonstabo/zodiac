@@ -64,3 +64,6 @@ import Zodiac.Placement.Census
 import Zodiac.Placement.Leaders
 
 import Zodiac.Separators.Witness
+import Zodiac.Partial.Criterion
+
+import Zodiac.Partial.Deletions

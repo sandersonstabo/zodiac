@@ -104,6 +104,9 @@ example : Zodiac.Separators.MissingI := Zodiac.Separators.missingI
 example : Zodiac.Separators.EveryStart := Zodiac.Separators.everyStart
 example : Zodiac.Separators.FramedCost 1 := Zodiac.Separators.framedCost
 
+example : Zodiac.Partial.Criterion := Zodiac.Partial.criterion
+example : Zodiac.Partial.Deletions := Zodiac.Partial.deletions
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
