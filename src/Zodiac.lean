@@ -85,3 +85,5 @@ import Zodiac.Interior.Census
 import Zodiac.Profiles.Count
 
 import Zodiac.Interior.Checks
+
+import Zodiac.Interior.Classification

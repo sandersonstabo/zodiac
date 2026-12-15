@@ -31,37 +31,41 @@ theorem restricted {k : Key Char} (free : Free k) {a : Char} (ha : a ∈ labels)
   rw [eq]
   exact filter_in_subsets _ _
 
-theorem compatible {k : Key Char} {p : Plan} (hp : p ∈ plans) (ext : Extendable k)
+theorem compatible {k : Key Char} {p : Plan} (geo : Geometry p) (proof : Local p) (ext : Extendable k)
     (free : Free k) (ok : Ready k p) : Compatible (base k ++ p.mask) := by
   intro a
   rw [classes]
   by_cases ha : a ∈ labels
   · apply checked
-    refine certificate p hp a ha _ (restricted free ha) ?_
+    refine proof a ha _ (restricted free ha) ?_
     intro avoid j hj hthree
     exact ok j hthree ((mem_group.mp hj).2.symm ▸ avoid)
   have empty : fiber p.mask a = [] := by
     apply List.eq_nil_iff_forall_not_mem.mpr
     intro i hi
-    exact ha ((geometry _ hp).2.2.2.2.1 (value_iff.mpr ⟨i,fiber_iff.mp hi⟩))
+    exact ha (geo.2.2.2.2.1 (value_iff.mpr ⟨i,fiber_iff.mp hi⟩))
   obtain ⟨s,t⟩ := Rotation.necessary ext
   rw [empty,List.append_nil,retain_short]
   exact common_old s t a
 
-theorem construct {k : Key Char} {p : Plan} (hp : p ∈ plans) (ext : Extendable k)
+theorem assemble {k : Key Char} {p : Plan} (geo : Geometry p) (proof : Local p) (ext : Extendable k)
     (free : Free k) (ok : Ready k p) : CanUse k p.mask := by
-  have unique := (geometry _ hp).2.2.1
+  have unique := geo.2.2.1
   have small : (base k ++ p.mask).length ≤ 23 := by
-    rw [List.length_append,base,List.length_map,(geometry _ hp).2.2.2.1]
+    rw [List.length_append,base,List.length_map,geo.2.2.2.1]
     decide +kernel
   have covered : z13 ⊆ signs (base k ++ p.mask) := by
     rw [full]
     exact fun _ hi => List.mem_append_left _ (by simpa [Rotation.old] using hi)
   obtain ⟨other,valid,same,_⟩ := (criterion _ ((full k p).symm ▸ unique) covered small).mpr
-    (compatible hp ext free ok)
+    (compatible geo proof ext free ok)
   refine ⟨other,valid,?_,fun i hi => same i (List.mem_append_right _ hi)⟩
   intro j hj
   exact same (j,k j) (List.mem_append_left _ (List.mem_map.mpr
     ⟨j,by simpa [Rotation.old] using hj,rfl⟩))
+
+theorem construct {k : Key Char} {p : Plan} (hp : p ∈ plans) (ext : Extendable k)
+    (free : Free k) (ok : Ready k p) : CanUse k p.mask :=
+  assemble (geometry _ hp) (certificate _ hp) ext free ok
 
 end Zodiac.Interior
