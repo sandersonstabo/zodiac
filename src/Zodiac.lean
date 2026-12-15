@@ -8,3 +8,6 @@ import Zodiac.Alphabet.Restriction
 import Zodiac.Alphabet.Lower
 import Zodiac.Alphabet.Construction
 import Zodiac.Alphabet.Cost
+import Zodiac.Inventory.Patterns
+import Zodiac.Inventory.Census
+import Zodiac.Inventory.Capacity
