@@ -53,3 +53,4 @@ import Zodiac.Alternation.Equivalence
 import Zodiac.Counting.Phrase
 import Zodiac.Columns.Partial
 import Zodiac.Columns.Shared
+import Zodiac.Agreement.Minimum

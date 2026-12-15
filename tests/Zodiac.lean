@@ -83,6 +83,9 @@ example : Zodiac.Columns.Shared := Zodiac.Columns.shared
 example : Zodiac.Columns.Cost := Zodiac.Columns.cost
 example : Zodiac.Columns.Partial := Zodiac.Columns.partialResult
 
+example : Zodiac.Agreement.Optimal := Zodiac.Agreement.optimal
+example : Zodiac.Agreement.Characterization := Zodiac.Agreement.characterization
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
