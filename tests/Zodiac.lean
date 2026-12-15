@@ -181,6 +181,15 @@ example : Zodiac.Mixture.Bayes := Zodiac.Mixture.bayes
 example : Zodiac.Mixture.Retention := Zodiac.Mixture.retention
 example : Zodiac.Mixture.Failure := Zodiac.Mixture.failure
 
+example : Zodiac.Spacing.Emission := Zodiac.Spacing.emission
+example : Zodiac.Spacing.Join := Zodiac.Spacing.join
+example : Zodiac.Spacing.Hidden := Zodiac.Spacing.hidden
+example : Zodiac.Spacing.Marginal := Zodiac.Spacing.marginal
+
+example : Zodiac.Spacing.Suffix := Zodiac.Spacing.suffix
+example : Zodiac.Spacing.SumBound := Zodiac.Spacing.sumBound
+example : Zodiac.Spacing.Certified := Zodiac.Spacing.certified
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

@@ -103,3 +103,7 @@ import Zodiac.Appearances.Inversion
 import Zodiac.Narrow.Count
 
 import Zodiac.Mixture.Failure
+
+import Zodiac.Spacing.Channel
+
+import Zodiac.Spacing.Certificate
