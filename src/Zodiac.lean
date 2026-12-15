@@ -38,3 +38,6 @@ import Zodiac.Misprint.Construction
 import Zodiac.Misprint.Certificates
 import Zodiac.Misprint.Support
 import Zodiac.Misprint.Classification
+import Zodiac.Misprint.Transfer
+import Zodiac.Misprint.Completions
+import Zodiac.Misprint.Common

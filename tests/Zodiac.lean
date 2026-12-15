@@ -47,6 +47,8 @@ example : Zodiac.Lapses.Prediction := Zodiac.Lapses.prediction
 example : Zodiac.Misprint.Classification := Zodiac.Misprint.classification
 example : Zodiac.Misprint.CompletePatterns := Zodiac.Misprint.completePatterns
 example : Zodiac.Misprint.Consistency := Zodiac.Misprint.consistency
+example : Zodiac.Misprint.ExactLetters := Zodiac.Misprint.exactLetters
+example : Zodiac.Misprint.CommonLetters := Zodiac.Misprint.commonLetters
 
 run_cmd do
   let env ← getEnv
