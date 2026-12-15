@@ -5,7 +5,13 @@
 struct Sample {
     uint64_t total = 0, rotations = 0, extendible = 0, completions = 0;
 
-    void add(Assessment const& result) {
+    std::array<uint64_t, 3> separate{}, combined{};
+
+    void add(Assessment const& result, Breaks breaks) {
+        for (unsigned k = 0; k < 3; ++k) {
+            separate[k] += breaks.alone <= k;
+            combined[k] += breaks.joint <= k;
+        }
         ++total;
         if (auto rejection = std::get_if<Rejection>(&result)) {
             rotations += *rejection == Rejection::Shared;
@@ -18,7 +24,11 @@ struct Sample {
     }
 
     void print(std::string_view label) const {
-        std::cout << label << '\t' << total << '\t' << rotations << '\t' << extendible << '\t' << completions << '\n';
+        if (separate[0] != rotations || combined[0] != extendible)
+            throw std::logic_error("Exact and relaxed counts disagree");
+        std::cout << label << '\t' << total << '\t' << rotations << '\t' << extendible << '\t' << completions;
+        for (unsigned k = 1; k <= 2; ++k) std::cout << '\t' << separate[k] << '\t' << combined[k];
+        std::cout << '\n';
     }
 };
 
@@ -39,10 +49,11 @@ int scan_windows(Pattern const& x, Pattern const& y) {
     Sample all, whole;
     for (auto const& [reading, word] : windows) {
         auto result = assess(x, y, reading);
-        all.add(result);
-        if (word) whole.add(result);
+        auto breaks = minimum_breaks(x, y, reading);
+        all.add(result, breaks);
+        if (word) whole.add(result, breaks);
     }
-    std::cout << "sample\tstrings\trotations\textendible\tcompletions\n";
+    std::cout << "sample\tstrings\trotations\textendible\tcompletions\talone_at_most_one\tjoint_at_most_one\talone_at_most_two\tjoint_at_most_two\n";
     all.print("all");
     whole.print("whole");
     return 0;
@@ -80,6 +91,13 @@ int main(int argc, char** argv) {
             std::cout << "Unused letters " << r << "\nExisting choices for N " << n;
             if (r) std::cout << "\nChoices for K after the circle " << k;
             std::cout << "\nZ13 completions " << std::get<Options>(result).count() << '\n';
+        }
+        if (y.matches(reading)) {
+            Observation observed;
+            observed.read(y.symbols, reading);
+            auto costs = completion_costs(x, observed);
+            std::cout << "Completions with exactly one break " << costs[1] << '\n'
+                      << "Completions with exactly two breaks " << costs[2] << '\n';
         }
         return 0;
     }

@@ -21,6 +21,26 @@ unsigned brute_force(Pattern const& x, Pattern const& y, std::string const& mess
     return total;
 }
 
+void compare_costs(Pattern const& x, Pattern const& y, std::string const& text) {
+    Observation observed;
+    observed.read(y.symbols, text);
+    auto key = observed.key;
+    Costs reference{};
+    for (char c = 'A'; c <= 'Z'; ++c)
+        for (char n = 'A'; n <= 'Z'; ++n)
+            for (char k = 'A'; k <= 'Z'; ++k) {
+                key['0'] = c;
+                key['N'] = n;
+                key['K'] = k;
+                std::string a;
+                for (unsigned char sign : x.symbols) a += key[sign];
+                auto full = observed;
+                full.read(x.symbols, a);
+                ++reference[full.exceptions()];
+            }
+    assert(completion_costs(x, observed) == reference);
+}
+
 int main() {
     auto x = read_pattern("z13"), y = read_pattern("z32");
     std::mt19937 random(19700626);
@@ -30,6 +50,7 @@ int main() {
         else rest += c;
     }
     std::vector<unsigned> slots;
+    int trial = 0;
     Partitions(core, x.symbols, y.symbols).each([&](auto const& blocks) {
         for (int attempt = 0; attempt < 12; ++attempt) {
             std::array<char, 128> key{};
@@ -51,6 +72,14 @@ int main() {
             auto expected = brute_force(x, y, text);
             assert((value ? value->count() : 0u) == expected);
             if (value) slots.push_back(value->unused);
+            Observation fixed;
+            fixed.read(y.symbols, text);
+            auto counts = completion_costs(x, fixed);
+            assert(counts[0] == expected);
+            auto best = minimum_breaks(x, y, text);
+            auto start = std::ranges::find_if(counts, [](unsigned n) { return n > 0; });
+            assert(best.joint == start - counts.begin());
+            if (++trial % 137 == 0) compare_costs(x, y, text);
         }
     });
     assert(std::ranges::min(slots) == 0 && std::ranges::max(slots) > 10);

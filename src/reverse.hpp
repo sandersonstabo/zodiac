@@ -1,6 +1,7 @@
 #pragma once
 
 #include "keys.hpp"
+#include "evidence.hpp"
 #include <map>
 #include <variant>
 
@@ -96,4 +97,61 @@ inline Distribution completions(Pattern const& x, Pattern const& y) {
         }
     });
     return totals;
+}
+
+using Costs = std::array<unsigned, 4>;
+
+inline Costs completion_costs(Pattern const& x, Observation const& observed) {
+    std::string missing;
+    for (unsigned char c : x.distinct)
+        if (!observed.key.at(c)) missing += c;
+    if (missing.size() != 3) throw std::invalid_argument("Expected three private signs");
+    std::array<Costs, 8> ways{};
+    ways[0][0] = 1;
+    for (size_t i = 0; i < observed.cycles.size(); ++i) {
+        std::array<Costs, 8> next{};
+        for (unsigned mask = 0; mask < 8; ++mask) {
+            auto key = observed.key;
+            for (unsigned char c : subset(missing, mask)) key.at(c) = static_cast<char>('A' + i);
+            Cycle cycle = observed.cycles.at(i);
+            char last = 0;
+            for (unsigned char c : x.symbols) {
+                if (key.at(c) != static_cast<char>('A' + i)) continue;
+                cycle.add(static_cast<char>(c), last);
+                last = static_cast<char>(c);
+            }
+            auto cost = cycle.exceptions(2);
+            for (unsigned used = 0; used < 8; ++used) {
+                if (used & mask) continue;
+                for (unsigned k = 0; k < 4; ++k)
+                    next[used | mask][std::min(3u, k + cost)] += ways[used][k];
+            }
+        }
+        ways = next;
+    }
+    return ways[7];
+}
+
+struct Breaks {
+    unsigned alone, joint;
+};
+
+inline Breaks minimum_breaks(Pattern const& x, Pattern const& y, std::string_view reading) {
+    Observation observed;
+    observed.read(y.symbols, reading);
+    auto alone = observed.exceptions();
+    if (alone == 3) return {3, 3};
+    if (std::ranges::count_if(observed.cycles, [](auto const& c) { return c.signs.empty(); }) < 2) {
+        auto costs = completion_costs(x, observed);
+        auto hit = std::ranges::find_if(costs, [](unsigned n) { return n != 0; });
+        return {alone, static_cast<unsigned>(hit - costs.begin())};
+    }
+    std::string projection, plain;
+    for (unsigned char sign : x.symbols) {
+        if (!observed.key.at(sign)) continue;
+        projection += static_cast<char>(sign);
+        plain += observed.key.at(sign);
+    }
+    observed.read(projection, plain);
+    return {alone, observed.exceptions()};
 }

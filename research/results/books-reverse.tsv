@@ -1,3 +1,3 @@
-sample	strings	rotations	extendible	completions
-all	2236872	292179	14434	34922046
-whole	98099	12804	671	1608910
+sample	strings	rotations	extendible	completions	alone_at_most_one	joint_at_most_one	alone_at_most_two	joint_at_most_two
+all	2236872	292179	14434	34922046	1445171	180934	2161836	779616
+whole	98099	12804	671	1608910	62645	7865	93889	33389

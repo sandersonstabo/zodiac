@@ -43,3 +43,19 @@ An independent inclusion-exclusion count provides a check on the two boundary ca
 | [Speeches](results/speeches-reverse.tsv) | 1,060,018 | 125,971 | 5,781 | 4.59% |
 
 These are distinct [corpus windows](joint.md). There is no requirement for the 13-letter completion to be in the corpus in this table. Requiring both texts to come from ordinary writing makes a different test. The historical ciphers show imperfect cycling, so this filter can discard real readings.
+
+## Allowing mistakes
+
+A break means an occurrence of a plaintext letter uses a different sign from the required next one. The next step continues from the observed sign. The fixed sign values still apply everywhere. For each bound, count Z32 strings fitting that many breaks by themselves, then ask how many have some Z13 completion within the **same total budget across both messages**.
+
+| Breaks allowed | Book strings | With a Z13 completion | Speech strings | With a Z13 completion |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 292,179 | 14,434 (4.94%) | 125,971 | 5,781 (4.59%) |
+| 1 | 1,445,171 | 180,934 (12.52%) | 665,591 | 79,218 (11.90%) |
+| 2 | 2,161,836 | 779,616 (36.06%) | 1,022,473 | 353,477 (34.57%) |
+
+With at least two unused letters, minimizing breaks on Z32 and the shortened Z13 is exact. Deleting the three private signs can only reduce the number of breaks. Conversely, give one unused letter to the circle and another to N and K. Their projected sequences are `000` and `NKN`, which need no breaks. All the real-text windows above have at least five unused letters.
+
+For an individual proposal the program also counts the completions requiring exactly one or two breaks. For each plaintext letter try all eight subsets of the private signs, computing that letter's minimum number of breaks. Combine the 26 choices by dynamic programming, keeping only disjoint subsets and grouping costs of three or more together. [Tests](../tests/reverse.cpp) compare this method with direct assignment of all three signs.
+
+The converse is especially fragile. Every one of the 255 strict Z13 partitions fits some Z32 with at most one break. A rejected partition must contain one of [the two forbidden triples](rotations.md). They cannot both occur, since the crosshair and M cannot share a rotation in Z13. In the offending group, remove the one Z32 transition from the hook to the other shared sign. No other conflict remains. Thus **one broken turn erases all of the additional exclusions on strict Z13 readings** when the number of signs per letter is free.
