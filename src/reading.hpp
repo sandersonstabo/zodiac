@@ -8,10 +8,6 @@
 #include <sstream>
 #include <vector>
 
-inline bool uppercase(char letter) {
-    return letter >= 'A' && letter <= 'Z';
-}
-
 inline std::string in_order(std::string_view raw, std::vector<size_t> const& positions) {
     if (raw.size() != positions.size()) throw std::invalid_argument("Incomplete route");
     std::vector<bool> seen(raw.size());

@@ -9,6 +9,10 @@
 #include <utility>
 #include <vector>
 
+inline bool uppercase(char letter) {
+    return letter >= 'A' && letter <= 'Z';
+}
+
 struct Pattern {
     std::string symbols;
     std::vector<std::pair<size_t, size_t>> equalities;

@@ -64,20 +64,26 @@ public:
     }
 
     Evidence read(std::string_view guess) const {
+        if (!std::ranges::all_of(guess, uppercase)) throw std::invalid_argument("Guess must be normalized");
+        return partial(guess);
+    }
+
+    Evidence partial(std::string_view guess) const {
         Evidence evidence;
         int delta = static_cast<int>(guess.size()) - static_cast<int>(repeats.length);
         if (delta < -1 || delta > 1) return evidence;
-        if (!std::ranges::all_of(guess, [](char c) { return c >= 'A' && c <= 'Z'; }))
-            throw std::invalid_argument("Guess must be normalized");
+        if (!std::ranges::all_of(guess, [](char c) { return uppercase(c) || c == '.'; }))
+            throw std::invalid_argument("Invalid partial guess");
+        auto letter = [&](int i) { return guess[i] == '.' ? '\0' : guess[i]; };
         evidence.gap = delta != 0;
         if (delta == 0) {
-            record(evidence, [&](int i) { return guess[i]; });
+            record(evidence, letter);
         } else if (delta == 1) {
             for (int j = 0; j <= static_cast<int>(repeats.length); ++j)
-                record(evidence, [&](int i) { return guess[i + (i >= j)]; });
+                record(evidence, [&](int i) { return letter(i + (i >= j)); });
         } else {
             for (int j = 0; j < static_cast<int>(repeats.length); ++j)
-                record(evidence, [&](int i) { return i == j ? '\0' : guess[i - (i > j)]; });
+                record(evidence, [&](int i) { return i == j ? '\0' : letter(i - (i > j)); });
         }
         return evidence;
     }
