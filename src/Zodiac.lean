@@ -27,3 +27,10 @@ import Zodiac.Lapses.Floor
 import Zodiac.Lapses.Frontier
 import Zodiac.Lapses.Majority
 import Zodiac.Lapses.Forecast
+import Zodiac.Misprint.Reading
+import Zodiac.Misprint.Charges
+import Zodiac.Misprint.Minimum
+import Zodiac.Misprint.Anchors
+import Zodiac.Misprint.Screen
+import Zodiac.Misprint.Restriction
+import Zodiac.Misprint.Ending
