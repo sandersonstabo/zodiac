@@ -1,0 +1,7 @@
+# Which links carry the language score?
+
+This is an exploratory follow-up. The [placement test](linkage-plan.md) scores the printed links highly. With both special marks fixed, the [column test](alignment.md) admits six triples. I checked their ranks and found that ELH beats AEM in both corpora with both context lengths. This made me want to see which links actually contribute, including whether the adjacency of A and M accounts for much of the score.
+
+For each of the six triples, compute the total weight ratio for every subset of the five proposed links. For the empty set the ratio must be one. For each subset distribute the base-two logarithm of the ratio into interactions by subtracting those already credited to strict subsets. Sum the interactions that contain each position, splitting them equally among their members. These shares must add to the full log ratio and are an accounting device. For the full five-letter projection, report the heaviest assignments and check the mass in rare-letter runs.
+
+Compare ranks under two restrictions, chosen after seeing the printed sites. First require the proposed A and M to be neighbors in Z32 in the same order as at the end of Z13. Then require the entire sequence hook, A, M to remain consecutive in that order in Z32. The fixed hook makes this second comparison a test of E alone. Neither conditional comparison has an independent significance level.
