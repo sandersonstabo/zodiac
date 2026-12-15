@@ -158,6 +158,10 @@ example : Zodiac.Spelling.Deletion := Zodiac.Spelling.deletion
 
 example : Zodiac.Spelling.Example.Unique := Zodiac.Spelling.Example.unique
 
+example : Zodiac.Multiplicity.Variable := Zodiac.Multiplicity.variableBound
+example : Zodiac.Multiplicity.Regular := Zodiac.Multiplicity.regular
+example : Zodiac.Multiplicity.Control := Zodiac.Multiplicity.control
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
