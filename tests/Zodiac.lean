@@ -93,6 +93,9 @@ example : Zodiac.Capacities.Intersection := Zodiac.Capacities.intersection
 example : Zodiac.Capacities.Census := Zodiac.Capacities.census
 example : Zodiac.Capacities.Support := Zodiac.Capacities.support
 
+example : Zodiac.Placement.Census := Zodiac.Placement.census
+example : Zodiac.Placement.Both := Zodiac.Placement.both
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

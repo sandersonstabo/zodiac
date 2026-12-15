@@ -67,6 +67,10 @@ The [completion study](completion.md) proves the exact number of complete upperc
 
 [Agreement](../src/Zodiac/Agreement/Statements.lean) proves optimality for arbitrary finite observations, including ties. [Columns](../src/Zodiac/Columns/Statements.lean) tests the shared seats against Z408 and proves both attainable word-placement bounds. [Tail](../src/Zodiac/Tail/Statements.lean) covers the 1,080 rearrangements of signs within the same plaintext letter and tests all six Z13 alignments. See the [column study](columns.md) for assumptions, controls and separate measurements.
 
+## Movable unit words
+
+[Placement](../src/Zodiac/Placement/Statements.lean) proves both exact counts of universally available positions and the resulting extension of every Z13 key under ordinary substitution. The [postscript study](clues.md) gives the distinction between movable and fixed words.
+
 ## Counts by letter capacity
 
 [Intersection, Census and Support](../src/Zodiac/Capacities/Statements.lean) count distinct Z13 readings under the two solved key profiles, separately and together. [The inventory study](inventory.md) distinguishes the proved Z13 capacity tests from the additional construction of a full key with the same capacities.

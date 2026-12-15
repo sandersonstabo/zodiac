@@ -59,3 +59,5 @@ import Zodiac.Tail.Counts
 
 import Zodiac.Capacities.Census
 import Zodiac.Capacities.Support
+
+import Zodiac.Placement.Census

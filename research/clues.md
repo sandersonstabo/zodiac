@@ -2,6 +2,14 @@
 
 The [July postscript](https://www.zodiackiller.com/LL5HR.html) describes the subject of Z32. It does not say the same words will appear in the plaintext. The following tests distinguish a known ending, movable words and whole phrases. No locations or physical interpretations enter the scoring.
 
+## What movable words cannot decide
+
+If each sign has a fixed letter with no other restriction, **every Z13 key extends to Z32 containing both unit words in either order**. The extension can depend on the chosen order and positions. For example, starting RADIANS at 1 and INCHES at 13 uses no Z13 sign. Starting INCHES at 1 and RADIANS at 15 also works. These starts are counted from one, with the two rows joined.
+
+Of 210 nonoverlapping placements in each order, exactly 17 with RADIANS first and 21 with INCHES first work for every Z13 key. These also give the smallest possible numbers of placements for one key. A key that maps every Z13 sign to Z attains both bounds because neither word contains Z.
+
+The [Lean proof](../src/Zodiac/Placement/Census.lean) uses the actual sequences. [Extension](../src/Zodiac/Placement/Extension.lean) shows that testing the constant Z key suffices. If it extends, the two words cannot have touched any old sign. Retaining any other old assignments and filling in just the new observations therefore works. The [statements](../src/Zodiac/Placement/Statements.lean) permit several signs to stand for a single letter. They impose no word breaks outside the anchors, no language requirement for the rest of Z32 and no order on the use of alternative signs. The [rotation test](repairs.md) adds a restriction on that order.
+
 ## A short deduction
 
 Suppose the last six letters are **INCHES** in printed order. Then Z32 positions 27 and 29, signs E and the crosshair, represent I and C. If the same key also applies to Z13, its second and fourth letters have to be I and C. Of [4,833 different strings](historical-screen.md), 4,705 meet Z13's own pattern exactly. Just **three** survive this ending. None is in the filtered 67. This gives a necessary condition, not three identifications.
