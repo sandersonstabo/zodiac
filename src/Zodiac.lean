@@ -93,3 +93,5 @@ import Zodiac.Spelling.Pairs
 import Zodiac.Spelling.Unique
 
 import Zodiac.Multiplicity.Uniform
+
+import Zodiac.Catalog.Split

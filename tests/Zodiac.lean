@@ -162,6 +162,11 @@ example : Zodiac.Multiplicity.Variable := Zodiac.Multiplicity.variableBound
 example : Zodiac.Multiplicity.Regular := Zodiac.Multiplicity.regular
 example : Zodiac.Multiplicity.Control := Zodiac.Multiplicity.control
 
+example : Zodiac.Catalog.Classification := Zodiac.Catalog.classification
+example : Zodiac.Catalog.Facets := Zodiac.Catalog.facets
+example : Zodiac.Catalog.Minimal := Zodiac.Catalog.minimal
+example : Zodiac.Catalog.Least := Zodiac.Catalog.least
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
