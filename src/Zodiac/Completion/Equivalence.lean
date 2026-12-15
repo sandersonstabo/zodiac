@@ -43,8 +43,8 @@ theorem cycles (t : Test p g) (left : Left p g k a n u v) (l : Char) :
     rw [empty]
     exact emptyStart (t.follows l)
 
-theorem sufficient (ok : possible p) (t : Test p g) : Achievable p g := by
-  obtain ⟨k,a,n,u,v,left⟩ := makeLeft ok t
+theorem realizedDraft (ok : possible p) (t : Test p g) (left : Left p g k a n u v) :
+    Realized p (draft p a n u v) k ∧ Agrees p g (draft p a n u v) k := by
   let f := draft p a n u v
   have aligned : Agrees p g f k := fun i hi =>
     (congrArg k (rightDraft i hi)).trans (left.pair.ready.preserve i hi)
@@ -56,7 +56,11 @@ theorem sufficient (ok : possible p) (t : Test p g) : Achievable p g := by
     · have rwds := t.words _ r
       rw [spell] at r
       exact (aligned _ (inBounds (permitted ok) _ r)).trans rwds
-  exact ⟨f,k,⟨correct,limited ok left.pair.kept correct⟩,aligned⟩
+  exact ⟨⟨correct,limited ok left.pair.kept correct⟩,aligned⟩
+
+theorem sufficient (ok : possible p) (t : Test p g) : Achievable p g := by
+  obtain ⟨k,a,n,u,v,left⟩ := makeLeft ok t
+  exact ⟨_,k,realizedDraft ok t left⟩
 
 theorem characterization : Characterization := fun _ ok _ => ⟨necessaryTest ok,sufficient ok⟩
 

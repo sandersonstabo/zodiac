@@ -8,6 +8,8 @@ variable {p : Placement} {a n u v : Char} {k g : Key Char}
 
 structure Left (p : Placement) (g k : Key Char) (a n u v : Char) : Prop where
   pair : Pair p g k u v
+  inA : a ∈ observed
+  inN : n ∈ observed
   keyA : k 'A' = 'A'
   keyM : k 'M' = 'N'
   keyZ : k 'z' = 'R'
@@ -34,7 +36,8 @@ theorem makeLeft (ok : possible p) (t : Test p g) : ∃ k a n u v, Left p g k a 
   obtain ⟨n,seenN,goodN⟩ := twoStart (t.follows _) hn
   have e := singleE (permitted ok) t.only
   have he : '0' ∈ Stream p g 'E' := by simp [e]
-  refine ⟨k,a,n,u,v,both,onStream both.ready ha,onStream both.ready hn,onStream both.ready hr,
+  refine ⟨k,a,n,u,v,both,stockOfStream ok seenA,stockOfStream ok seenN,
+    onStream both.ready ha,onStream both.ready hn,onStream both.ready hr,
     onStream both.ready hu,onStream both.ready he,onStream both.ready seenA,onStream both.ready seenN,
     goodA,goodN,oneStart (t.follows _) hr,oneStart (t.follows _) hu,?_,
     Freedom.shortCommon (by decide) t.d,?_⟩

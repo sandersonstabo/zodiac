@@ -71,6 +71,7 @@ example : Zodiac.Search.Global := Zodiac.Search.global
 example : Zodiac.Search.MissingMass := Zodiac.Search.missingMass
 example : Zodiac.Completion.Canonical := Zodiac.Completion.canonical
 example : Zodiac.Completion.Characterization := Zodiac.Completion.characterization
+example : Zodiac.Completion.Restricted := Zodiac.Completion.restricted
 
 run_cmd do
   let env ← getEnv
