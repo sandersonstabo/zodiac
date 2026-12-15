@@ -67,6 +67,13 @@ Lean reads the same two raw files. The [observation and uniqueness proof](../src
 
 The [population theorem](../src/Zodiac/Alignment/Population.lean) counts ordered draws without replacement. The [blocks](../src/Zodiac/Alignment/Blocks.lean) enumerate by the one possible missing sign, with a separate block for five exact matches. After checking [the counts for offset zero](../src/Zodiac/Alignment/Count.lean), the [census](../src/Zodiac/Alignment/Census.lean) transports each set by a bijection and proves that their union is disjoint. This certifies the first row of the table. The broader search over other projections remains a C++ result.
 
+The [fixed-mark proof](../src/Zodiac/Alignment/Marks.lean) also checks all legal choices of three capital positions with the two special marks fixed. If four signs match, at least one mark must match. They require different shifts, so every capital must match. The six placements below are exhaustive. Each is close and none is perfect. The letters in the right column label the positions that would be given to A, E and M in that order. They say nothing about the original plaintext.
+
+| First sign of Z13 | Triples of positions in Z32 |
+|---:|---|
+| 6 | MLF, MLH, ELF, ELH |
+| 7 | AEM (observed), HEM |
+
 ## Reproduction
 
 Run `build/alignment` for the enumerations. The [implementation](../src/alignment.hpp) records matching offsets in bitsets and tests all five possible four-way intersections. The [tests](../tests/alignment.cpp) compare to reading each alignment directly. For the remaining tables use `build/strip build/inputs` with final argument `predict`, `cost` or `alphabet`. [Strip tests](../tests/strip.cpp) check the merging of equalities, hidden symbol predictions, alphabet orderings and masked scores. The [design record](alignment-design.md) separates the initial observation from subsequent checks.

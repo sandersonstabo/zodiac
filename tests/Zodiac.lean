@@ -33,6 +33,7 @@ example : Zodiac.Alignment.Observation := Zodiac.Alignment.observation
 example : Zodiac.Alignment.UniqueShift := Zodiac.Alignment.uniqueShift
 example : Zodiac.Alignment.Population := Zodiac.Alignment.population
 example : Zodiac.Alignment.Census := Zodiac.Alignment.census
+example : Zodiac.Alignment.Restricted := Zodiac.Alignment.restricted
 
 run_cmd do
   let env ← getEnv
