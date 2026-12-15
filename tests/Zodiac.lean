@@ -78,6 +78,11 @@ example : Zodiac.Alternation.KeyCriterion := Zodiac.Alternation.keyCriterion
 example : Zodiac.Counting.Total := Zodiac.Counting.total
 example : Zodiac.Counting.AddedPhrase := Zodiac.Counting.addedPhrase
 
+example : Zodiac.Columns.Observation := Zodiac.Columns.observation
+example : Zodiac.Columns.Shared := Zodiac.Columns.shared
+example : Zodiac.Columns.Cost := Zodiac.Columns.cost
+example : Zodiac.Columns.Partial := Zodiac.Columns.partialResult
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
