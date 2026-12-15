@@ -16,7 +16,7 @@ inline size_t reindex(size_t index, int base, std::array<size_t, 5> const& steps
 
 inline Tensor marginal(Tensor const& x, char omitted, int base) {
     std::string axes = x.axes;
-    if (axes.size() != 5 || !x.contains(omitted)) throw std::invalid_argument("Invalid omitted label");
+    if (!x.contains(omitted)) throw std::invalid_argument("Invalid omitted label");
     std::erase(axes, omitted);
     Tensor result(axes, base);
     auto stride = x.stride(omitted, base);
