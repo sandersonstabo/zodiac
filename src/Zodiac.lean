@@ -97,3 +97,5 @@ import Zodiac.Multiplicity.Uniform
 import Zodiac.Catalog.Split
 
 import Zodiac.Grid.Control
+
+import Zodiac.Appearances.Inversion
