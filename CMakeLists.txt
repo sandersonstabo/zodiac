@@ -17,7 +17,7 @@ target_include_directories(exact INTERFACE "${GMP_INCLUDE}" "${GMPXX_INCLUDE}")
 
 option(NATIVE "Enable SIMD instructions supported on this machine" ON)
 
-foreach(name IN ITEMS scan joint layout rotation evidence inventory reverse short reorder tolerance)
+foreach(name IN ITEMS scan joint layout rotation evidence inventory reverse short reorder tolerance reading)
     add_executable(${name} src/${name}.cpp)
     if(name MATCHES "^(rotation|reverse|reorder|tolerance)$")
         target_link_libraries(${name} PRIVATE exact)
