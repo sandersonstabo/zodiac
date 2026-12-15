@@ -1,0 +1,23 @@
+import Zodiac
+import Lean
+
+open Lean Elab Command
+
+example : Zodiac.DirectCriterion := Zodiac.direct
+example : Zodiac.EndingCriterion := Zodiac.ending
+example : Zodiac.NeumanMinimum := Zodiac.neuman
+
+run_cmd do
+  let env ← getEnv
+  let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
+  let mut count : Nat := 0
+  for (name, decl) in env.constants do
+    if !(`Zodiac).isPrefixOf name then continue
+    if decl.isAxiom then throwError "Unexpected axiom {name}"
+    if !decl.isTheorem then continue
+    let dependencies ← collectAxioms name
+    for ax in dependencies do
+      unless allowed.contains ax do
+        throwError "{name} depends on {ax}"
+    count := count + 1
+  logInfo m!"Audited {count} theorems in Zodiac"
