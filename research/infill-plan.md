@@ -16,3 +16,14 @@ For the actual minimum mascot placements, require the correct signs to admit all
 - Use the 1,244 books with every 97th book starting at zero withheld for validation. Draw 80% of training examples from the remaining books and 20% from the four-fifths of Brown. Pool the two smoothed short-context transition tables with the same 80 and 20 weights. For a target, condition on the contiguous observed run on either side, with up to four letters in each direction. The letter baseline ignores both contexts.
 - For adaptation, replace 25% of each short-context transition with the 1969 model. For the peer experiment replace 10% of those mixed transitions with the model from the opposite solved message. Recompute the conditional distribution. To adjust the neural output multiply its probabilities by this conditional distribution divided by the general short-context distribution. Renormalize. The writer experiments measure sensitivity to these fixed settings.
 - Score each initially missing position with all gaps open, with just that letter missing and with earlier guesses restored to their true values in sequence. In sequential order compare the numbers of known immediate neighbors, then the numbers at distances two, three and four. Resolve equal scores to the left. For actual search retain 32 distinct partial completions at each step using accumulated log probability. Report any cases where a discarded branch still had enough probability to beat the winner. A beam win without a bound on discarded branches does not imply a global optimum.
+
+## Scoring the 19 four-correction placements
+
+Use the mask in the verified table and the same order for all trials at that placement. Do not reveal a future forced value during the search. Score using the probability of each actual letter, without renormalizing after a key rule rules out a letter. Use the following four comparisons with both the general and 1969-adjusted models.
+
+- Open filling allows all 26 letters at the gaps.
+- The key test requires the exact minimum corrections with any sign inventory.
+- The inventory test also uses only signs that were actually printed.
+- In the two forward placements test YOU AND at 6–11 under the inventory restriction. Score those newly supplied letters as guesses when they come up in the original order.
+
+Use width 32 as for the passage test. Check sensitivity to a wider search and keep the largest surviving score discarded for each search. A better score at one placement than another need not imply a better fit to the ciphertext. Different amounts of information were disclosed and there is no probability assigned to the masks themselves. Use whole-text readings for checking plausibility, not to assert a historical conclusion.
