@@ -1,0 +1,7 @@
+# Language check on the smallest positive placement
+
+The [short-text comparison](units.md) found 6,069 possible readings when INCHES starts at 7 and RADIANS at 26. The [complete-key comparison](mass-plan.md) makes this placement worth a closer look because its short support is minimal but it has more complete keys than some of the most inclusive placements. The template fixes seven letters of Z13 to C A I H N C H, in their observed order. This is a selected case.
+
+Before examining the score winners, fix one comparison. Permute the five different fixed plaintext values C A I H N in all 120 ways, renaming them everywhere in the already admissible short strings. This preserves their repetition patterns and substitution relationships. Each comparison has exactly 6,069 distinct readings. Sum the probabilities of all readings under the existing general causal five-gram model without a prefix. Rank by the total, counting ties. Also record the strongest singleton score, the fraction of mass in the best guess, and the same checks under the corrected writer mixture and the four-letter context MEIS. These are diagnostics. Compare complete and one-change matches in the solved texts and the archived general corpus, separating occurrences from different sources. The test asks whether this letter order looks more like prose than its own rearrangements. It cannot establish intended unit positions or identify a person.
+
+Check the 6,069 support by direct substitution and characterize the exact allowed letters in Lean.
