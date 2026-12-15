@@ -41,6 +41,10 @@ The [constructions](../src/Zodiac/Alphabet/Construction.lean) attain the bound. 
 
 The table counts equality patterns. A pattern that uses more plaintext letters has more ways to choose their names. A share of this table is therefore neither a fraction of named keys nor a probability of a reading.
 
+## Spelling and sign errors in Z408
+
+The [cycle study](lapses.md) gives all seven minimum-error decisions for the first 272 signs and proves the six affected sign orders unique. The [penalty statements](../src/Zodiac/Lapses/Penalty.lean) classify all optima for every positive rational price of a changed position. The [prediction statement](../src/Zodiac/Lapses/Prediction.lean) specifies four scheduled signs common to all seven fits.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
