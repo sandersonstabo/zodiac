@@ -97,6 +97,13 @@ example : Zodiac.Placement.Census := Zodiac.Placement.census
 example : Zodiac.Placement.Both := Zodiac.Placement.both
 example : Zodiac.Placement.Leaders := Zodiac.Placement.checked
 
+example : Zodiac.Separators.Private := Zodiac.Separators.privateCycle
+example : Zodiac.Separators.Characterization := Zodiac.Separators.characterization
+example : Zodiac.Separators.Pattern := Zodiac.Separators.pattern
+example : Zodiac.Separators.MissingI := Zodiac.Separators.missingI
+example : Zodiac.Separators.EveryStart := Zodiac.Separators.everyStart
+example : Zodiac.Separators.FramedCost 1 := Zodiac.Separators.framedCost
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

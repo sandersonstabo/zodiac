@@ -62,3 +62,5 @@ import Zodiac.Capacities.Support
 
 import Zodiac.Placement.Census
 import Zodiac.Placement.Leaders
+
+import Zodiac.Separators.Witness
