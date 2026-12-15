@@ -81,3 +81,5 @@ import Zodiac.Interior.Cover
 import Zodiac.Interior.Optimal
 
 import Zodiac.Interior.Census
+
+import Zodiac.Profiles.Count
