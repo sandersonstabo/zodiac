@@ -70,3 +70,9 @@ H....YOUAND..Y.RADIANSINCHESR...
 ```
 
 An ordinary phrase can fit a few of the exposed letters. That alone does not explain the rest of either line. A fluent reading requiring another E would exceed the minimum or change an assumption.
+
+## How many different completions?
+
+[Lower](../src/Zodiac/Freedom/Counts.lean) gives at least **512,000,000,000 different long strings for each of the 19 placements**. [Phrases](../src/Zodiac/Freedom/Counts.lean) still gives **1,280,000,000 per forward placement with YOU AND added**. These count different readings with the same corrected signs within each family. They use only the original sign inventory and uppercase letters. They say nothing about how many readings would make sense as English.
+
+The [construction](../src/Zodiac/Freedom/Families.lean) starts from a specific four-correction witness. It chooses 20 letters which each occur at most once in the short reading and whose entire collection of long signs has no repetitions. [Reassignment](../src/Zodiac/Freedom/Reassign.lean) proves that the uncommitted signs within that collection can be moved among those letters at will. Their projections remain valid fragments. Nine independently movable signs give the first bound, seven the second. [Index](../src/Zodiac/Freedom/Index.lean) proves injectivity from the stated finite ranges into the resulting readings. No multiplication by the number of placements or the number of error patterns is assumed.

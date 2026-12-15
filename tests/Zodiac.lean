@@ -63,6 +63,10 @@ example : Zodiac.Slots.Incomplete := Zodiac.Slots.incomplete
 example : Zodiac.Misprint.OnlyE := Zodiac.Misprint.onlyE
 example : Zodiac.Misprint.MissingSigns := Zodiac.Misprint.missingSigns
 example : Zodiac.Misprint.Continuation := Zodiac.Misprint.continuation
+example : Zodiac.Freedom.Many := Zodiac.Freedom.many
+example : Zodiac.Freedom.ManyPhrases := Zodiac.Freedom.manyPhrases
+example : Zodiac.Freedom.Lower := Zodiac.Freedom.lower
+example : Zodiac.Freedom.Phrases := Zodiac.Freedom.phrases
 
 run_cmd do
   let env ← getEnv
