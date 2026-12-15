@@ -99,3 +99,5 @@ import Zodiac.Catalog.Split
 import Zodiac.Grid.Control
 
 import Zodiac.Appearances.Inversion
+
+import Zodiac.Narrow.Count
