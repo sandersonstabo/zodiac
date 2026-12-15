@@ -71,4 +71,7 @@ def PatternCost : Prop :=
     (slot : I → B) (u v : I → A) (n : Nat), SamePattern u v →
       (Realizable sites slot u n ↔ Realizable sites slot v n)
 
+def Incomplete : Prop :=
+  ∀ x y : Word, Common x y → ∀ a ∈ x, a ∉ y → y.Nodup
+
 end Zodiac.Slots

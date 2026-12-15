@@ -44,3 +44,5 @@ import Zodiac.Misprint.Common
 import Zodiac.Misprint.Table
 import Zodiac.Slots.Phase
 import Zodiac.Slots.Matching
+import Zodiac.Misprint.Absent
+import Zodiac.Misprint.Continuation

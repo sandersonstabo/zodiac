@@ -59,6 +59,10 @@ example : Zodiac.Slots.CrossLetter := Zodiac.Slots.crossLetter
 example : Zodiac.Slots.SignBudget := Zodiac.Slots.signBudget
 example : Zodiac.Slots.SingleNewSign := Zodiac.Slots.singleNewSign
 example : Zodiac.Slots.PatternCost := Zodiac.Slots.patternCost
+example : Zodiac.Slots.Incomplete := Zodiac.Slots.incomplete
+example : Zodiac.Misprint.OnlyE := Zodiac.Misprint.onlyE
+example : Zodiac.Misprint.MissingSigns := Zodiac.Misprint.missingSigns
+example : Zodiac.Misprint.Continuation := Zodiac.Misprint.continuation
 
 run_cmd do
   let env ← getEnv

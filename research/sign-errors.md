@@ -55,3 +55,18 @@ The [full table](results/misprint/forced.tsv) includes the other order as well. 
 [Classification](../src/Zodiac/Misprint/Statements.lean) states the primary result. [Charges](../src/Zodiac/Misprint/Charges.lean) and [Minimum](../src/Zodiac/Misprint/Minimum.lean) prove the disjoint cost bound. [Restriction](../src/Zodiac/Misprint/Restriction.lean) connects the finite screen to arbitrary keys and arbitrary sign errors. [Circle](../src/Zodiac/Misprint/Circle.lean) identifies the boundary cases. [Certificates](../src/Zodiac/Misprint/Certificates.lean) checks explicit constructions in eight batches. [CompletePatterns](../src/Zodiac/Misprint/Classification.lean) proves both directions of the position classification.
 
 [Completions](../src/Zodiac/Misprint/Completions.lean) proves the simultaneous differences at all free sites. [Common](../src/Zodiac/Misprint/Common.lean) proves the intersection. The [table check](../src/Zodiac/Misprint/Table.lean) reads the TSV and proves exact character equality with the calculated rows. See [proof verification](proofs.md) for the commands.
+
+## What the free sites cannot say
+
+[OnlyE](../src/Zodiac/Misprint/UniqueLetter.lean) proves an extra restriction across all 19 placements and all completions. **The E in INCHES is the only E in the long reading.** Even in the cases where Z13 position 7 is changed, the three Es in the short text use at most two signs. The only candidate besides the circled sign in those cases occurs just once in Z32.
+
+[MissingSigns](../src/Zodiac/Misprint/Absent.lean) also excludes D as the value of any repeated corrected sign in Z32. At least one of F and M has the same restriction. The reason is [general](../src/Zodiac/Slots/Absence.lean). If a sign occurs in the cycle for the first message but is absent in the second, the second cannot traverse a full period for that letter. It cannot repeat any member of that cycle. Repeated plaintext letters remain possible through distinct signs.
+
+One interpretation of the fixed UAN is YOU AND from positions 6 to 11. [Continuation](../src/Zodiac/Misprint/Continuation.lean) proves that reading YOU there already forces the two forward placements. The O-shaped sign at 6 repeats at 14, so Y must appear again. Both patterns below are attainable, using only observed signs. The added D is a hypothesis. Dots are individually unspecified and remain subject to the cycle and key rules.
+
+```text
+H....YOUAND..YRADIANS.INCHESR...
+H....YOUAND..Y.RADIANSINCHESR...
+```
+
+An ordinary phrase can fit a few of the exposed letters. That alone does not explain the rest of either line. A fluent reading requiring another E would exceed the minimum or change an assumption.
