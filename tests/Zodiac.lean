@@ -24,6 +24,11 @@ example : Zodiac.Clues.UnitExclusions := Zodiac.Clues.unitExclusions
 
 example : Zodiac.Clues.NeumanRotation := Zodiac.Clues.neumanRotation
 
+example : Zodiac.Linkage.Factorization := Zodiac.Linkage.factorization
+example : Zodiac.Linkage.Baseline := Zodiac.Linkage.baseline
+example : Zodiac.Linkage.WeightedProjection := Zodiac.Linkage.weightedProjection
+example : Zodiac.Linkage.RankCutoff := Zodiac.Linkage.rankCutoff
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
