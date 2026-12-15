@@ -67,6 +67,7 @@ int main(int argc, char** argv) {
         auto const& trial = cases[i];
         auto plan = Strategy(trial.x,signature,m);
         auto table = plan.compute(trial.x,std::string(signature),m);
+        buffers() = Bins{};
         double norm = table.normalize();
         std::cerr << i << '\t' << plan.order.width << '\t' << plan.order.work << '\t' << norm << '\n';
         Prior distribution(std::move(table),m);
