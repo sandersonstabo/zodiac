@@ -73,6 +73,12 @@ The [completion study](completion.md) proves the exact number of complete upperc
 
 [Partial assignments](../src/Zodiac/Partial/Statements.lean) characterize when a consistent distinct-sign assignment covering the short cipher with at most 23 bindings extends to a complete rotating key. Deleting up to k observations is equivalent to matching a subsequence of the required length, even if the observations repeat. [Costs](../src/Zodiac/Placement/Costs.lean) specifies 14 readings. [Leaders](../src/Zodiac/Placement/Leaders.lean) proves the exact minimum number of unit-letter errors in each direction by combining lower bounds with constructive witnesses. The [unit study](units.md) separates those proofs from counts over the entire candidate space.
 
+[Four placements](interior.md) give an exact test when the repeated Z13 signs avoid the unit letters. [Classification](../src/Zodiac/Interior/Classification.lean) proves that there are twelve minimum covers up to order. They share one compulsory placement. [Census](../src/Zodiac/Interior/Census.lean) counts the resulting union of distinct short readings.
+
+## Reversing words
+
+[Reversal](../src/Zodiac/Reversal/Statements.lean) extracts the 34 final positions from the saved Z340 order. The proof checks each clipped order and characterizes admissibility under a shared key. [Profiles](../src/Zodiac/Profiles/Statements.lean) counts a distinguished block with any number of disjoint unordered pairs among the remaining cells. With block size three, three pairs and 13 cells, the count is 900,900. The [search results](reversal.md) use that comparison population.
+
 ## A separator interpretation
 
 [Separators](../src/Zodiac/Separators/Statements.lean) treats the circled signs as three spaces. Under the [framed hypothesis](separators.md), the seven signs between the two Os carry RADIANS. [Framed](../src/Zodiac/Framed/Statements.lean) classifies the room for INCHES for every resulting short reading, counts each cost class, and identifies the possible replacement letters for its initial I. The premise that the spaces and frame were intentional remains a hypothesis.
