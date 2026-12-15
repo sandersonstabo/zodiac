@@ -167,6 +167,9 @@ example : Zodiac.Catalog.Facets := Zodiac.Catalog.facets
 example : Zodiac.Catalog.Minimal := Zodiac.Catalog.minimal
 example : Zodiac.Catalog.Least := Zodiac.Catalog.least
 
+example : Zodiac.Grid.Product := Zodiac.Grid.product
+example : Zodiac.Grid.Coffee := Zodiac.Grid.coffee
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
