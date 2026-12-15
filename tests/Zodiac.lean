@@ -190,6 +190,8 @@ example : Zodiac.Spacing.Suffix := Zodiac.Spacing.suffix
 example : Zodiac.Spacing.SumBound := Zodiac.Spacing.sumBound
 example : Zodiac.Spacing.Certified := Zodiac.Spacing.certified
 
+example : Zodiac.Spacing.Normalization := Zodiac.Spacing.normalization
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

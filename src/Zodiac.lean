@@ -107,3 +107,5 @@ import Zodiac.Mixture.Failure
 import Zodiac.Spacing.Channel
 
 import Zodiac.Spacing.Certificate
+
+import Zodiac.Spacing.Normalization
