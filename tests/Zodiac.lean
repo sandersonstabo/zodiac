@@ -22,6 +22,8 @@ example : Zodiac.Inventory.TightBound := Zodiac.Inventory.tightBound
 
 example : Zodiac.Clues.UnitExclusions := Zodiac.Clues.unitExclusions
 
+example : Zodiac.Clues.NeumanRotation := Zodiac.Clues.neumanRotation
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

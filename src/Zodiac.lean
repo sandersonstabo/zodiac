@@ -13,3 +13,5 @@ import Zodiac.Inventory.Census
 import Zodiac.Inventory.Capacity
 import Zodiac.Clues.Masks
 import Zodiac.Clues.Exclusions
+import Zodiac.Clues.Cost
+import Zodiac.Clues.Witness
