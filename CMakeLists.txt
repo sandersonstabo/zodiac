@@ -76,7 +76,7 @@ if(BUILD_TESTING)
     endforeach()
 endif()
 
-foreach(name IN ITEMS controls rank occurrences)
+foreach(name IN ITEMS controls rank occurrences verify)
     add_executable(${name} src/exhaustive/${name}.cpp)
     if(NATIVE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
         target_compile_options(${name} PRIVATE -march=native)
@@ -93,6 +93,7 @@ endif()
 
 if(OpenMP_CXX_FOUND)
     target_link_libraries(rank PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(verify PRIVATE OpenMP::OpenMP_CXX)
 endif()
 
 if(BUILD_TESTING AND NATIVE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
