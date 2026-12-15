@@ -71,3 +71,5 @@ import Zodiac.Partial.Deletions
 import Zodiac.Framed.Census
 
 import Zodiac.Framed.Initial
+
+import Zodiac.Components.Partition

@@ -114,6 +114,15 @@ example : Zodiac.Framed.Census := Zodiac.Framed.census
 example : Zodiac.Framed.InitialLetters := Zodiac.Framed.initialLetters
 example : Zodiac.Framed.InitialCount := Zodiac.Framed.initialCount
 
+example : Zodiac.Components.Compose := Zodiac.Components.compose
+example : Zodiac.Components.Union := Zodiac.Components.union
+example : Zodiac.Components.Combine := Zodiac.Components.combine
+example : Zodiac.Components.ExactBelow := Zodiac.Components.exactBelow
+example : Zodiac.Components.Threshold := Zodiac.Components.threshold
+example : Zodiac.Components.CombineFlags := Zodiac.Components.combineFlags
+example : Zodiac.Components.Additive := Zodiac.Components.additive
+example : Zodiac.Components.Prune := Zodiac.Components.prune
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
