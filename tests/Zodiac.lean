@@ -107,6 +107,10 @@ example : Zodiac.Separators.FramedCost 1 := Zodiac.Separators.framedCost
 example : Zodiac.Partial.Criterion := Zodiac.Partial.criterion
 example : Zodiac.Partial.Deletions := Zodiac.Partial.deletions
 
+example : Zodiac.Framed.Classification := Zodiac.Framed.classification
+example : Zodiac.Framed.ExceptionalStart := Zodiac.Framed.exceptionalStart
+example : Zodiac.Framed.Census := Zodiac.Framed.census
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

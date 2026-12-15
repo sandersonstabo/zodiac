@@ -67,3 +67,5 @@ import Zodiac.Separators.Witness
 import Zodiac.Partial.Criterion
 
 import Zodiac.Partial.Deletions
+
+import Zodiac.Framed.Census
