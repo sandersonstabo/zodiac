@@ -25,3 +25,4 @@ import Zodiac.Lapses.Source
 import Zodiac.Lapses.Other
 import Zodiac.Lapses.Floor
 import Zodiac.Lapses.Frontier
+import Zodiac.Lapses.Majority

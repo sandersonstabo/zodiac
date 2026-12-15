@@ -42,6 +42,7 @@ example : Zodiac.Lapses.Recognition := Zodiac.Lapses.recognition
 example : Zodiac.Lapses.FullMinimum := Zodiac.Lapses.fullMinimum
 example : Zodiac.Lapses.Tradeoff := Zodiac.Lapses.tradeoff
 example : Zodiac.Lapses.UnitPenalty := Zodiac.Lapses.unitPenalty
+example : Zodiac.Lapses.Order := Zodiac.Lapses.order
 
 run_cmd do
   let env ← getEnv
