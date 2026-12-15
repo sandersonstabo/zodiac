@@ -22,6 +22,7 @@ build/layout > layout.tsv 2> gaps.tsv
 build/inventory > inventory.tsv
 build/reverse > reverse.tsv
 build/reorder > reorder.tsv
+build/tolerance > tolerance.tsv
 build/reverse "OF DORSET AND WAS THE DAUGHTER OF ONE OF"
 ```
 

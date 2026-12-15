@@ -10,6 +10,8 @@ The two ciphers put very different constraints on each other if the writer rotat
 
 A legal assignment satisfies the rules for its own message. The extra test asks whether **any** assignment to the other message can work under the same rules. Each distinct mapping of observed signs to the 26 letters gets equal weight. Neither English frequency nor the likelihood that Zodiac used a particular method enters these percentages. The two cycling tests allow a fresh starting point for each letter in each message.
 
+Allowing [one broken transition across both messages](tolerance.md) reduces the 86.96% figure to 67.35%. Two breaks reduce it to 31.16%. In both cases the converse test excludes at most 1.10% of eligible Z13 assignments.
+
 The [raw texts](../data/sources.md), [short-side proof](inventory.md), [long-side formula](reverse.md), [order-independent proof](reorder.md) and [reproduction notes](methods.md) give the details. Neither cipher is decoded. The evidence here does not establish a common key.
 
 ## A test that fits on a piece of paper
