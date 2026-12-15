@@ -34,3 +34,7 @@ import Zodiac.Misprint.Anchors
 import Zodiac.Misprint.Screen
 import Zodiac.Misprint.Restriction
 import Zodiac.Misprint.Ending
+import Zodiac.Misprint.Construction
+import Zodiac.Misprint.Certificates
+import Zodiac.Misprint.Support
+import Zodiac.Misprint.Classification
