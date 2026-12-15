@@ -1,0 +1,54 @@
+# What the proofs establish
+
+All proofs here concern explicit models and the [local transcription](../data/sources.md). None infers the writer's method from the existence of a key. The [direct substitution theorem](../src/Zodiac/Direct.lean) proves that the five short equalities, three long equalities and five shared equalities are jointly necessary and sufficient. They leave 32 freely chosen values. The [ending proof](../src/Zodiac/Ending.lean) establishes the exact cost of the proposed short string ALFREDENEUMAN. One letter must change in isolation and three must change with an imposed INCHES ending. The cost counts discrepancies wherever they occur. It says nothing about who wrote the letters.
+
+## How many more letters does Z32 need?
+
+The [rotation assumption](../src/Zodiac/Rotation/Statements.lean) gives each plaintext letter a cyclic list of distinct signs. Its occurrences in each message must follow this list, with an independent starting point per letter and message. Use the original printed orders and one common sign for all three circles. Different signs can mean the same letter. A grouping records all the signs assigned each letter, omitting the letter names.
+
+[ExtensionCriterion](../src/Zodiac/Rotation/Extension.lean) proves that the [two conflicts](rotations.md) involving N and the hook are exactly what Z32 adds to an otherwise valid Z13 grouping over 26 letters. [ExactCost](../src/Zodiac/Alphabet/Cost.lean) then gives the minimum number of **new plaintext letters**, absent from Z13, that any completion must use.
+
+Start at three. Subtract one if the hook has its own group in Z13. Subtract one more if at least one of these holds.
+
+- E has its own group.
+- The crosshair, transcribed as z, has its own group.
+- K has its own group.
+- The group containing K consists of K and the hook alone.
+
+Apply the second subtraction only once, even if several conditions hold. These are tests of cipher signs. For example, E does not have to represent the letter E.
+
+### Why this is a minimum
+
+The projected signs C and O cannot share a value. Their combined sequence is COOC, which cannot alternate. Each can use an old letter only if it belongs to a solitary hook. Both must differ from each of the late signs L and W. At least one of L and W can use only a new letter, a solitary hook or a group in the list above. The exception allowing W to join a group consisting of E and the crosshair rules out L joining that same group. See the [finite certificate](../src/Zodiac/Alphabet/Restriction.lean) and [lower bound](../src/Zodiac/Alphabet/Lower.lean).
+
+The [constructions](../src/Zodiac/Alphabet/Construction.lean) attain the bound. For example, with a solitary hook and a solitary E, group the two repeated signs C and 9 with the hook. The Z32 projection reads C9[C9, a fragment of a three-sign rotation. Use one new letter for O. The other private signs, each used once, can go to E in their Z32 order. In the special K and hook case, the last three private singletons L, P and W go with that pair. The earlier private singletons fit between the two C9 pairs. These extreme completions illustrate the mathematics. They have no claim to be English.
+
+### Census
+
+[Enumeration](../src/Zodiac/Inventory/Patterns.lean) takes the first remaining sign, tries every permissible set of companions, then repeats on the remaining signs. Lean proves coverage for any key, verifies a representative key for every entry and checks absence of duplicate patterns. The [census](../src/Zodiac/Inventory/Census.lean) partitions the 230 surviving groupings by their exact costs. Twenty-five of the 255 Z13 groupings fail the extension test.
+
+| Letters in Z13 | One new | Two new | Three new | Groupings |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 0 | 0 | 1 | 1 |
+| 4 | 0 | 6 | 29 | 35 |
+| 5 | 4 | 67 | 33 | 104 |
+| 6 | 19 | 52 | 2 | 73 |
+| 7 | 10 | 6 | 0 | 16 |
+| 8 | 1 | 0 | 0 | 1 |
+| Total | 34 | 131 | 65 | 230 |
+
+[Capacity](../src/Zodiac/Inventory/Capacity.lean) proves that for any finite alphabet there is exactly one further test. Add the cost to the number of distinct Z13 values and check whether the sum fits the alphabet. Nine letters suffice for every surviving grouping. The eight-singleton case requires all nine. Six letters are both sufficient for some key and necessary for every key. The six signs A, N, 0, C, O and W must take different values.
+
+The table counts equality patterns. A pattern that uses more plaintext letters has more ways to choose their names. A share of this table is therefore neither a fraction of named keys nor a probability of a reading.
+
+## Rechecking the work
+
+Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
+
+```sh
+lake build
+lake env lean -DwarningAsError=true tests/Zodiac.lean
+lake check --paranoid --json
+```
+
+The [test entry point](../tests/Zodiac.lean) typechecks the main statements and audits transitive axiom dependencies in the project namespace. Only propext, Classical.choice and Quot.sound are allowed. The finite certificates reduce inside Lean's kernel. No compiler or external computation result is imported as a proof. C++ searches and statistical estimates are separate experiments unless a theorem explicitly covers them.

@@ -27,7 +27,7 @@ In both solved keys N means E. E has seven signs in Z408 and six in Z340. Under 
 
 There are 4,140 partitions of eight different signs. Of these, 255 fit Z13 alone. Exactly 230 also fit the projected Z32 sequence `[AMEz` with the starting points reset. The only new minimal conflicts using just Z13 signs are the two triples above, as an exhaustive enumeration of pairs and triples in [conflicts.txt](results/conflicts.txt) shows. The file lists **groups of signs**, so the order of signs on a line is immaterial.
 
-Every surviving grouping extends to a full 26-letter mapping. Give C, the open triangle and O their own three fresh letters. Group the other 21 Z32-only signs under a fourth fresh letter in their printed order. This constructs a witness, though its plaintext is unlikely as English. Even dividing the 21 signs among more letters would fit the alphabet.
+Every surviving grouping extends to a full 26-letter mapping. Give C and O their own fresh letters. Group the open triangles with the 21 remaining private signs under a third fresh letter. Its projected sequence starts and ends with the triangle, so it fits a rotation. The [Lean proof and census](proofs.md) give the exact minimum for each canonical grouping. In 34 cases a single fresh letter suffices.
 
 | Treatment of the three circles | Z13 partitions | With Z32 and fresh starts | With uninterrupted cycles |
 | --- | ---: | ---: | ---: |
