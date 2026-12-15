@@ -1,0 +1,4 @@
+pool	total	span_at_most_five	both_gaps	joint	joint_either_direction
+singletons	7893600	99120	50216	3040	12378
+case	300300	3936	2685	179	723
+fixed	2730	60	7	1	13
