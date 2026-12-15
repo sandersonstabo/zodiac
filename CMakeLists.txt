@@ -84,9 +84,17 @@ foreach(name IN ITEMS controls rank occurrences)
 endforeach()
 
 if(BUILD_TESTING)
-    foreach(name IN ITEMS profile search)
+    foreach(name IN ITEMS profile search pairs)
         add_executable(test_${name} tests/exhaustive/${name}.cpp)
         target_compile_options(test_${name} PRIVATE -UNDEBUG)
         add_test(NAME ${name} COMMAND test_${name} WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
     endforeach()
+endif()
+
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(rank PRIVATE OpenMP::OpenMP_CXX)
+endif()
+
+if(BUILD_TESTING AND NATIVE AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")
+    target_compile_options(test_pairs PRIVATE -march=native)
 endif()

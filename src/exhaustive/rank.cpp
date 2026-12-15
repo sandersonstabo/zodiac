@@ -1,4 +1,4 @@
-#include "search.hpp"
+#include "pairs.hpp"
 #include "../language.hpp"
 #include <iostream>
 
@@ -51,7 +51,7 @@ struct Prefixes {
 };
 
 void controls(Path const& input, Costs const& weights, std::string const& model, std::ostream& out,
-              Prefixes const& prefixes) {
+              Prefixes const& prefixes, bool paired) {
     bool wider = !prefixes.books.empty();
     std::ifstream file(input);
     std::string row;
@@ -61,19 +61,37 @@ void controls(Path const& input, Costs const& weights, std::string const& model,
         auto sample = Sample::of(row);
         auto cap = Solution(sample.profile).capacity;
         auto prior = prefixes.before(sample);
+        std::optional<JointCount> computed;
+        if (paired && sample.shown.find_first_not_of('.') == sample.shown.npos) {
+            Cutoffs cutoffs{weights.score(sample.literal),weights.score(sample.literal,prior)};
+            if (std::ranges::max(cutoffs) > 105000) {
+                Factors factors(sample.code,prior,weights);
+                computed = evaluate(factors,Restrictions(factors.split,sample.code),cutoffs);
+            }
+        }
         for (auto const& condition : variants(wider)) {
             if (condition.prefix && prior.empty()) continue;
             auto prefix = condition.prefix ? prior : "";
             Space space(sample.code,sample.shown,cap,"",condition.rule);
             if (!space.contains(sample.literal)) throw std::runtime_error("True reading excluded");
             Rank rank{weights.score(sample.literal,prefix)};
-            auto work = Search(weights,rank).run(space,prefix);
+            bool split = computed && condition.rule != Rulebook::historical;
+            Work work;
+            if (split) {
+                auto const& found = condition.rule == Rulebook::rotation ? computed->constrained : computed->direct;
+                if (found.total != space.total) throw std::logic_error("Population mismatch");
+                rank.better = found.better[condition.prefix];
+                rank.equal = found.tied[condition.prefix];
+                work = Work{computed->direct.total,0,found.total};
+            } else work = Search(weights,rank).run(space,prefix);
             if (!rank.equal || rank.better + rank.equal > space.total)
                 throw std::logic_error("Control not covered");
             if (wider) out << condition.label << '\t' << prefix << '\t';
             out << model << '\t' << row << '\t' << space.total << '\t' << rank.reference << '\t'
                 << rank.better << '\t' << rank.equal << '\t' << work.tried << '\t' << work.bounded
-                << '\t' << work.finished << std::endl;
+                << '\t' << work.finished;
+            if (paired) out << '\t' << (split ? "paired" : "branch");
+            out << std::endl;
         }
     }
     if (!file.eof()) throw std::runtime_error("Incomplete controls");
@@ -107,19 +125,22 @@ void target(Costs const& weights, std::string const& model, std::ostream& out, b
 int main(int argc, char** argv) {
     if (argc < 3 || argc > 5) throw std::invalid_argument("Expected loss directory, mode and optional controls");
     std::string mode(argv[2]);
-    bool wider = mode == "wider" || mode == "loose";
-    bool controls = (mode == "controls" && argc == 4) || (mode == "wider" && argc == 5);
+    bool paired = mode == "paired";
+    bool wider = mode == "wider" || mode == "loose" || paired;
+    bool controls = (mode == "controls" && argc == 4) || ((mode == "wider" || paired) && argc == 5);
     if (wider) std::cout << "rule\tprefix\t";
-    if (controls)
+    if (controls) {
         std::cout << "model\tsource\tprofile\tdocument\tstart\tcode\tshown\tliteral\ttotal\tloss"
-                     "\tbetter\tequal\ttried\tbounded\tfinished\n";
-    else if ((mode == "target" || mode == "loose") && argc == 3)
+                     "\tbetter\tequal\ttried\tbounded\tfinished";
+        if (paired) std::cout << "\tmethod";
+        std::cout << '\n';
+    } else if ((mode == "target" || mode == "loose") && argc == 3)
         std::cout << "model\tprofile\trank\treading\tloss\ttotal\ttried\tbounded\tfinished\n";
-    else throw std::invalid_argument("Expected controls, target, wider or loose");
+    else throw std::invalid_argument("Expected controls, target, wider, paired or loose");
     exhaustive::Prefixes prefixes(controls && wider ? argv[4] : "");
     for (std::string model : {"general","author"}) {
         exhaustive::Costs costs(exhaustive::Path(argv[1]) / (model + ".loss"));
-        if (controls) exhaustive::controls(argv[3],costs,model,std::cout,prefixes);
+        if (controls) exhaustive::controls(argv[3],costs,model,std::cout,prefixes,paired);
         else exhaustive::target(costs,model,std::cout,wider);
     }
     return std::cout ? 0 : 2;
