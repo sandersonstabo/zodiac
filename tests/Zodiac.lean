@@ -662,6 +662,13 @@ example : Zodiac.Floating.Sharp := Zodiac.Floating.sharp
 example : Zodiac.Floating.Reduced := Zodiac.Floating.reduced
 example : Zodiac.Floating.Optimal := Zodiac.Floating.optimal
 
+example : Zodiac.Whole.Exact := Zodiac.Whole.exactExclusion
+example : Zodiac.Whole.Restriction := Zodiac.Whole.restriction
+example : Zodiac.Whole.NoFirst := Zodiac.Whole.noFirst
+example : Zodiac.Whole.TotalSources := Zodiac.Whole.totalSources
+example : Zodiac.Whole.TotalReadings := Zodiac.Whole.totalReadings
+example : Zodiac.Whole.Initial := Zodiac.Whole.initial
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

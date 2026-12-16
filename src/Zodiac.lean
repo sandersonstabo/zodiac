@@ -340,3 +340,5 @@ import Zodiac.Controls.Rejection
 import Zodiac.Floating.Tight
 
 import Zodiac.Floating.Optimal
+
+import Zodiac.Whole.Leading
