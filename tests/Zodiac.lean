@@ -307,6 +307,12 @@ example : Zodiac.Free.ExactRule := Zodiac.Free.rule
 example : Zodiac.Free.Individual := Zodiac.Free.individual
 example : Zodiac.Free.Total := Zodiac.Free.total
 
+example : Zodiac.Pruning.Projection := Zodiac.Pruning.projection
+example : Zodiac.Pruning.Costs := Zodiac.Pruning.costs
+example : Zodiac.Pruning.Necessary := Zodiac.Pruning.necessary
+example : Zodiac.Pruning.Completion := Zodiac.Pruning.completion
+example : Zodiac.Pruning.Feasible := Zodiac.Pruning.feasible
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
