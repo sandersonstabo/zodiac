@@ -137,6 +137,10 @@ The [interval study](intervals.md) compares both ciphers with other arrangements
 
 For fixed Z32 pairs the [five-position study](shared-positions.md) finds 25 of 65,780 possible shared sets under two observed inequalities. The [fixed count](../src/Zodiac/Intervals/Fixed.lean), [gap criterion](../src/Zodiac/Intervals/Hiding.lean) and [unrestricted count](../src/Zodiac/Intervals/Starts.lean) have separate proofs. In the 455-case capital-letter comparison the [rank proof](../src/Zodiac/Intervals/Ranks.lean) shows that three sets pass the printed cutoffs and nine do at least as well when each can choose its cutoffs. This distinction does not depend on the C++ simulations.
 
+## Two edits with changes of position
+
+The [edit path study](edit-paths.md) covers insertion, deletion and adjacent transposition in addition to substitution. [Paths and Readings](../src/Zodiac/Typos/Readings.lean) classify every compatible two-edit path from IAMNOTONLYMAN. [Escape](../src/Zodiac/Typos/Witness.lean) proves that intact numbers require swapping IA. [Price](../src/Zodiac/Typos/Minimum.lean) proves a sharp minimum of five cyclic skips over nonempty concatenations of number tokens.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
