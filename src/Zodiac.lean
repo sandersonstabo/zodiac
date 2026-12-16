@@ -294,3 +294,5 @@ import Zodiac.Terms.Tight
 import Zodiac.Truncation.Lists
 
 import Zodiac.Truncation.Root
+
+import Zodiac.Terms.Trio

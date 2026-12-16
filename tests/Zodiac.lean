@@ -558,6 +558,9 @@ example : Zodiac.Truncation.ExactFloor := Zodiac.Truncation.exactFloor
 example : Zodiac.Truncation.PowerBounds := Zodiac.Truncation.powerBounds
 example : Zodiac.Truncation.Millionth := Zodiac.Truncation.millionth
 
+example : Zodiac.Terms.Three := Zodiac.Terms.three
+example : Zodiac.Terms.ForcedLetters := Zodiac.Terms.forcedLetters
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
