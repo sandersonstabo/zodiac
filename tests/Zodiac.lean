@@ -732,6 +732,9 @@ example : Zodiac.Visible.Short := Zodiac.Visible.short
 example : Zodiac.Visible.Calibration := Zodiac.Visible.calibration
 example : Zodiac.Visible.Family := Zodiac.Visible.family
 
+example : Zodiac.Flips.Physical := Zodiac.Flips.physical
+example : Zodiac.Flips.Individual := Zodiac.Flips.individual
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

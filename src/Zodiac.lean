@@ -362,3 +362,5 @@ import Zodiac.Keyboard.Historical
 import Zodiac.LastRow.Shared
 
 import Zodiac.Visible.Calibration
+
+import Zodiac.Flips.Individual
