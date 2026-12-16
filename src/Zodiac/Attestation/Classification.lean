@@ -29,14 +29,32 @@ def restore (w : Word) := w.set 7 (atPos w 12)
 theorem replace (k : Key Char) (b : Char) : restore (gap.map (extra k b)) = z13.map k := rfl
 
 theorem choices (m : p ∈ edits z13) (h : ws ∈ parse form.isSome p) :
-    form = none ∧ p = gap ∧ ws ∈ triples := by
+    form = none ∧ ((p = gap ∧ ws ∈ triples) ∨ (p = skip ∧ ws ∈ extraPair)) := by
   rw [computed m] at h
   cases form with
   | none =>
     by_cases eq : p = gap
-    · exact ⟨rfl,eq,by simpa [target,eq] using h⟩
-    simp [target,beq_eq_false_iff_ne.mpr eq] at h
+    · exact ⟨rfl,.inl ⟨eq,by simpa [target,eq] using h⟩⟩
+    by_cases e : p = skip
+    · exact ⟨rfl,.inr ⟨e,by simpa [target,e,show skip ≠ gap by decide +kernel] using h⟩⟩
+    simp [target,beq_eq_false_iff_ne.mpr eq,beq_eq_false_iff_ne.mpr e] at h
   | some c => simp [target] at h
+
+theorem missing (t : ws ∈ extraPair) (eq : ws.flatten = skip.map (extra k b)) :
+    k '0' = 'U' ∧ k 'K' ∈ ['F','G'] := by
+  have u : ∀ w ∈ extraPair, atPos w.flatten 5 = 'U' ∧ atPos w.flatten 4 ∈ ['F','G'] :=
+    by decide +kernel
+  have g := u _ t
+  rw [eq] at g
+  exact g
+
+theorem blocked (h : matchesKey pad extend none k) (t : ws ∈ extraPair)
+    (eq : ws.flatten = skip.map (extra k b)) : False := by
+  have m : k '0' ∈ (signs.map k).take (leadingCount extend) := by
+    cases extend <;> simp [leadingCount,Conjunction.mapped]
+  have d := h.1.2.2.2 m
+  rw [(missing t eq).1] at d
+  exact (by decide +kernel : 'U' ∉ Conjunction.doubles none) d
 
 theorem inside : ∀ ws ∈ triples, (ws,restore ws.flatten) ∈ answers := by decide +kernel
 
@@ -44,8 +62,9 @@ theorem classification : Classification := by
   intro pad extend form m ws x
   constructor
   · intro g
-    obtain ⟨k,_,rfl,p,s,h,b,e⟩ := picked g m
-    obtain ⟨rfl,rfl,t⟩ := choices s h
+    obtain ⟨k,l,rfl,p,s,h,b,e⟩ := picked g m
+    obtain ⟨rfl,⟨rfl,t⟩|⟨rfl,t⟩⟩ := choices s h
+    case inr => exact (blocked l t e).elim
     have a := inside ws t
     rw [e,replace] at a
     exact ⟨rfl,a⟩

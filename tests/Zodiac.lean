@@ -631,6 +631,10 @@ example : Zodiac.Outside.Extra := Zodiac.Outside.extra
 example : Zodiac.Outside.Survival := Zodiac.Outside.survival
 example : Zodiac.Outside.Narrowing := Zodiac.Outside.narrowing
 
+example : Zodiac.Unlink.Classification := Zodiac.Unlink.classification
+example : Zodiac.Unlink.Only := Zodiac.Unlink.only
+example : Zodiac.Unlink.Error := Zodiac.Unlink.error
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

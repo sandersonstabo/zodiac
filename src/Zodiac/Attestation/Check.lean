@@ -15,7 +15,11 @@ variable {form : Option Char} {ws : List Word}
 
 def gap := "AENz0K0 0[NAM".toList
 def triples := [text "LEFT".toList,text "REST".toList,text "WEST".toList]
-def target (two : Bool) (p : Word) := if !two && p == gap then triples else []
+def skip := "AENzK0M0[NAM".toList
+def over (a : Char) := ["OVER".toList,[a,'U','N'],"USE".toList,"ON".toList]
+def extraPair := [over 'F',over 'G']
+def target (two : Bool) (p : Word) :=
+  if two then [] else if p == gap then triples else if p == skip then extraPair else []
 
 def agrees (two : Bool) (p : Word) := parse two p == target two p
 

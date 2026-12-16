@@ -21,7 +21,6 @@ def pool (two : Bool) (c : Char) : Word :=
   if c = 'A' then ['O']
   else if c = 'M' then [if two then 'R' else 'N']
   else if two && c == '[' then ['W']
-  else if c = 'N' ∨ c = '0' then "EILNORST".toList
   else low two
 
 def covers (two : Bool) (k : Key Char) := ∀ c ∈ signs, k c ∈ pool two c
@@ -30,21 +29,21 @@ theorem wide (pad : Bool) : ∀ f ∈ Conjunction.menu pad, Conjunction.common p
     Conjunction.doubles f ⊆ "EILNORST".toList := by
   cases pad <;> decide +kernel
 
-theorem covered (m : form ∈ Conjunction.menu pad) (h : matchesKey pad extend form k) :
+theorem withLetters (m : form ∈ Conjunction.menu pad) (h : signs.map k ⊆ Conjunction.common pad form)
+    (f : Conjunction.fixedLetters form k) :
     covers form.isSome k := by
-  obtain ⟨g,r⟩ := wide pad form m
-  have all := List.Subset.trans h.1.2.2.1 g
-  have top := List.Subset.trans h.1.2.2.2 r
-  have f := h.2
-  cases extend <;> simp only [Conjunction.mapped,leadingCount,ite_true,ite_false,
-      Bool.false_eq_true,List.take_succ_cons,List.take_zero,List.cons_subset,
-      List.nil_subset,and_true] at all top <;>
-    intro c hc <;> cases form <;>
+  have all := List.Subset.trans h (wide pad form m).1
+  simp only [Conjunction.mapped,List.cons_subset,List.nil_subset,and_true] at all
+  intro c hc <;> cases form <;>
     simp only [Conjunction.fixedLetters] at f <;>
     change c ∈ ['A','N','0','K','E','z','M','['] at hc <;>
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hc <;>
     rcases hc with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
     simp only [pool,Option.isSome_some,Option.isSome_none] <;> grind
+
+theorem covered (m : form ∈ Conjunction.menu pad) (h : matchesKey pad extend form k) :
+    covers form.isSome k :=
+  withLetters m h.1.2.2.1 h.2
 
 def safe (p : Word) := ∀ c ∈ p, c = ' ' ∨ c ∈ signs
 
