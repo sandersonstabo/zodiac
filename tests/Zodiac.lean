@@ -281,6 +281,9 @@ example : Zodiac.Anchors.Alternatives := Zodiac.Anchors.alternatives
 example : Zodiac.Anchors.Classification := Zodiac.Anchors.classification
 example : Zodiac.Anchors.Spectrum := Zodiac.Anchors.spectrum
 
+example : Zodiac.Turns.Limits := Zodiac.Turns.limits
+example : Zodiac.Turns.Minima := Zodiac.Turns.minima
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
