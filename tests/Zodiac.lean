@@ -567,6 +567,9 @@ example : Zodiac.Terms.Singular := Zodiac.Terms.singular
 example : Zodiac.Terms.Excludes := Zodiac.Terms.excludes
 example : Zodiac.Terms.BothForms := Zodiac.Terms.bothForms
 
+example : Zodiac.Projection.Criterion := Zodiac.Projection.criterion
+example : Zodiac.Projection.Cardinalities := Zodiac.Projection.cardinalities
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

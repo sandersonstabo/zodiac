@@ -298,3 +298,5 @@ import Zodiac.Truncation.Root
 import Zodiac.Terms.Trio
 
 import Zodiac.Terms.Conflict
+
+import Zodiac.Projection.Totals
