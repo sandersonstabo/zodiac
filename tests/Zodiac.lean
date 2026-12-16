@@ -300,6 +300,9 @@ example : Zodiac.Only.Forced := Zodiac.Only.forced
 example : Zodiac.Only.Places := Zodiac.Only.places
 example : Zodiac.Only.Retain := Zodiac.Only.retained
 
+example : Zodiac.Only.Tight := Zodiac.Only.tight
+example : Zodiac.Only.Letters := Zodiac.Only.letters
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

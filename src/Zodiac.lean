@@ -157,3 +157,5 @@ import Zodiac.Turns.Sizes
 import Zodiac.Phrasing.Product
 
 import Zodiac.Only.Witness
+
+import Zodiac.Only.Tight
