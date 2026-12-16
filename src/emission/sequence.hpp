@@ -23,20 +23,24 @@ struct Sequence {
         for (auto& c:order) c.first=!std::exchange(seen[c.id],true);
     }
 
-    double factor(State const& s,Wheels& target,Kernel const& k) const {
-        State trace(target,k.sizes,k.base);
+    double reweight(State const& s,State& trace,Wheels& target,Kernel const& k) const {
         double ratio=1;
         for (unsigned j=0;j<order.size();++j) {
             if (j==boundary) trace.reset(target,k.base);
             auto cell=order[j];
             unsigned a=s.key[cell.id]/width;
             auto& nid=trace.nodes[a];
-            unsigned ordinal=cell.first?target[nid].seen:trace.key[cell.id];
-            if (cell.first) trace.key[cell.id]=ordinal;
+            unsigned ordinal=cell.first?target[nid].seen:trace.key[cell.id]%width;
+            if (cell.first) trace.key[cell.id]=a*width+ordinal;
             ratio*=target[nid].chance[ordinal]*k.sizes[a]/(cell.first?k.sizes[a]-ordinal:1);
             nid=target.step(nid,ordinal);
         }
         return ratio;
+    }
+
+    double factor(State const& s,Wheels& target,Kernel const& k) const {
+        State trace(target,k.sizes,k.base);
+        return reweight(s,trace,target,k);
     }
 };
 }
