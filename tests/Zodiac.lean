@@ -231,6 +231,20 @@ example : Zodiac.Sites.Full := Zodiac.Sites.full
 example : Zodiac.Sites.Classification := Zodiac.Sites.classification
 example : Zodiac.Sites.Defeat := Zodiac.Sites.defeat
 
+example : Zodiac.Regions.Outside := Zodiac.Regions.outside
+example : Zodiac.Regions.Difference := Zodiac.Regions.stripCount
+example : Zodiac.Regions.Partition := Zodiac.Regions.partition
+example : Zodiac.Regions.First := Zodiac.Regions.first
+example : Zodiac.Regions.Sum := Zodiac.Regions.sum
+example : Zodiac.Regions.Correct := Zodiac.Regions.correct
+example : Zodiac.Regions.Conflict := Zodiac.Regions.conflict
+example : Zodiac.Regions.Combination := Zodiac.Regions.combination
+example : Zodiac.Regions.Monotone := Zodiac.Regions.monotone
+example : Zodiac.Regions.WithBase := Zodiac.Regions.withBase
+example : Zodiac.Regions.Unique := Zodiac.Regions.unique
+example : Zodiac.Regions.Distinguish := Zodiac.Regions.distinguish
+example : Zodiac.Regions.Tagged := Zodiac.Regions.tagged
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
