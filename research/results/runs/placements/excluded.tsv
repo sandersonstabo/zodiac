@@ -1,0 +1,743 @@
+pad	angle_start	angle_kind	angle	distance_start	distance_kind	distance	link	allowed	minimal_exclusions
+0	7	unit	RADIANS	15	unit	INCHES	units	8	C
+0	7	unit	RADIANS	16	unit	INCHES	units	8	C
+0	7	unit	RADIANS	17	unit	INCHES	units	8	C
+0	7	unit	RADIANS	18	unit	INCHES	units	8	C
+0	7	unit	RADIANS	19	unit	INCHES	units	8	C
+0	7	unit	RADIANS	20	unit	INCHES	units	8	C
+0	7	unit	RADIANS	21	unit	INCHES	units	8	C
+0	7	unit	RADIANS	24	unit	INCHES	units	8	C
+0	7	unit	RADIANS	27	unit	INCHES	units	0	X
+0	15	unit	RADIANS	4	unit	INCHES	units	16	-
+0	15	unit	RADIANS	7	unit	INCHES	units	8	C
+0	15	unit	RADIANS	8	unit	INCHES	units	8	C
+0	15	unit	RADIANS	24	unit	INCHES	units	8	C
+0	15	unit	RADIANS	27	unit	INCHES	units	8	P
+0	16	unit	RADIANS	4	unit	INCHES	units	16	-
+0	16	unit	RADIANS	7	unit	INCHES	units	8	C
+0	16	unit	RADIANS	8	unit	INCHES	units	8	C
+0	16	unit	RADIANS	24	unit	INCHES	units	8	C
+0	16	unit	RADIANS	27	unit	INCHES	units	8	P
+0	17	unit	RADIANS	4	unit	INCHES	units	16	-
+0	17	unit	RADIANS	7	unit	INCHES	units	8	C
+0	17	unit	RADIANS	8	unit	INCHES	units	8	C
+0	17	unit	RADIANS	24	unit	INCHES	units	8	C
+0	17	unit	RADIANS	27	unit	INCHES	units	8	P
+0	18	unit	RADIANS	4	unit	INCHES	units	16	-
+0	18	unit	RADIANS	7	unit	INCHES	units	8	C
+0	18	unit	RADIANS	8	unit	INCHES	units	8	C
+0	18	unit	RADIANS	12	unit	INCHES	units	16	-
+0	18	unit	RADIANS	27	unit	INCHES	units	8	P
+0	19	unit	RADIANS	4	unit	INCHES	units	16	-
+0	19	unit	RADIANS	7	unit	INCHES	units	8	C
+0	19	unit	RADIANS	8	unit	INCHES	units	8	C
+0	19	unit	RADIANS	12	unit	INCHES	units	16	-
+0	19	unit	RADIANS	27	unit	INCHES	units	8	P
+0	20	unit	RADIANS	4	unit	INCHES	units	16	-
+0	20	unit	RADIANS	7	unit	INCHES	units	8	C
+0	20	unit	RADIANS	8	unit	INCHES	units	8	C
+0	20	unit	RADIANS	12	unit	INCHES	units	16	-
+0	20	unit	RADIANS	27	unit	INCHES	units	8	P
+0	15	singular	ONE RADIAN	7	singular	ONE INCH	-	8	C
+0	15	singular	ONE RADIAN	7	singular	AN INCH	-	0	X
+0	15	singular	ONE RADIAN	8	singular	AN INCH	-	8	C
+0	15	singular	ONE RADIAN	24	integer	TWO INCHES	adjacent	8	P
+0	15	singular	ONE RADIAN	4	integer	FIVE INCHES	-	8	C
+0	16	singular	ONE RADIAN	7	singular	ONE INCH	-	8	C
+0	16	singular	ONE RADIAN	9	singular	ONE INCH	adjacent	16	-
+0	16	singular	ONE RADIAN	7	singular	AN INCH	-	0	X
+0	16	singular	ONE RADIAN	8	singular	AN INCH	-	8	C
+0	16	singular	ONE RADIAN	10	singular	AN INCH	adjacent	16	-
+0	16	singular	ONE RADIAN	4	integer	FIVE INCHES	-	8	C
+0	17	singular	ONE RADIAN	7	singular	ONE INCH	-	8	C
+0	17	singular	ONE RADIAN	9	singular	ONE INCH	-	16	-
+0	17	singular	ONE RADIAN	7	singular	AN INCH	-	0	X
+0	17	singular	ONE RADIAN	8	singular	AN INCH	-	8	C
+0	17	singular	ONE RADIAN	10	singular	AN INCH	-	16	-
+0	17	singular	ONE RADIAN	4	integer	FIVE INCHES	-	8	C
+0	7	singular	A RADIAN	15	singular	ONE INCH	-	8	C
+0	7	singular	A RADIAN	16	singular	ONE INCH	-	8	C
+0	7	singular	A RADIAN	17	singular	ONE INCH	-	8	C
+0	7	singular	A RADIAN	18	singular	ONE INCH	-	8	C
+0	7	singular	A RADIAN	19	singular	ONE INCH	-	8	C
+0	7	singular	A RADIAN	21	singular	ONE INCH	-	8	C
+0	7	singular	A RADIAN	15	singular	AN INCH	-	8	C
+0	7	singular	A RADIAN	16	singular	AN INCH	-	8	C
+0	7	singular	A RADIAN	17	singular	AN INCH	-	8	C
+0	7	singular	A RADIAN	18	singular	AN INCH	-	8	C
+0	7	singular	A RADIAN	19	singular	AN INCH	-	8	C
+0	7	singular	A RADIAN	20	singular	AN INCH	-	8	C
+0	7	singular	A RADIAN	22	singular	AN INCH	-	8	C
+0	7	singular	A RADIAN	15	integer	TWO INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	TWO INCHES	-	8	C
+0	7	singular	A RADIAN	17	integer	TWO INCHES	-	8	C
+0	7	singular	A RADIAN	18	integer	TWO INCHES	-	8	C
+0	7	singular	A RADIAN	21	integer	TWO INCHES	-	8	C
+0	7	singular	A RADIAN	24	integer	TWO INCHES	-	4	C,P
+0	7	singular	A RADIAN	15	integer	FOUR INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	FOUR INCHES	-	8	C
+0	7	singular	A RADIAN	17	integer	FOUR INCHES	-	8	C
+0	7	singular	A RADIAN	20	integer	FOUR INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	FIVE INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	FIVE INCHES	-	8	C
+0	7	singular	A RADIAN	17	integer	FIVE INCHES	-	8	C
+0	7	singular	A RADIAN	20	integer	FIVE INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	SEVEN INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	SEVEN INCHES	-	8	C
+0	7	singular	A RADIAN	19	integer	SEVEN INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	NINE INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	NINE INCHES	-	8	C
+0	7	singular	A RADIAN	17	integer	NINE INCHES	-	8	C
+0	7	singular	A RADIAN	20	integer	NINE INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	TEN INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	TEN INCHES	-	8	C
+0	7	singular	A RADIAN	17	integer	TEN INCHES	-	8	C
+0	7	singular	A RADIAN	18	integer	TEN INCHES	-	8	C
+0	7	singular	A RADIAN	21	integer	TEN INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	ELEVEN INCHES	-	8	C
+0	7	singular	A RADIAN	18	integer	ELEVEN INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	TWELVE INCHES	-	8	C
+0	7	singular	A RADIAN	18	integer	TWELVE INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	FOURTEEN INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	SEVENTEEN INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	TWENTY INCHES	-	8	C
+0	7	singular	A RADIAN	18	integer	TWENTY INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	TWENTY ONE INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	FORTY INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	FORTY INCHES	-	8	C
+0	7	singular	A RADIAN	19	integer	FORTY INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	FORTY ONE INCHES	-	8	C
+0	7	singular	A RADIAN	16	integer	FORTY TWO INCHES	-	8	C
+0	7	singular	A RADIAN	19	integer	FORTY TWO INCHES	-	4	C,P
+0	7	singular	A RADIAN	15	integer	FORTY NINE INCHES	-	8	C
+0	7	singular	A RADIAN	17	integer	SEVENTY INCHES	-	8	C
+0	7	singular	A RADIAN	17	integer	SEVENTY TWO INCHES	-	4	C,P
+0	7	singular	A RADIAN	15	integer	NINETY INCHES	-	8	C
+0	7	singular	A RADIAN	18	integer	NINETY INCHES	-	8	C
+0	7	singular	A RADIAN	15	integer	NINETY TWO INCHES	-	8	C
+0	7	singular	A RADIAN	18	integer	NINETY TWO INCHES	-	2	C,L,P
+0	7	singular	A RADIAN	16	decimal	POINT ONE INCHES	-	8	C
+0	7	singular	A RADIAN	16	decimal	POINT TWO INCHES	-	8	C
+0	7	singular	A RADIAN	19	decimal	POINT TWO INCHES	-	4	C,P
+0	7	singular	A RADIAN	15	decimal	POINT FOUR INCHES	-	8	C
+0	7	singular	A RADIAN	15	decimal	POINT FIVE INCHES	-	8	C
+0	15	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+0	15	singular	A RADIAN	7	singular	AN INCH	-	0	X
+0	15	singular	A RADIAN	8	singular	AN INCH	-	8	C
+0	15	singular	A RADIAN	22	singular	AN INCH	adjacent	8	C
+0	15	singular	A RADIAN	24	integer	TWO INCHES	-	8	P
+0	15	singular	A RADIAN	24	integer	TWO INCHES	BY	8	P
+0	15	singular	A RADIAN	24	integer	TWO INCHES	AT	8	P
+0	15	singular	A RADIAN	24	integer	TWO INCHES	ON	8	P
+0	15	singular	A RADIAN	24	integer	TWO INCHES	OF	8	P
+0	15	singular	A RADIAN	24	integer	TWO INCHES	IN	8	P
+0	15	singular	A RADIAN	24	integer	TWO INCHES	TO	8	P
+0	15	singular	A RADIAN	24	integer	TWO INCHES	OR	8	P
+0	15	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+0	16	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+0	16	singular	A RADIAN	9	singular	ONE INCH	adjacent	16	-
+0	16	singular	A RADIAN	7	singular	AN INCH	-	0	X
+0	16	singular	A RADIAN	8	singular	AN INCH	-	8	C
+0	16	singular	A RADIAN	10	singular	AN INCH	adjacent	16	-
+0	16	singular	A RADIAN	24	integer	TWO INCHES	-	8	P
+0	16	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+0	17	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+0	17	singular	A RADIAN	9	singular	ONE INCH	-	16	-
+0	17	singular	A RADIAN	7	singular	AN INCH	-	0	X
+0	17	singular	A RADIAN	8	singular	AN INCH	-	8	C
+0	17	singular	A RADIAN	10	singular	AN INCH	-	16	-
+0	17	singular	A RADIAN	24	integer	TWO INCHES	adjacent	8	P
+0	17	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+0	18	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+0	18	singular	A RADIAN	9	singular	ONE INCH	-	16	-
+0	18	singular	A RADIAN	9	singular	ONE INCH	BY	16	-
+0	18	singular	A RADIAN	9	singular	ONE INCH	AT	16	-
+0	18	singular	A RADIAN	9	singular	ONE INCH	ON	16	-
+0	18	singular	A RADIAN	9	singular	ONE INCH	OF	16	-
+0	18	singular	A RADIAN	9	singular	ONE INCH	IN	16	-
+0	18	singular	A RADIAN	9	singular	ONE INCH	TO	16	-
+0	18	singular	A RADIAN	9	singular	ONE INCH	OR	16	-
+0	18	singular	A RADIAN	7	singular	AN INCH	-	0	X
+0	18	singular	A RADIAN	8	singular	AN INCH	-	8	C
+0	18	singular	A RADIAN	10	singular	AN INCH	-	16	-
+0	18	singular	A RADIAN	10	singular	AN INCH	BY	16	-
+0	18	singular	A RADIAN	10	singular	AN INCH	ON	16	-
+0	18	singular	A RADIAN	10	singular	AN INCH	OF	16	-
+0	18	singular	A RADIAN	10	singular	AN INCH	IN	16	-
+0	18	singular	A RADIAN	10	singular	AN INCH	TO	16	-
+0	18	singular	A RADIAN	10	singular	AN INCH	OR	16	-
+0	18	singular	A RADIAN	9	integer	TWO INCHES	adjacent	8	C
+0	18	singular	A RADIAN	8	integer	FOUR INCHES	adjacent	16	-
+0	18	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+0	18	singular	A RADIAN	8	integer	FIVE INCHES	adjacent	8	C
+0	18	singular	A RADIAN	7	integer	SEVEN INCHES	adjacent	0	X
+0	18	singular	A RADIAN	8	integer	NINE INCHES	adjacent	0	X
+0	18	singular	A RADIAN	9	integer	TEN INCHES	adjacent	8	C
+0	18	singular	A RADIAN	7	integer	FORTY INCHES	adjacent	8	C
+0	19	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+0	19	singular	A RADIAN	9	singular	ONE INCH	-	16	-
+0	19	singular	A RADIAN	9	singular	ONE INCH	AND	16	-
+0	19	singular	A RADIAN	9	singular	ONE INCH	FOR	16	-
+0	19	singular	A RADIAN	7	singular	AN INCH	-	0	X
+0	19	singular	A RADIAN	8	singular	AN INCH	-	8	C
+0	19	singular	A RADIAN	10	singular	AN INCH	-	16	-
+0	19	singular	A RADIAN	10	singular	AN INCH	FOR	16	-
+0	19	singular	A RADIAN	9	integer	TWO INCHES	-	8	C
+0	19	singular	A RADIAN	8	integer	FOUR INCHES	-	16	-
+0	19	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+0	19	singular	A RADIAN	8	integer	FIVE INCHES	-	8	C
+0	19	singular	A RADIAN	7	integer	SEVEN INCHES	-	0	X
+0	19	singular	A RADIAN	8	integer	NINE INCHES	-	0	X
+0	19	singular	A RADIAN	9	integer	TEN INCHES	-	8	C
+0	19	singular	A RADIAN	7	integer	FORTY INCHES	-	8	C
+0	12	integer	TWO RADIANS	22	singular	AN INCH	adjacent	8	C
+0	15	integer	TWO RADIANS	7	singular	ONE INCH	-	8	C
+0	15	integer	TWO RADIANS	7	singular	AN INCH	-	0	X
+0	15	integer	TWO RADIANS	8	singular	AN INCH	-	8	C
+0	15	integer	TWO RADIANS	4	integer	FIVE INCHES	-	8	C
+0	16	integer	TWO RADIANS	7	singular	ONE INCH	-	8	C
+0	16	integer	TWO RADIANS	9	singular	ONE INCH	adjacent	16	-
+0	16	integer	TWO RADIANS	7	singular	AN INCH	-	0	X
+0	16	integer	TWO RADIANS	8	singular	AN INCH	-	8	C
+0	16	integer	TWO RADIANS	10	singular	AN INCH	adjacent	16	-
+0	16	integer	TWO RADIANS	4	integer	FIVE INCHES	-	8	C
+0	17	integer	TWO RADIANS	7	singular	ONE INCH	-	8	C
+0	17	integer	TWO RADIANS	9	singular	ONE INCH	-	8	C
+0	17	integer	TWO RADIANS	7	singular	AN INCH	-	0	X
+0	17	integer	TWO RADIANS	8	singular	AN INCH	-	8	C
+0	17	integer	TWO RADIANS	10	singular	AN INCH	-	16	-
+0	17	integer	TWO RADIANS	4	integer	FIVE INCHES	-	8	C
+0	15	integer	FOUR RADIANS	7	singular	ONE INCH	-	8	C
+0	15	integer	FOUR RADIANS	7	singular	AN INCH	-	0	X
+0	15	integer	FOUR RADIANS	8	singular	AN INCH	-	8	C
+0	16	integer	FOUR RADIANS	7	singular	ONE INCH	-	8	C
+0	16	integer	FOUR RADIANS	9	singular	ONE INCH	adjacent	8	C
+0	16	integer	FOUR RADIANS	7	singular	AN INCH	-	0	X
+0	16	integer	FOUR RADIANS	8	singular	AN INCH	-	8	C
+0	16	integer	FOUR RADIANS	10	singular	AN INCH	adjacent	16	-
+0	12	integer	FIVE RADIANS	24	integer	TWO INCHES	-	8	P
+0	15	integer	FIVE RADIANS	7	singular	ONE INCH	-	8	C
+0	15	integer	FIVE RADIANS	7	singular	AN INCH	-	0	X
+0	15	integer	FIVE RADIANS	8	singular	AN INCH	-	8	C
+0	16	integer	FIVE RADIANS	7	singular	ONE INCH	-	8	C
+0	16	integer	FIVE RADIANS	9	singular	ONE INCH	adjacent	8	C
+0	16	integer	FIVE RADIANS	7	singular	AN INCH	-	0	X
+0	16	integer	FIVE RADIANS	8	singular	AN INCH	-	8	C
+0	16	integer	FIVE RADIANS	10	singular	AN INCH	adjacent	16	-
+0	12	integer	SEVEN RADIANS	24	integer	TWO INCHES	adjacent	8	P
+0	15	integer	SEVEN RADIANS	7	singular	ONE INCH	-	8	C
+0	15	integer	SEVEN RADIANS	7	singular	AN INCH	-	0	X
+0	15	integer	SEVEN RADIANS	8	singular	AN INCH	-	8	C
+0	15	integer	NINE RADIANS	4	integer	FIVE INCHES	-	8	C
+0	16	integer	NINE RADIANS	4	integer	FIVE INCHES	-	8	C
+0	15	integer	TEN RADIANS	7	singular	ONE INCH	-	8	C
+0	15	integer	TEN RADIANS	7	singular	AN INCH	-	0	X
+0	15	integer	TEN RADIANS	8	singular	AN INCH	-	8	C
+0	15	integer	TEN RADIANS	4	integer	FIVE INCHES	-	8	C
+0	16	integer	TEN RADIANS	7	singular	ONE INCH	-	8	C
+0	16	integer	TEN RADIANS	9	singular	ONE INCH	adjacent	16	-
+0	16	integer	TEN RADIANS	7	singular	AN INCH	-	0	X
+0	16	integer	TEN RADIANS	8	singular	AN INCH	-	8	C
+0	16	integer	TEN RADIANS	10	singular	AN INCH	adjacent	16	-
+0	16	integer	TEN RADIANS	4	integer	FIVE INCHES	-	8	C
+0	17	integer	TEN RADIANS	7	singular	ONE INCH	-	8	C
+0	17	integer	TEN RADIANS	9	singular	ONE INCH	-	8	C
+0	17	integer	TEN RADIANS	7	singular	AN INCH	-	0	X
+0	17	integer	TEN RADIANS	8	singular	AN INCH	-	8	C
+0	17	integer	TEN RADIANS	10	singular	AN INCH	-	16	-
+0	17	integer	TEN RADIANS	4	integer	FIVE INCHES	-	8	C
+0	11	integer	ELEVEN RADIANS	24	integer	TWO INCHES	adjacent	8	P
+0	15	integer	FORTY RADIANS	7	singular	ONE INCH	-	8	C
+0	15	integer	FORTY RADIANS	7	singular	AN INCH	-	0	X
+0	15	integer	FORTY RADIANS	8	singular	AN INCH	-	8	C
+0	7	integer	FORTY SEVEN RADIANS	24	integer	TWO INCHES	adjacent	4	C,P
+0	7	decimal	POINT FIVE RADIANS	24	integer	TWO INCHES	-	0	X
+0	7	decimal	POINT SEVEN RADIANS	24	integer	TWO INCHES	adjacent	0	X
+1	7	unit	RADIANS	15	unit	INCHES	units	8	C
+1	7	unit	RADIANS	16	unit	INCHES	units	8	C
+1	7	unit	RADIANS	17	unit	INCHES	units	8	C
+1	7	unit	RADIANS	18	unit	INCHES	units	8	C
+1	7	unit	RADIANS	19	unit	INCHES	units	8	C
+1	7	unit	RADIANS	20	unit	INCHES	units	8	C
+1	7	unit	RADIANS	21	unit	INCHES	units	8	C
+1	7	unit	RADIANS	24	unit	INCHES	units	8	C
+1	7	unit	RADIANS	27	unit	INCHES	units	0	X
+1	15	unit	RADIANS	4	unit	INCHES	units	16	-
+1	15	unit	RADIANS	7	unit	INCHES	units	8	C
+1	15	unit	RADIANS	8	unit	INCHES	units	8	C
+1	15	unit	RADIANS	24	unit	INCHES	units	8	C
+1	15	unit	RADIANS	27	unit	INCHES	units	8	P
+1	16	unit	RADIANS	4	unit	INCHES	units	16	-
+1	16	unit	RADIANS	7	unit	INCHES	units	8	C
+1	16	unit	RADIANS	8	unit	INCHES	units	8	C
+1	16	unit	RADIANS	24	unit	INCHES	units	8	C
+1	16	unit	RADIANS	27	unit	INCHES	units	8	P
+1	17	unit	RADIANS	4	unit	INCHES	units	16	-
+1	17	unit	RADIANS	7	unit	INCHES	units	8	C
+1	17	unit	RADIANS	8	unit	INCHES	units	8	C
+1	17	unit	RADIANS	24	unit	INCHES	units	8	C
+1	17	unit	RADIANS	27	unit	INCHES	units	8	P
+1	18	unit	RADIANS	4	unit	INCHES	units	16	-
+1	18	unit	RADIANS	7	unit	INCHES	units	8	C
+1	18	unit	RADIANS	8	unit	INCHES	units	8	C
+1	18	unit	RADIANS	12	unit	INCHES	units	16	-
+1	18	unit	RADIANS	27	unit	INCHES	units	8	P
+1	19	unit	RADIANS	4	unit	INCHES	units	16	-
+1	19	unit	RADIANS	7	unit	INCHES	units	8	C
+1	19	unit	RADIANS	8	unit	INCHES	units	8	C
+1	19	unit	RADIANS	12	unit	INCHES	units	16	-
+1	19	unit	RADIANS	27	unit	INCHES	units	8	P
+1	20	unit	RADIANS	4	unit	INCHES	units	16	-
+1	20	unit	RADIANS	7	unit	INCHES	units	8	C
+1	20	unit	RADIANS	8	unit	INCHES	units	8	C
+1	20	unit	RADIANS	12	unit	INCHES	units	16	-
+1	20	unit	RADIANS	27	unit	INCHES	units	8	P
+1	14	singular	ONE RADIAN	24	integer	SIX INCHES	-	4	C,P
+1	15	singular	ONE RADIAN	7	singular	ONE INCH	-	8	C
+1	15	singular	ONE RADIAN	7	singular	AN INCH	-	0	X
+1	15	singular	ONE RADIAN	8	singular	AN INCH	-	8	C
+1	15	singular	ONE RADIAN	24	integer	TWO INCHES	adjacent	8	P
+1	15	singular	ONE RADIAN	4	integer	FIVE INCHES	-	8	C
+1	15	singular	ONE RADIAN	4	integer	SIX INCHES	-	8	C
+1	15	singular	ONE RADIAN	24	integer	SIX INCHES	adjacent	4	C,P
+1	16	singular	ONE RADIAN	7	singular	ONE INCH	-	8	C
+1	16	singular	ONE RADIAN	9	singular	ONE INCH	adjacent	16	-
+1	16	singular	ONE RADIAN	7	singular	AN INCH	-	0	X
+1	16	singular	ONE RADIAN	8	singular	AN INCH	-	8	C
+1	16	singular	ONE RADIAN	10	singular	AN INCH	adjacent	16	-
+1	16	singular	ONE RADIAN	4	integer	FIVE INCHES	-	8	C
+1	16	singular	ONE RADIAN	4	integer	SIX INCHES	-	8	C
+1	17	singular	ONE RADIAN	7	singular	ONE INCH	-	8	C
+1	17	singular	ONE RADIAN	9	singular	ONE INCH	-	16	-
+1	17	singular	ONE RADIAN	7	singular	AN INCH	-	0	X
+1	17	singular	ONE RADIAN	8	singular	AN INCH	-	8	C
+1	17	singular	ONE RADIAN	10	singular	AN INCH	-	16	-
+1	17	singular	ONE RADIAN	4	integer	FIVE INCHES	-	8	C
+1	17	singular	ONE RADIAN	4	integer	SIX INCHES	-	8	C
+1	7	singular	A RADIAN	15	singular	ONE INCH	-	8	C
+1	7	singular	A RADIAN	16	singular	ONE INCH	-	8	C
+1	7	singular	A RADIAN	17	singular	ONE INCH	-	8	C
+1	7	singular	A RADIAN	18	singular	ONE INCH	-	8	C
+1	7	singular	A RADIAN	19	singular	ONE INCH	-	8	C
+1	7	singular	A RADIAN	21	singular	ONE INCH	-	8	C
+1	7	singular	A RADIAN	15	singular	AN INCH	-	8	C
+1	7	singular	A RADIAN	16	singular	AN INCH	-	8	C
+1	7	singular	A RADIAN	17	singular	AN INCH	-	8	C
+1	7	singular	A RADIAN	18	singular	AN INCH	-	8	C
+1	7	singular	A RADIAN	19	singular	AN INCH	-	8	C
+1	7	singular	A RADIAN	20	singular	AN INCH	-	8	C
+1	7	singular	A RADIAN	22	singular	AN INCH	-	8	C
+1	7	singular	A RADIAN	14	integer	ZERO INCHES	adjacent	8	C
+1	7	singular	A RADIAN	15	integer	ZERO INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	ZERO INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	ZERO INCHES	-	8	C
+1	7	singular	A RADIAN	20	integer	ZERO INCHES	-	8	C
+1	7	singular	A RADIAN	23	integer	ZERO INCHES	-	4	C,P
+1	7	singular	A RADIAN	15	integer	TWO INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	TWO INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	TWO INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	TWO INCHES	-	8	C
+1	7	singular	A RADIAN	21	integer	TWO INCHES	-	8	C
+1	7	singular	A RADIAN	24	integer	TWO INCHES	-	4	C,P
+1	7	singular	A RADIAN	15	integer	FOUR INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	FOUR INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	FOUR INCHES	-	8	C
+1	7	singular	A RADIAN	20	integer	FOUR INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	FIVE INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	FIVE INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	FIVE INCHES	-	8	C
+1	7	singular	A RADIAN	20	integer	FIVE INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	SIX INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	SIX INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	SIX INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	SIX INCHES	-	8	C
+1	7	singular	A RADIAN	21	integer	SIX INCHES	-	8	C
+1	7	singular	A RADIAN	24	integer	SIX INCHES	-	4	C,P
+1	7	singular	A RADIAN	15	integer	SEVEN INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	SEVEN INCHES	-	8	C
+1	7	singular	A RADIAN	19	integer	SEVEN INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	NINE INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	NINE INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	NINE INCHES	-	8	C
+1	7	singular	A RADIAN	20	integer	NINE INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	TEN INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	TEN INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	TEN INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	TEN INCHES	-	8	C
+1	7	singular	A RADIAN	21	integer	TEN INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	ELEVEN INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	ELEVEN INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	TWELVE INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	TWELVE INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	FOURTEEN INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	SIXTEEN INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	SEVENTEEN INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	TWENTY INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	TWENTY INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	TWENTY ONE INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	TWENTY SIX INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	TWENTY SIX INCHES	-	4	C,P
+1	7	singular	A RADIAN	15	integer	FORTY INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	FORTY INCHES	-	8	C
+1	7	singular	A RADIAN	19	integer	FORTY INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	FORTY ONE INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	FORTY TWO INCHES	-	8	C
+1	7	singular	A RADIAN	19	integer	FORTY TWO INCHES	-	4	C,P
+1	7	singular	A RADIAN	16	integer	FORTY SIX INCHES	-	8	C
+1	7	singular	A RADIAN	19	integer	FORTY SIX INCHES	-	4	C,P
+1	7	singular	A RADIAN	15	integer	FORTY NINE INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	SIXTY INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	SIXTY INCHES	-	8	C
+1	7	singular	A RADIAN	19	integer	SIXTY INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	SIXTY ONE INCHES	-	8	C
+1	7	singular	A RADIAN	16	integer	SIXTY TWO INCHES	-	8	C
+1	7	singular	A RADIAN	19	integer	SIXTY TWO INCHES	-	4	C,P
+1	7	singular	A RADIAN	15	integer	SIXTY FOUR INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	SIXTY FIVE INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	SIXTY NINE INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	SEVENTY INCHES	-	8	C
+1	7	singular	A RADIAN	17	integer	SEVENTY TWO INCHES	-	4	C,P
+1	7	singular	A RADIAN	17	integer	SEVENTY SIX INCHES	-	4	C,P
+1	7	singular	A RADIAN	15	integer	NINETY INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	NINETY INCHES	-	8	C
+1	7	singular	A RADIAN	15	integer	NINETY TWO INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	NINETY TWO INCHES	-	2	C,L,P
+1	7	singular	A RADIAN	15	integer	NINETY SIX INCHES	-	8	C
+1	7	singular	A RADIAN	18	integer	NINETY SIX INCHES	-	2	C,L,P
+1	7	singular	A RADIAN	15	decimal	POINT ZERO INCHES	-	8	C
+1	7	singular	A RADIAN	18	decimal	POINT ZERO INCHES	-	4	C,P
+1	7	singular	A RADIAN	16	decimal	POINT ONE INCHES	-	8	C
+1	7	singular	A RADIAN	16	decimal	POINT TWO INCHES	-	8	C
+1	7	singular	A RADIAN	19	decimal	POINT TWO INCHES	-	4	C,P
+1	7	singular	A RADIAN	15	decimal	POINT FOUR INCHES	-	8	C
+1	7	singular	A RADIAN	15	decimal	POINT FIVE INCHES	-	8	C
+1	7	singular	A RADIAN	16	decimal	POINT SIX INCHES	-	8	C
+1	7	singular	A RADIAN	19	decimal	POINT SIX INCHES	-	4	C,P
+1	15	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+1	15	singular	A RADIAN	7	singular	AN INCH	-	0	X
+1	15	singular	A RADIAN	8	singular	AN INCH	-	8	C
+1	15	singular	A RADIAN	22	singular	AN INCH	adjacent	8	C
+1	15	singular	A RADIAN	23	integer	ZERO INCHES	-	8	P
+1	15	singular	A RADIAN	24	integer	TWO INCHES	-	8	P
+1	15	singular	A RADIAN	24	integer	TWO INCHES	BY	8	P
+1	15	singular	A RADIAN	24	integer	TWO INCHES	AT	8	P
+1	15	singular	A RADIAN	24	integer	TWO INCHES	ON	8	P
+1	15	singular	A RADIAN	24	integer	TWO INCHES	OF	8	P
+1	15	singular	A RADIAN	24	integer	TWO INCHES	IN	8	P
+1	15	singular	A RADIAN	24	integer	TWO INCHES	TO	8	P
+1	15	singular	A RADIAN	24	integer	TWO INCHES	OR	8	P
+1	15	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+1	15	singular	A RADIAN	4	integer	SIX INCHES	-	8	C
+1	15	singular	A RADIAN	24	integer	SIX INCHES	-	4	C,P
+1	15	singular	A RADIAN	24	integer	SIX INCHES	BY	4	C,P
+1	15	singular	A RADIAN	24	integer	SIX INCHES	AT	4	C,P
+1	15	singular	A RADIAN	24	integer	SIX INCHES	ON	4	C,P
+1	15	singular	A RADIAN	24	integer	SIX INCHES	OF	4	C,P
+1	15	singular	A RADIAN	24	integer	SIX INCHES	IN	4	C,P
+1	15	singular	A RADIAN	24	integer	SIX INCHES	TO	4	C,P
+1	15	singular	A RADIAN	24	integer	SIX INCHES	OR	4	C,P
+1	16	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+1	16	singular	A RADIAN	9	singular	ONE INCH	adjacent	16	-
+1	16	singular	A RADIAN	7	singular	AN INCH	-	0	X
+1	16	singular	A RADIAN	8	singular	AN INCH	-	8	C
+1	16	singular	A RADIAN	10	singular	AN INCH	adjacent	16	-
+1	16	singular	A RADIAN	23	integer	ZERO INCHES	adjacent	8	P
+1	16	singular	A RADIAN	24	integer	TWO INCHES	-	8	P
+1	16	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+1	16	singular	A RADIAN	4	integer	SIX INCHES	-	8	C
+1	16	singular	A RADIAN	24	integer	SIX INCHES	-	4	C,P
+1	17	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+1	17	singular	A RADIAN	9	singular	ONE INCH	-	16	-
+1	17	singular	A RADIAN	7	singular	AN INCH	-	0	X
+1	17	singular	A RADIAN	8	singular	AN INCH	-	8	C
+1	17	singular	A RADIAN	10	singular	AN INCH	-	16	-
+1	17	singular	A RADIAN	24	integer	TWO INCHES	adjacent	8	P
+1	17	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+1	17	singular	A RADIAN	4	integer	SIX INCHES	-	8	C
+1	17	singular	A RADIAN	24	integer	SIX INCHES	adjacent	4	C,P
+1	18	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+1	18	singular	A RADIAN	9	singular	ONE INCH	-	16	-
+1	18	singular	A RADIAN	9	singular	ONE INCH	BY	16	-
+1	18	singular	A RADIAN	9	singular	ONE INCH	AT	16	-
+1	18	singular	A RADIAN	9	singular	ONE INCH	ON	16	-
+1	18	singular	A RADIAN	9	singular	ONE INCH	OF	16	-
+1	18	singular	A RADIAN	9	singular	ONE INCH	IN	16	-
+1	18	singular	A RADIAN	9	singular	ONE INCH	TO	16	-
+1	18	singular	A RADIAN	9	singular	ONE INCH	OR	16	-
+1	18	singular	A RADIAN	7	singular	AN INCH	-	0	X
+1	18	singular	A RADIAN	8	singular	AN INCH	-	8	C
+1	18	singular	A RADIAN	10	singular	AN INCH	-	16	-
+1	18	singular	A RADIAN	10	singular	AN INCH	BY	16	-
+1	18	singular	A RADIAN	10	singular	AN INCH	ON	16	-
+1	18	singular	A RADIAN	10	singular	AN INCH	OF	16	-
+1	18	singular	A RADIAN	10	singular	AN INCH	IN	16	-
+1	18	singular	A RADIAN	10	singular	AN INCH	TO	16	-
+1	18	singular	A RADIAN	10	singular	AN INCH	OR	16	-
+1	18	singular	A RADIAN	8	integer	ZERO INCHES	adjacent	8	C
+1	18	singular	A RADIAN	9	integer	TWO INCHES	adjacent	8	C
+1	18	singular	A RADIAN	8	integer	FOUR INCHES	adjacent	16	-
+1	18	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+1	18	singular	A RADIAN	8	integer	FIVE INCHES	adjacent	8	C
+1	18	singular	A RADIAN	4	integer	SIX INCHES	-	8	C
+1	18	singular	A RADIAN	9	integer	SIX INCHES	adjacent	16	-
+1	18	singular	A RADIAN	7	integer	SEVEN INCHES	adjacent	0	X
+1	18	singular	A RADIAN	8	integer	NINE INCHES	adjacent	0	X
+1	18	singular	A RADIAN	9	integer	TEN INCHES	adjacent	8	C
+1	18	singular	A RADIAN	7	integer	FORTY INCHES	adjacent	8	C
+1	18	singular	A RADIAN	7	integer	SIXTY INCHES	adjacent	8	C
+1	19	singular	A RADIAN	7	singular	ONE INCH	-	8	C
+1	19	singular	A RADIAN	9	singular	ONE INCH	-	16	-
+1	19	singular	A RADIAN	9	singular	ONE INCH	AND	16	-
+1	19	singular	A RADIAN	9	singular	ONE INCH	FOR	16	-
+1	19	singular	A RADIAN	7	singular	AN INCH	-	0	X
+1	19	singular	A RADIAN	8	singular	AN INCH	-	8	C
+1	19	singular	A RADIAN	10	singular	AN INCH	-	16	-
+1	19	singular	A RADIAN	10	singular	AN INCH	FOR	16	-
+1	19	singular	A RADIAN	8	integer	ZERO INCHES	-	8	C
+1	19	singular	A RADIAN	9	integer	TWO INCHES	-	8	C
+1	19	singular	A RADIAN	8	integer	FOUR INCHES	-	16	-
+1	19	singular	A RADIAN	4	integer	FIVE INCHES	-	8	C
+1	19	singular	A RADIAN	8	integer	FIVE INCHES	-	8	C
+1	19	singular	A RADIAN	4	integer	SIX INCHES	-	8	C
+1	19	singular	A RADIAN	9	integer	SIX INCHES	-	16	-
+1	19	singular	A RADIAN	7	integer	SEVEN INCHES	-	0	X
+1	19	singular	A RADIAN	8	integer	NINE INCHES	-	0	X
+1	19	singular	A RADIAN	9	integer	TEN INCHES	-	8	C
+1	19	singular	A RADIAN	7	integer	FORTY INCHES	-	8	C
+1	19	singular	A RADIAN	7	integer	SIXTY INCHES	-	8	C
+1	11	integer	ZERO RADIANS	22	singular	AN INCH	adjacent	0	X
+1	11	integer	ZERO RADIANS	24	integer	SIX INCHES	-	0	X
+1	11	integer	ZERO RADIANS	24	integer	SIX INCHES	BY	0	X
+1	11	integer	ZERO RADIANS	24	integer	SIX INCHES	AT	0	X
+1	11	integer	ZERO RADIANS	24	integer	SIX INCHES	IN	0	X
+1	14	integer	ZERO RADIANS	7	singular	ONE INCH	adjacent	8	C
+1	14	integer	ZERO RADIANS	7	singular	AN INCH	-	0	X
+1	14	integer	ZERO RADIANS	8	singular	AN INCH	adjacent	8	C
+1	15	integer	ZERO RADIANS	7	singular	ONE INCH	-	8	C
+1	15	integer	ZERO RADIANS	7	singular	AN INCH	-	0	X
+1	15	integer	ZERO RADIANS	8	singular	AN INCH	-	8	C
+1	15	integer	ZERO RADIANS	4	integer	FIVE INCHES	-	8	C
+1	15	integer	ZERO RADIANS	4	integer	SIX INCHES	-	8	C
+1	16	integer	ZERO RADIANS	7	singular	ONE INCH	-	8	C
+1	16	integer	ZERO RADIANS	9	singular	ONE INCH	adjacent	8	C
+1	16	integer	ZERO RADIANS	7	singular	AN INCH	-	0	X
+1	16	integer	ZERO RADIANS	8	singular	AN INCH	-	8	C
+1	16	integer	ZERO RADIANS	10	singular	AN INCH	adjacent	16	-
+1	16	integer	ZERO RADIANS	4	integer	FIVE INCHES	-	8	C
+1	16	integer	ZERO RADIANS	4	integer	SIX INCHES	-	8	C
+1	12	integer	TWO RADIANS	22	singular	AN INCH	adjacent	8	C
+1	12	integer	TWO RADIANS	24	integer	SIX INCHES	-	4	C,P
+1	12	integer	TWO RADIANS	24	integer	SIX INCHES	BY	4	C,P
+1	12	integer	TWO RADIANS	24	integer	SIX INCHES	AT	4	C,P
+1	12	integer	TWO RADIANS	24	integer	SIX INCHES	IN	4	C,P
+1	15	integer	TWO RADIANS	7	singular	ONE INCH	-	8	C
+1	15	integer	TWO RADIANS	7	singular	AN INCH	-	0	X
+1	15	integer	TWO RADIANS	8	singular	AN INCH	-	8	C
+1	15	integer	TWO RADIANS	4	integer	FIVE INCHES	-	8	C
+1	15	integer	TWO RADIANS	4	integer	SIX INCHES	-	8	C
+1	16	integer	TWO RADIANS	7	singular	ONE INCH	-	8	C
+1	16	integer	TWO RADIANS	9	singular	ONE INCH	adjacent	16	-
+1	16	integer	TWO RADIANS	7	singular	AN INCH	-	0	X
+1	16	integer	TWO RADIANS	8	singular	AN INCH	-	8	C
+1	16	integer	TWO RADIANS	10	singular	AN INCH	adjacent	16	-
+1	16	integer	TWO RADIANS	4	integer	FIVE INCHES	-	8	C
+1	16	integer	TWO RADIANS	4	integer	SIX INCHES	-	8	C
+1	17	integer	TWO RADIANS	7	singular	ONE INCH	-	8	C
+1	17	integer	TWO RADIANS	9	singular	ONE INCH	-	8	C
+1	17	integer	TWO RADIANS	7	singular	AN INCH	-	0	X
+1	17	integer	TWO RADIANS	8	singular	AN INCH	-	8	C
+1	17	integer	TWO RADIANS	10	singular	AN INCH	-	16	-
+1	17	integer	TWO RADIANS	4	integer	FIVE INCHES	-	8	C
+1	17	integer	TWO RADIANS	4	integer	SIX INCHES	-	8	C
+1	13	integer	FOUR RADIANS	24	integer	SIX INCHES	adjacent	4	C,P
+1	15	integer	FOUR RADIANS	7	singular	ONE INCH	-	8	C
+1	15	integer	FOUR RADIANS	7	singular	AN INCH	-	0	X
+1	15	integer	FOUR RADIANS	8	singular	AN INCH	-	8	C
+1	15	integer	FOUR RADIANS	4	integer	SIX INCHES	-	8	C
+1	16	integer	FOUR RADIANS	7	singular	ONE INCH	-	8	C
+1	16	integer	FOUR RADIANS	9	singular	ONE INCH	adjacent	8	C
+1	16	integer	FOUR RADIANS	7	singular	AN INCH	-	0	X
+1	16	integer	FOUR RADIANS	8	singular	AN INCH	-	8	C
+1	16	integer	FOUR RADIANS	10	singular	AN INCH	adjacent	16	-
+1	16	integer	FOUR RADIANS	4	integer	SIX INCHES	-	8	C
+1	12	integer	FIVE RADIANS	23	integer	ZERO INCHES	adjacent	8	P
+1	12	integer	FIVE RADIANS	24	integer	TWO INCHES	-	8	P
+1	12	integer	FIVE RADIANS	24	integer	SIX INCHES	-	4	C,P
+1	15	integer	FIVE RADIANS	7	singular	ONE INCH	-	8	C
+1	15	integer	FIVE RADIANS	7	singular	AN INCH	-	0	X
+1	15	integer	FIVE RADIANS	8	singular	AN INCH	-	8	C
+1	15	integer	FIVE RADIANS	4	integer	SIX INCHES	-	8	C
+1	16	integer	FIVE RADIANS	7	singular	ONE INCH	-	8	C
+1	16	integer	FIVE RADIANS	9	singular	ONE INCH	adjacent	8	C
+1	16	integer	FIVE RADIANS	7	singular	AN INCH	-	0	X
+1	16	integer	FIVE RADIANS	8	singular	AN INCH	-	8	C
+1	16	integer	FIVE RADIANS	10	singular	AN INCH	adjacent	16	-
+1	16	integer	FIVE RADIANS	4	integer	SIX INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	singular	ONE INCH	-	8	C
+1	4	integer	SIX RADIANS	16	singular	ONE INCH	-	8	C
+1	4	integer	SIX RADIANS	17	singular	ONE INCH	-	8	C
+1	4	integer	SIX RADIANS	18	singular	ONE INCH	-	8	C
+1	4	integer	SIX RADIANS	19	singular	ONE INCH	-	8	C
+1	4	integer	SIX RADIANS	21	singular	ONE INCH	-	8	C
+1	4	integer	SIX RADIANS	15	singular	AN INCH	-	8	C
+1	4	integer	SIX RADIANS	16	singular	AN INCH	-	8	C
+1	4	integer	SIX RADIANS	17	singular	AN INCH	-	8	C
+1	4	integer	SIX RADIANS	18	singular	AN INCH	-	8	C
+1	4	integer	SIX RADIANS	19	singular	AN INCH	-	8	C
+1	4	integer	SIX RADIANS	20	singular	AN INCH	-	8	C
+1	4	integer	SIX RADIANS	22	singular	AN INCH	-	8	C
+1	4	integer	SIX RADIANS	15	integer	ZERO INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	ZERO INCHES	-	8	C
+1	4	integer	SIX RADIANS	17	integer	ZERO INCHES	-	8	C
+1	4	integer	SIX RADIANS	20	integer	ZERO INCHES	-	8	C
+1	4	integer	SIX RADIANS	23	integer	ZERO INCHES	-	0	X
+1	4	integer	SIX RADIANS	15	integer	TWO INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	TWO INCHES	-	8	C
+1	4	integer	SIX RADIANS	17	integer	TWO INCHES	-	8	C
+1	4	integer	SIX RADIANS	18	integer	TWO INCHES	-	8	C
+1	4	integer	SIX RADIANS	21	integer	TWO INCHES	-	8	C
+1	4	integer	SIX RADIANS	24	integer	TWO INCHES	-	0	X
+1	4	integer	SIX RADIANS	15	integer	FOUR INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	FOUR INCHES	-	8	C
+1	4	integer	SIX RADIANS	17	integer	FOUR INCHES	-	8	C
+1	4	integer	SIX RADIANS	20	integer	FOUR INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	FIVE INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	FIVE INCHES	-	8	C
+1	4	integer	SIX RADIANS	17	integer	FIVE INCHES	-	8	C
+1	4	integer	SIX RADIANS	20	integer	FIVE INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	SEVEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	SEVEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	19	integer	SEVEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	NINE INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	NINE INCHES	-	8	C
+1	4	integer	SIX RADIANS	17	integer	NINE INCHES	-	8	C
+1	4	integer	SIX RADIANS	20	integer	NINE INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	TEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	TEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	17	integer	TEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	18	integer	TEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	21	integer	TEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	ELEVEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	18	integer	ELEVEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	TWELVE INCHES	-	8	C
+1	4	integer	SIX RADIANS	18	integer	TWELVE INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	FOURTEEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	SEVENTEEN INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	TWENTY INCHES	-	8	C
+1	4	integer	SIX RADIANS	18	integer	TWENTY INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	TWENTY ONE INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	FORTY INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	FORTY INCHES	-	8	C
+1	4	integer	SIX RADIANS	19	integer	FORTY INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	FORTY ONE INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	integer	FORTY TWO INCHES	-	8	C
+1	4	integer	SIX RADIANS	19	integer	FORTY TWO INCHES	-	0	X
+1	4	integer	SIX RADIANS	15	integer	FORTY NINE INCHES	-	8	C
+1	4	integer	SIX RADIANS	17	integer	SEVENTY INCHES	-	8	C
+1	4	integer	SIX RADIANS	17	integer	SEVENTY TWO INCHES	-	0	X
+1	4	integer	SIX RADIANS	15	integer	NINETY INCHES	-	8	C
+1	4	integer	SIX RADIANS	18	integer	NINETY INCHES	-	8	C
+1	4	integer	SIX RADIANS	15	integer	NINETY TWO INCHES	-	8	C
+1	4	integer	SIX RADIANS	18	integer	NINETY TWO INCHES	-	0	X
+1	4	integer	SIX RADIANS	16	fraction	A QUARTER INCH	-	8	C
+1	4	integer	SIX RADIANS	15	decimal	POINT ZERO INCHES	-	8	C
+1	4	integer	SIX RADIANS	18	decimal	POINT ZERO INCHES	-	0	X
+1	4	integer	SIX RADIANS	16	decimal	POINT ONE INCHES	-	8	C
+1	4	integer	SIX RADIANS	16	decimal	POINT TWO INCHES	-	8	C
+1	4	integer	SIX RADIANS	19	decimal	POINT TWO INCHES	-	0	X
+1	4	integer	SIX RADIANS	15	decimal	POINT FOUR INCHES	-	8	C
+1	12	integer	SIX RADIANS	22	singular	AN INCH	adjacent	8	C
+1	12	integer	SIX RADIANS	23	integer	ZERO INCHES	-	8	P
+1	12	integer	SIX RADIANS	24	integer	TWO INCHES	-	8	P
+1	12	integer	SIX RADIANS	24	integer	TWO INCHES	BY	8	P
+1	12	integer	SIX RADIANS	24	integer	TWO INCHES	AT	8	P
+1	12	integer	SIX RADIANS	24	integer	TWO INCHES	ON	8	P
+1	12	integer	SIX RADIANS	24	integer	TWO INCHES	OF	8	P
+1	12	integer	SIX RADIANS	24	integer	TWO INCHES	IN	8	P
+1	12	integer	SIX RADIANS	24	integer	TWO INCHES	TO	8	P
+1	12	integer	SIX RADIANS	24	integer	TWO INCHES	OR	8	P
+1	15	integer	SIX RADIANS	7	singular	ONE INCH	-	8	C
+1	15	integer	SIX RADIANS	7	singular	AN INCH	-	0	X
+1	15	integer	SIX RADIANS	8	singular	AN INCH	-	8	C
+1	15	integer	SIX RADIANS	4	integer	FIVE INCHES	-	8	C
+1	16	integer	SIX RADIANS	7	singular	ONE INCH	-	8	C
+1	16	integer	SIX RADIANS	9	singular	ONE INCH	adjacent	16	-
+1	16	integer	SIX RADIANS	7	singular	AN INCH	-	0	X
+1	16	integer	SIX RADIANS	8	singular	AN INCH	-	8	C
+1	16	integer	SIX RADIANS	10	singular	AN INCH	adjacent	16	-
+1	16	integer	SIX RADIANS	4	integer	FIVE INCHES	-	8	C
+1	17	integer	SIX RADIANS	7	singular	ONE INCH	-	8	C
+1	17	integer	SIX RADIANS	9	singular	ONE INCH	-	8	C
+1	17	integer	SIX RADIANS	7	singular	AN INCH	-	0	X
+1	17	integer	SIX RADIANS	8	singular	AN INCH	-	8	C
+1	17	integer	SIX RADIANS	10	singular	AN INCH	-	16	-
+1	17	integer	SIX RADIANS	4	integer	FIVE INCHES	-	8	C
+1	12	integer	SEVEN RADIANS	24	integer	TWO INCHES	adjacent	8	P
+1	12	integer	SEVEN RADIANS	24	integer	SIX INCHES	adjacent	4	C,P
+1	15	integer	SEVEN RADIANS	7	singular	ONE INCH	-	8	C
+1	15	integer	SEVEN RADIANS	7	singular	AN INCH	-	0	X
+1	15	integer	SEVEN RADIANS	8	singular	AN INCH	-	8	C
+1	15	integer	SEVEN RADIANS	4	integer	SIX INCHES	-	8	C
+1	15	integer	NINE RADIANS	4	integer	FIVE INCHES	-	8	C
+1	15	integer	NINE RADIANS	4	integer	SIX INCHES	-	8	C
+1	16	integer	NINE RADIANS	4	integer	FIVE INCHES	-	8	C
+1	16	integer	NINE RADIANS	4	integer	SIX INCHES	-	8	C
+1	15	integer	TEN RADIANS	7	singular	ONE INCH	-	8	C
+1	15	integer	TEN RADIANS	7	singular	AN INCH	-	0	X
+1	15	integer	TEN RADIANS	8	singular	AN INCH	-	8	C
+1	15	integer	TEN RADIANS	4	integer	FIVE INCHES	-	8	C
+1	15	integer	TEN RADIANS	4	integer	SIX INCHES	-	8	C
+1	16	integer	TEN RADIANS	7	singular	ONE INCH	-	8	C
+1	16	integer	TEN RADIANS	9	singular	ONE INCH	adjacent	16	-
+1	16	integer	TEN RADIANS	7	singular	AN INCH	-	0	X
+1	16	integer	TEN RADIANS	8	singular	AN INCH	-	8	C
+1	16	integer	TEN RADIANS	10	singular	AN INCH	adjacent	16	-
+1	16	integer	TEN RADIANS	4	integer	FIVE INCHES	-	8	C
+1	16	integer	TEN RADIANS	4	integer	SIX INCHES	-	8	C
+1	17	integer	TEN RADIANS	7	singular	ONE INCH	-	8	C
+1	17	integer	TEN RADIANS	9	singular	ONE INCH	-	8	C
+1	17	integer	TEN RADIANS	7	singular	AN INCH	-	0	X
+1	17	integer	TEN RADIANS	8	singular	AN INCH	-	8	C
+1	17	integer	TEN RADIANS	10	singular	AN INCH	-	16	-
+1	17	integer	TEN RADIANS	4	integer	FIVE INCHES	-	8	C
+1	17	integer	TEN RADIANS	4	integer	SIX INCHES	-	8	C
+1	11	integer	ELEVEN RADIANS	24	integer	TWO INCHES	adjacent	8	P
+1	11	integer	ELEVEN RADIANS	24	integer	SIX INCHES	adjacent	4	C,P
+1	10	integer	TWELVE RADIANS	23	integer	ZERO INCHES	adjacent	8	P
+1	10	integer	TWELVE RADIANS	24	integer	SIX INCHES	-	4	C,P
+1	11	integer	TWELVE RADIANS	24	integer	SIX INCHES	adjacent	4	C,P
+1	15	integer	FORTY RADIANS	7	singular	ONE INCH	-	8	C
+1	15	integer	FORTY RADIANS	7	singular	AN INCH	-	0	X
+1	15	integer	FORTY RADIANS	8	singular	AN INCH	-	8	C
+1	15	integer	FORTY RADIANS	4	integer	SIX INCHES	-	8	C
+1	9	integer	FORTY ONE RADIANS	24	integer	SIX INCHES	adjacent	0	X
+1	7	integer	FORTY SIX RADIANS	22	singular	AN INCH	adjacent	8	C
+1	7	integer	FORTY SIX RADIANS	23	integer	ZERO INCHES	-	4	C,P
+1	7	integer	FORTY SIX RADIANS	24	integer	TWO INCHES	-	4	C,P
+1	7	integer	FORTY SIX RADIANS	24	integer	TWO INCHES	AT	4	C,P
+1	7	integer	FORTY SIX RADIANS	24	integer	TWO INCHES	ON	4	C,P
+1	7	integer	FORTY SIX RADIANS	24	integer	TWO INCHES	IN	4	C,P
+1	7	integer	FORTY SIX RADIANS	24	integer	TWO INCHES	TO	4	C,P
+1	7	integer	FORTY SIX RADIANS	24	integer	TWO INCHES	OR	4	C,P
+1	7	integer	FORTY SEVEN RADIANS	24	integer	TWO INCHES	adjacent	4	C,P
+1	7	integer	FORTY SEVEN RADIANS	24	integer	SIX INCHES	adjacent	4	C,P
+1	12	integer	SIXTY RADIANS	24	integer	TWO INCHES	adjacent	8	P
+1	15	integer	SIXTY RADIANS	7	singular	ONE INCH	-	8	C
+1	15	integer	SIXTY RADIANS	7	singular	AN INCH	-	0	X
+1	15	integer	SIXTY RADIANS	8	singular	AN INCH	-	8	C
+1	15	integer	SIXTY RADIANS	4	integer	FIVE INCHES	-	8	C
+1	7	integer	SIXTY FIVE RADIANS	24	integer	TWO INCHES	-	0	X
+1	7	integer	SIXTY SEVEN RADIANS	24	integer	TWO INCHES	adjacent	0	X
+1	9	decimal	POINT ONE RADIANS	24	integer	SIX INCHES	adjacent	0	X
+1	7	decimal	POINT FIVE RADIANS	24	integer	TWO INCHES	-	0	X
+1	7	decimal	POINT SIX RADIANS	22	singular	AN INCH	adjacent	8	C
+1	7	decimal	POINT SIX RADIANS	23	integer	ZERO INCHES	-	0	X
+1	7	decimal	POINT SIX RADIANS	24	integer	TWO INCHES	-	0	X
+1	7	decimal	POINT SIX RADIANS	24	integer	TWO INCHES	BY	0	X
+1	7	decimal	POINT SIX RADIANS	24	integer	TWO INCHES	AT	0	X
+1	7	decimal	POINT SIX RADIANS	24	integer	TWO INCHES	ON	0	X
+1	7	decimal	POINT SIX RADIANS	24	integer	TWO INCHES	OF	0	X
+1	7	decimal	POINT SIX RADIANS	24	integer	TWO INCHES	TO	0	X
+1	7	decimal	POINT SIX RADIANS	24	integer	TWO INCHES	OR	0	X
+1	7	decimal	POINT SEVEN RADIANS	24	integer	TWO INCHES	adjacent	0	X
+1	7	decimal	POINT SEVEN RADIANS	24	integer	SIX INCHES	adjacent	0	X
