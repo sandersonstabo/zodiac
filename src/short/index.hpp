@@ -33,6 +33,49 @@ struct Arrangement {
     }
 };
 
+struct Packed {
+    std::vector<uint32_t> letters;
+    std::vector<Weight> frequencies;
+
+    template<unsigned N>
+    Stats evaluate(unsigned begin, unsigned end, Domain const& row) const {
+        unsigned width[4]{};
+        for (unsigned i = 0; i < N; ++i) width[i] = std::popcount(row[i]);
+        Weight equal = 0, changed = 0, best = 0, other = 0;
+        #ifdef _OPENMP
+        #pragma omp simd reduction(+:equal,changed) reduction(max:best,other)
+        #endif
+        for (unsigned j = begin; j < end; ++j) {
+            auto code = letters[j];
+            auto weight = frequencies[j];
+            unsigned errors = code >> 20;
+            unsigned options = errors;
+            for (unsigned i = 0; i < N; ++i) {
+                auto missed = 1-((row[i] >> ((code >> (i*5))&31))&1u);
+                errors += missed;
+                options += missed*width[i];
+            }
+            auto literal = errors==0 ? weight : 0;
+            auto near = errors==1 ? weight : 0;
+            equal += literal;
+            changed += near*options;
+            best = std::max(best,literal);
+            other = std::max(other,near);
+        }
+        return {equal,changed,best,other};
+    }
+
+    Stats run(unsigned n, unsigned begin, unsigned end, Domain const& row) const {
+        switch (n) {
+            case 1: return evaluate<1>(begin,end,row);
+            case 2: return evaluate<2>(begin,end,row);
+            case 3: return evaluate<3>(begin,end,row);
+            case 4: return evaluate<4>(begin,end,row);
+            default: throw std::logic_error("Expected a free sign in the projection");
+        }
+    }
+};
+
 struct Tile {
     Index const& forms;
     unsigned start, end;
@@ -43,6 +86,7 @@ struct Tile {
     std::array<unsigned,4> flexible{}, position{};
     unsigned open = 0;
     std::vector<uint32_t> offsets, members;
+    Packed packed;
 
     Tile(Index const& word, unsigned i, unsigned j, Arrangement const& order) :
         forms(word), start(i), end(j) {
@@ -77,6 +121,18 @@ struct Tile {
         members.resize(sum);
         auto cursor = offsets;
         project([&](unsigned key, uint32_t tag){ members[cursor[key]++] = tag; });
+        if (open && members.size()/dimensions>=64) {
+            packed.letters.reserve(members.size());
+            packed.frequencies.reserve(members.size());
+            for (auto tag : members) {
+                auto const& form = forms[tag/2];
+                uint32_t code = (tag&1u)<<20;
+                for (unsigned p = 0; p < open; ++p)
+                    code |= uint32_t(form.text[position[p]]-'A')<<(p*5);
+                packed.letters.push_back(code);
+                packed.frequencies.push_back(form.count);
+            }
+        }
     }
 
     template<typename Emit>
@@ -124,6 +180,11 @@ struct Tile {
     }
 
     Stats score(unsigned id, Domain const& row) const {
+        if (!packed.letters.empty()) {
+            Domain masks{};
+            for (unsigned p = 0; p < open; ++p) masks[p] = row[flexible[p]];
+            return packed.run(open,offsets[id],offsets[id+1],masks);
+        }
         Stats out;
         for (auto j = offsets[id]; j < offsets[id+1]; ++j) {
             auto tag = members[j];
@@ -177,7 +238,8 @@ struct Lexicon {
 
     uint64_t bytes() const {
         uint64_t total = 0;
-        for (auto const& t : entries) total += (t.members.size()+t.offsets.size())*4;
+        for (auto const& t : entries)
+            total += (t.members.size()+t.offsets.size())*4+t.packed.letters.size()*12;
         return total;
     }
 };

@@ -19,6 +19,10 @@ struct Selection {
 using Population = std::vector<std::vector<Selection>>;
 using Comparison = std::array<Group,2>;
 
+Values cohort(unsigned index) {
+    return letters(index/26+17576*(index%26));
+}
+
 Population eligibility() {
     Thresholds thresholds(units::actual());
     thresholds.build();
@@ -26,7 +30,7 @@ Population eligibility() {
     Population rows(sequenceCount);
     #pragma omp parallel for schedule(dynamic,128)
     for (unsigned i = 0; i < sequenceCount; ++i) {
-        auto v = letters(i);
+        auto v = cohort(i);
         auto& items = rows[i];
         source.each(v,[&](Domain const& d) {
             auto index = items.size();
@@ -53,7 +57,7 @@ Comparison evaluate(Population const& rows, Corpus const& corpus, Arrangement co
         #pragma omp for schedule(dynamic,64)
         for (unsigned i = 0; i < sequenceCount; ++i) {
             if (rows[i].empty()) continue;
-            auto v = letters(i);
+            auto v = cohort(i);
             solver.start(v);
             for (auto const& item : rows[i]) {
                 auto const& d = item.domain;
