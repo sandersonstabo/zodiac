@@ -620,6 +620,10 @@ example : Zodiac.Ambiguity.All := Zodiac.Ambiguity.allCases
 example : Zodiac.Ambiguity.Distribution := Zodiac.Ambiguity.distribution
 example : Zodiac.Ambiguity.Exhaustion := Zodiac.Ambiguity.exhaustion
 
+example : Zodiac.Attestation.Classification := Zodiac.Attestation.classification
+example : Zodiac.Attestation.Readings := Zodiac.Attestation.readings
+example : Zodiac.Attestation.Change := Zodiac.Attestation.change
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
