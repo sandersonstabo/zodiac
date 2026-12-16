@@ -314,3 +314,5 @@ import Zodiac.Census.Totals
 import Zodiac.Alternatives.Minimum
 
 import Zodiac.Exchanges.Classification
+
+import Zodiac.Grammar.Classification

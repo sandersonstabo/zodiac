@@ -603,6 +603,11 @@ example : Zodiac.Exchanges.Reversible := Zodiac.Exchanges.reversible
 example : Zodiac.Exchanges.Balance := Zodiac.Exchanges.balance
 example : Zodiac.Exchanges.Classification := Zodiac.Exchanges.classification
 
+example : Zodiac.Grammar.Alignment := Zodiac.Grammar.alignment
+example : Zodiac.Grammar.Classification := Zodiac.Grammar.classification
+example : Zodiac.Grammar.Conjunction := Zodiac.Grammar.conjunction
+example : Zodiac.Grammar.Sizes := Zodiac.Grammar.sizes
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
