@@ -1,0 +1,461 @@
+group	proper	trials	method	distance	intervals	exact_strings
+books	0	370250449	copy	0	102854	99543
+books	0	370250449	copy	1	4489963	
+books	0	370250449	bridge	0	2089	2031
+books	0	370250449	bridge	1	137627	
+books	0	370250449	cycles	0	0	0
+books	0	370250449	cycles	1	44	
+books	0	370250449	short	0	0	0
+books	0	370250449	short	1	25	
+books	0	370250449	five	0	0	0
+books	0	370250449	five	1	0	
+books	0	370250449	six	0	0	0
+books	0	370250449	six	1	0	
+books	0	370250449	cycles-pad	0	0	0
+books	0	370250449	cycles-pad	1	85	
+books	0	370250449	short-pad	0	0	0
+books	0	370250449	short-pad	1	52	
+books	0	370250449	five-pad	0	0	0
+books	0	370250449	five-pad	1	0	
+books	0	370250449	six-pad	0	0	0
+books	0	370250449	six-pad	1	0	
+brown-held	0	948285	copy	0	254	253
+brown-held	0	948285	copy	1	11201	
+brown-held	0	948285	bridge	0	5	5
+brown-held	0	948285	bridge	1	308	
+brown-held	0	948285	cycles	0	0	0
+brown-held	0	948285	cycles	1	0	
+brown-held	0	948285	short	0	0	0
+brown-held	0	948285	short	1	0	
+brown-held	0	948285	five	0	0	0
+brown-held	0	948285	five	1	0	
+brown-held	0	948285	six	0	0	0
+brown-held	0	948285	six	1	0	
+brown-held	0	948285	cycles-pad	0	0	0
+brown-held	0	948285	cycles-pad	1	0	
+brown-held	0	948285	short-pad	0	0	0
+brown-held	0	948285	short-pad	1	0	
+brown-held	0	948285	five-pad	0	0	0
+brown-held	0	948285	five-pad	1	0	
+brown-held	0	948285	six-pad	0	0	0
+brown-held	0	948285	six-pad	1	0	
+brown-train	0	3782143	copy	0	1046	1045
+brown-train	0	3782143	copy	1	45596	
+brown-train	0	3782143	bridge	0	10	10
+brown-train	0	3782143	bridge	1	1380	
+brown-train	0	3782143	cycles	0	0	0
+brown-train	0	3782143	cycles	1	0	
+brown-train	0	3782143	short	0	0	0
+brown-train	0	3782143	short	1	0	
+brown-train	0	3782143	five	0	0	0
+brown-train	0	3782143	five	1	0	
+brown-train	0	3782143	six	0	0	0
+brown-train	0	3782143	six	1	0	
+brown-train	0	3782143	cycles-pad	0	0	0
+brown-train	0	3782143	cycles-pad	1	0	
+brown-train	0	3782143	short-pad	0	0	0
+brown-train	0	3782143	short-pad	1	0	
+brown-train	0	3782143	five-pad	0	0	0
+brown-train	0	3782143	five-pad	1	0	
+brown-train	0	3782143	six-pad	0	0	0
+brown-train	0	3782143	six-pad	1	0	
+earlier	0	7145	copy	0	1	1
+earlier	0	7145	copy	1	77	
+earlier	0	7145	bridge	0	0	0
+earlier	0	7145	bridge	1	1	
+earlier	0	7145	cycles	0	0	0
+earlier	0	7145	cycles	1	0	
+earlier	0	7145	short	0	0	0
+earlier	0	7145	short	1	0	
+earlier	0	7145	five	0	0	0
+earlier	0	7145	five	1	0	
+earlier	0	7145	six	0	0	0
+earlier	0	7145	six	1	0	
+earlier	0	7145	cycles-pad	0	0	0
+earlier	0	7145	cycles-pad	1	0	
+earlier	0	7145	short-pad	0	0	0
+earlier	0	7145	short-pad	1	0	
+earlier	0	7145	five-pad	0	0	0
+earlier	0	7145	five-pad	1	0	
+earlier	0	7145	six-pad	0	0	0
+earlier	0	7145	six-pad	1	0	
+earlier	1	469	copy	0	0	0
+earlier	1	469	copy	1	3	
+earlier	1	469	bridge	0	0	0
+earlier	1	469	bridge	1	0	
+earlier	1	469	cycles	0	0	0
+earlier	1	469	cycles	1	0	
+earlier	1	469	short	0	0	0
+earlier	1	469	short	1	0	
+earlier	1	469	five	0	0	0
+earlier	1	469	five	1	0	
+earlier	1	469	six	0	0	0
+earlier	1	469	six	1	0	
+earlier	1	469	cycles-pad	0	0	0
+earlier	1	469	cycles-pad	1	0	
+earlier	1	469	short-pad	0	0	0
+earlier	1	469	short-pad	1	0	
+earlier	1	469	five-pad	0	0	0
+earlier	1	469	five-pad	1	0	
+earlier	1	469	six-pad	0	0	0
+earlier	1	469	six-pad	1	0	
+essay	0	22410	copy	0	10	10
+essay	0	22410	copy	1	285	
+essay	0	22410	bridge	0	0	0
+essay	0	22410	bridge	1	12	
+essay	0	22410	cycles	0	0	0
+essay	0	22410	cycles	1	0	
+essay	0	22410	short	0	0	0
+essay	0	22410	short	1	0	
+essay	0	22410	five	0	0	0
+essay	0	22410	five	1	0	
+essay	0	22410	six	0	0	0
+essay	0	22410	six	1	0	
+essay	0	22410	cycles-pad	0	0	0
+essay	0	22410	cycles-pad	1	0	
+essay	0	22410	short-pad	0	0	0
+essay	0	22410	short-pad	1	0	
+essay	0	22410	five-pad	0	0	0
+essay	0	22410	five-pad	1	0	
+essay	0	22410	six-pad	0	0	0
+essay	0	22410	six-pad	1	0	
+essay	1	1076	copy	0	0	0
+essay	1	1076	copy	1	9	
+essay	1	1076	bridge	0	0	0
+essay	1	1076	bridge	1	0	
+essay	1	1076	cycles	0	0	0
+essay	1	1076	cycles	1	0	
+essay	1	1076	short	0	0	0
+essay	1	1076	short	1	0	
+essay	1	1076	five	0	0	0
+essay	1	1076	five	1	0	
+essay	1	1076	six	0	0	0
+essay	1	1076	six	1	0	
+essay	1	1076	cycles-pad	0	0	0
+essay	1	1076	cycles-pad	1	0	
+essay	1	1076	short-pad	0	0	0
+essay	1	1076	short-pad	1	0	
+essay	1	1076	five-pad	0	0	0
+essay	1	1076	five-pad	1	0	
+essay	1	1076	six-pad	0	0	0
+essay	1	1076	six-pad	1	0	
+game	0	34120	copy	0	9	9
+game	0	34120	copy	1	418	
+game	0	34120	bridge	0	0	0
+game	0	34120	bridge	1	10	
+game	0	34120	cycles	0	0	0
+game	0	34120	cycles	1	0	
+game	0	34120	short	0	0	0
+game	0	34120	short	1	0	
+game	0	34120	five	0	0	0
+game	0	34120	five	1	0	
+game	0	34120	six	0	0	0
+game	0	34120	six	1	0	
+game	0	34120	cycles-pad	0	0	0
+game	0	34120	cycles-pad	1	0	
+game	0	34120	short-pad	0	0	0
+game	0	34120	short-pad	1	0	
+game	0	34120	five-pad	0	0	0
+game	0	34120	five-pad	1	0	
+game	0	34120	six-pad	0	0	0
+game	0	34120	six-pad	1	0	
+game	1	1882	copy	0	0	0
+game	1	1882	copy	1	24	
+game	1	1882	bridge	0	0	0
+game	1	1882	bridge	1	0	
+game	1	1882	cycles	0	0	0
+game	1	1882	cycles	1	0	
+game	1	1882	short	0	0	0
+game	1	1882	short	1	0	
+game	1	1882	five	0	0	0
+game	1	1882	five	1	0	
+game	1	1882	six	0	0	0
+game	1	1882	six	1	0	
+game	1	1882	cycles-pad	0	0	0
+game	1	1882	cycles-pad	1	0	
+game	1	1882	short-pad	0	0	0
+game	1	1882	short-pad	1	0	
+game	1	1882	five-pad	0	0	0
+game	1	1882	five-pad	1	0	
+game	1	1882	six-pad	0	0	0
+game	1	1882	six-pad	1	0	
+goldbug	0	58199	copy	0	20	20
+goldbug	0	58199	copy	1	693	
+goldbug	0	58199	bridge	0	0	0
+goldbug	0	58199	bridge	1	28	
+goldbug	0	58199	cycles	0	0	0
+goldbug	0	58199	cycles	1	0	
+goldbug	0	58199	short	0	0	0
+goldbug	0	58199	short	1	0	
+goldbug	0	58199	five	0	0	0
+goldbug	0	58199	five	1	0	
+goldbug	0	58199	six	0	0	0
+goldbug	0	58199	six	1	0	
+goldbug	0	58199	cycles-pad	0	0	0
+goldbug	0	58199	cycles-pad	1	0	
+goldbug	0	58199	short-pad	0	0	0
+goldbug	0	58199	short-pad	1	0	
+goldbug	0	58199	five-pad	0	0	0
+goldbug	0	58199	five-pad	1	0	
+goldbug	0	58199	six-pad	0	0	0
+goldbug	0	58199	six-pad	1	0	
+goldbug	1	3203	copy	0	2	2
+goldbug	1	3203	copy	1	44	
+goldbug	1	3203	bridge	0	0	0
+goldbug	1	3203	bridge	1	3	
+goldbug	1	3203	cycles	0	0	0
+goldbug	1	3203	cycles	1	0	
+goldbug	1	3203	short	0	0	0
+goldbug	1	3203	short	1	0	
+goldbug	1	3203	five	0	0	0
+goldbug	1	3203	five	1	0	
+goldbug	1	3203	six	0	0	0
+goldbug	1	3203	six	1	0	
+goldbug	1	3203	cycles-pad	0	0	0
+goldbug	1	3203	cycles-pad	1	0	
+goldbug	1	3203	short-pad	0	0	0
+goldbug	1	3203	short-pad	1	0	
+goldbug	1	3203	five-pad	0	0	0
+goldbug	1	3203	five-pad	1	0	
+goldbug	1	3203	six-pad	0	0	0
+goldbug	1	3203	six-pad	1	0	
+later	0	4050	copy	0	3	3
+later	0	4050	copy	1	45	
+later	0	4050	bridge	0	1	1
+later	0	4050	bridge	1	0	
+later	0	4050	cycles	0	0	0
+later	0	4050	cycles	1	0	
+later	0	4050	short	0	0	0
+later	0	4050	short	1	0	
+later	0	4050	five	0	0	0
+later	0	4050	five	1	0	
+later	0	4050	six	0	0	0
+later	0	4050	six	1	0	
+later	0	4050	cycles-pad	0	0	0
+later	0	4050	cycles-pad	1	0	
+later	0	4050	short-pad	0	0	0
+later	0	4050	short-pad	1	0	
+later	0	4050	five-pad	0	0	0
+later	0	4050	five-pad	1	0	
+later	0	4050	six-pad	0	0	0
+later	0	4050	six-pad	1	0	
+later	1	255	copy	0	0	0
+later	1	255	copy	1	4	
+later	1	255	bridge	0	0	0
+later	1	255	bridge	1	0	
+later	1	255	cycles	0	0	0
+later	1	255	cycles	1	0	
+later	1	255	short	0	0	0
+later	1	255	short	1	0	
+later	1	255	five	0	0	0
+later	1	255	five	1	0	
+later	1	255	six	0	0	0
+later	1	255	six	1	0	
+later	1	255	cycles-pad	0	0	0
+later	1	255	cycles-pad	1	0	
+later	1	255	short-pad	0	0	0
+later	1	255	short-pad	1	0	
+later	1	255	five-pad	0	0	0
+later	1	255	five-pad	1	0	
+later	1	255	six-pad	0	0	0
+later	1	255	six-pad	1	0	
+mikado	0	54445	copy	0	12	12
+mikado	0	54445	copy	1	670	
+mikado	0	54445	bridge	0	1	1
+mikado	0	54445	bridge	1	22	
+mikado	0	54445	cycles	0	0	0
+mikado	0	54445	cycles	1	0	
+mikado	0	54445	short	0	0	0
+mikado	0	54445	short	1	0	
+mikado	0	54445	five	0	0	0
+mikado	0	54445	five	1	0	
+mikado	0	54445	six	0	0	0
+mikado	0	54445	six	1	0	
+mikado	0	54445	cycles-pad	0	0	0
+mikado	0	54445	cycles-pad	1	0	
+mikado	0	54445	short-pad	0	0	0
+mikado	0	54445	short-pad	1	0	
+mikado	0	54445	five-pad	0	0	0
+mikado	0	54445	five-pad	1	0	
+mikado	0	54445	six-pad	0	0	0
+mikado	0	54445	six-pad	1	0	
+mikado	1	3176	copy	0	1	1
+mikado	1	3176	copy	1	24	
+mikado	1	3176	bridge	0	0	0
+mikado	1	3176	bridge	1	0	
+mikado	1	3176	cycles	0	0	0
+mikado	1	3176	cycles	1	0	
+mikado	1	3176	short	0	0	0
+mikado	1	3176	short	1	0	
+mikado	1	3176	five	0	0	0
+mikado	1	3176	five	1	0	
+mikado	1	3176	six	0	0	0
+mikado	1	3176	six	1	0	
+mikado	1	3176	cycles-pad	0	0	0
+mikado	1	3176	cycles-pad	1	0	
+mikado	1	3176	short-pad	0	0	0
+mikado	1	3176	short-pad	1	0	
+mikado	1	3176	five-pad	0	0	0
+mikado	1	3176	five-pad	1	0	
+mikado	1	3176	six-pad	0	0	0
+mikado	1	3176	six-pad	1	0	
+plays	0	639660	copy	0	188	171
+plays	0	639660	copy	1	7849	
+plays	0	639660	bridge	0	6	6
+plays	0	639660	bridge	1	226	
+plays	0	639660	cycles	0	0	0
+plays	0	639660	cycles	1	0	
+plays	0	639660	short	0	0	0
+plays	0	639660	short	1	0	
+plays	0	639660	five	0	0	0
+plays	0	639660	five	1	0	
+plays	0	639660	six	0	0	0
+plays	0	639660	six	1	0	
+plays	0	639660	cycles-pad	0	0	0
+plays	0	639660	cycles-pad	1	1	
+plays	0	639660	short-pad	0	0	0
+plays	0	639660	short-pad	1	1	
+plays	0	639660	five-pad	0	0	0
+plays	0	639660	five-pad	1	0	
+plays	0	639660	six-pad	0	0	0
+plays	0	639660	six-pad	1	0	
+plays	1	35532	copy	0	4	4
+plays	1	35532	copy	1	393	
+plays	1	35532	bridge	0	0	0
+plays	1	35532	bridge	1	9	
+plays	1	35532	cycles	0	0	0
+plays	1	35532	cycles	1	0	
+plays	1	35532	short	0	0	0
+plays	1	35532	short	1	0	
+plays	1	35532	five	0	0	0
+plays	1	35532	five	1	0	
+plays	1	35532	six	0	0	0
+plays	1	35532	six	1	0	
+plays	1	35532	cycles-pad	0	0	0
+plays	1	35532	cycles-pad	1	0	
+plays	1	35532	short-pad	0	0	0
+plays	1	35532	short-pad	1	0	
+plays	1	35532	five-pad	0	0	0
+plays	1	35532	five-pad	1	0	
+plays	1	35532	six-pad	0	0	0
+plays	1	35532	six-pad	1	0	
+stories	0	312654	copy	0	86	85
+stories	0	312654	copy	1	3790	
+stories	0	312654	bridge	0	3	3
+stories	0	312654	bridge	1	112	
+stories	0	312654	cycles	0	0	0
+stories	0	312654	cycles	1	0	
+stories	0	312654	short	0	0	0
+stories	0	312654	short	1	0	
+stories	0	312654	five	0	0	0
+stories	0	312654	five	1	0	
+stories	0	312654	six	0	0	0
+stories	0	312654	six	1	0	
+stories	0	312654	cycles-pad	0	0	0
+stories	0	312654	cycles-pad	1	0	
+stories	0	312654	short-pad	0	0	0
+stories	0	312654	short-pad	1	0	
+stories	0	312654	five-pad	0	0	0
+stories	0	312654	five-pad	1	0	
+stories	0	312654	six-pad	0	0	0
+stories	0	312654	six-pad	1	0	
+stories	1	15264	copy	0	2	2
+stories	1	15264	copy	1	152	
+stories	1	15264	bridge	0	0	0
+stories	1	15264	bridge	1	3	
+stories	1	15264	cycles	0	0	0
+stories	1	15264	cycles	1	0	
+stories	1	15264	short	0	0	0
+stories	1	15264	short	1	0	
+stories	1	15264	five	0	0	0
+stories	1	15264	five	1	0	
+stories	1	15264	six	0	0	0
+stories	1	15264	six	1	0	
+stories	1	15264	cycles-pad	0	0	0
+stories	1	15264	cycles-pad	1	0	
+stories	1	15264	short-pad	0	0	0
+stories	1	15264	short-pad	1	0	
+stories	1	15264	five-pad	0	0	0
+stories	1	15264	five-pad	1	0	
+stories	1	15264	six-pad	0	0	0
+stories	1	15264	six-pad	1	0	
+z340	0	309	copy	0	0	0
+z340	0	309	copy	1	2	
+z340	0	309	bridge	0	0	0
+z340	0	309	bridge	1	0	
+z340	0	309	cycles	0	0	0
+z340	0	309	cycles	1	0	
+z340	0	309	short	0	0	0
+z340	0	309	short	1	0	
+z340	0	309	five	0	0	0
+z340	0	309	five	1	0	
+z340	0	309	six	0	0	0
+z340	0	309	six	1	0	
+z340	0	309	cycles-pad	0	0	0
+z340	0	309	cycles-pad	1	0	
+z340	0	309	short-pad	0	0	0
+z340	0	309	short-pad	1	0	
+z340	0	309	five-pad	0	0	0
+z340	0	309	five-pad	1	0	
+z340	0	309	six-pad	0	0	0
+z340	0	309	six-pad	1	0	
+z340	1	21	copy	0	0	0
+z340	1	21	copy	1	0	
+z340	1	21	bridge	0	0	0
+z340	1	21	bridge	1	0	
+z340	1	21	cycles	0	0	0
+z340	1	21	cycles	1	0	
+z340	1	21	short	0	0	0
+z340	1	21	short	1	0	
+z340	1	21	five	0	0	0
+z340	1	21	five	1	0	
+z340	1	21	six	0	0	0
+z340	1	21	six	1	0	
+z340	1	21	cycles-pad	0	0	0
+z340	1	21	cycles-pad	1	0	
+z340	1	21	short-pad	0	0	0
+z340	1	21	short-pad	1	0	
+z340	1	21	five-pad	0	0	0
+z340	1	21	five-pad	1	0	
+z340	1	21	six-pad	0	0	0
+z340	1	21	six-pad	1	0	
+z408	0	359	copy	0	0	0
+z408	0	359	copy	1	6	
+z408	0	359	bridge	0	0	0
+z408	0	359	bridge	1	0	
+z408	0	359	cycles	0	0	0
+z408	0	359	cycles	1	0	
+z408	0	359	short	0	0	0
+z408	0	359	short	1	0	
+z408	0	359	five	0	0	0
+z408	0	359	five	1	0	
+z408	0	359	six	0	0	0
+z408	0	359	six	1	0	
+z408	0	359	cycles-pad	0	0	0
+z408	0	359	cycles-pad	1	0	
+z408	0	359	short-pad	0	0	0
+z408	0	359	short-pad	1	0	
+z408	0	359	five-pad	0	0	0
+z408	0	359	five-pad	1	0	
+z408	0	359	six-pad	0	0	0
+z408	0	359	six-pad	1	0	
+z408	1	22	copy	0	0	0
+z408	1	22	copy	1	0	
+z408	1	22	bridge	0	0	0
+z408	1	22	bridge	1	0	
+z408	1	22	cycles	0	0	0
+z408	1	22	cycles	1	0	
+z408	1	22	short	0	0	0
+z408	1	22	short	1	0	
+z408	1	22	five	0	0	0
+z408	1	22	five	1	0	
+z408	1	22	six	0	0	0
+z408	1	22	six	1	0	
+z408	1	22	cycles-pad	0	0	0
+z408	1	22	cycles-pad	1	0	
+z408	1	22	short-pad	0	0	0
+z408	1	22	short-pad	1	0	
+z408	1	22	five-pad	0	0	0
+z408	1	22	five-pad	1	0	
+z408	1	22	six-pad	0	0	0
+z408	1	22	six-pad	1	0	

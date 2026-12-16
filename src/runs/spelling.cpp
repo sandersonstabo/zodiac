@@ -1,4 +1,5 @@
 #include "window.hpp"
+#include "sources.hpp"
 #include "../language.hpp"
 #include "../passages.hpp"
 
@@ -34,23 +35,6 @@ std::vector<Form> forms(Path const& source) {
     std::vector<Form> list;
     for (auto& [_, f] : forms) list.push_back(std::move(f));
     return list;
-}
-
-std::array<Alphabet, 3> counts(Path const& source) {
-    std::array<Alphabet, 3> result{};
-    result[0].fill(1);
-    for (size_t p = 1; p < labels.size(); ++p) {
-        std::ifstream input(source / (Text(labels[p]) + "-key.tsv"));
-        Text line;
-        std::set<char> seen;
-        while (std::getline(input, line)) {
-            if (line.size() != 3 || line[1] != '\t' || !seen.insert(line[0]).second)
-                throw std::invalid_argument("Key table");
-            ++result[p][symbol(line[2])];
-        }
-        if (!input.eof() || seen.empty()) throw std::invalid_argument("Missing key");
-    }
-    return result;
 }
 
 using Scope = std::pair<Text, bool>;
@@ -141,16 +125,6 @@ void scan(Scores& out, auto const& lookup, Text const& category, language::Docum
         count(parts[k], lookup, category, std::to_string(k + 1), documents[k]);
     for (auto& part : parts)
         for (auto& [group, result] : part) out[group].merge(result);
-}
-
-Text kind(Text const& name) {
-    if (name == "z408" || name == "z340" || name == "game" || name == "essay" || name == "mikado" ||
-        name == "goldbug") return name;
-    if (name.starts_with("savoy")) return "plays";
-    if (name.starts_with("poe")) return "stories";
-    if (name.starts_with("1969")) return "earlier";
-    if (name.starts_with("197")) return "later";
-    throw std::invalid_argument("Unrecognized work " + name);
 }
 
 void report(Scores const& data, Ranges const& conditions) {

@@ -1,0 +1,401 @@
+group	proper	trials	method	distance	intervals	exact_strings
+earlier	0	7145	copy	0	1	1
+earlier	0	7145	copy	1	77	
+earlier	0	7145	copy	2	1181	
+earlier	0	7145	copy	3	5886	
+earlier	0	7145	copy	4	0	
+earlier	0	7145	bridge	0	0	0
+earlier	0	7145	bridge	1	1	
+earlier	0	7145	bridge	2	63	
+earlier	0	7145	bridge	3	653	
+earlier	0	7145	bridge	4	2821	
+earlier	0	7145	cycles	0	0	0
+earlier	0	7145	cycles	1	0	
+earlier	0	7145	cycles	2	0	
+earlier	0	7145	cycles	3	3	
+earlier	0	7145	cycles	4	13	
+earlier	0	7145	short	0	0	0
+earlier	0	7145	short	1	0	
+earlier	0	7145	short	2	0	
+earlier	0	7145	short	3	1	
+earlier	0	7145	short	4	10	
+earlier	0	7145	five	0	0	0
+earlier	0	7145	five	1	0	
+earlier	0	7145	five	2	0	
+earlier	0	7145	five	3	0	
+earlier	0	7145	five	4	0	
+earlier	0	7145	six	0	0	0
+earlier	0	7145	six	1	0	
+earlier	0	7145	six	2	0	
+earlier	0	7145	six	3	0	
+earlier	0	7145	six	4	0	
+earlier	0	7145	cycles-pad	0	0	0
+earlier	0	7145	cycles-pad	1	0	
+earlier	0	7145	cycles-pad	2	0	
+earlier	0	7145	cycles-pad	3	4	
+earlier	0	7145	cycles-pad	4	47	
+earlier	0	7145	short-pad	0	0	0
+earlier	0	7145	short-pad	1	0	
+earlier	0	7145	short-pad	2	0	
+earlier	0	7145	short-pad	3	1	
+earlier	0	7145	short-pad	4	33	
+earlier	0	7145	five-pad	0	0	0
+earlier	0	7145	five-pad	1	0	
+earlier	0	7145	five-pad	2	0	
+earlier	0	7145	five-pad	3	0	
+earlier	0	7145	five-pad	4	0	
+earlier	0	7145	six-pad	0	0	0
+earlier	0	7145	six-pad	1	0	
+earlier	0	7145	six-pad	2	0	
+earlier	0	7145	six-pad	3	0	
+earlier	0	7145	six-pad	4	0	
+earlier	1	469	copy	0	0	0
+earlier	1	469	copy	1	3	
+earlier	1	469	copy	2	69	
+earlier	1	469	copy	3	397	
+earlier	1	469	copy	4	0	
+earlier	1	469	bridge	0	0	0
+earlier	1	469	bridge	1	0	
+earlier	1	469	bridge	2	3	
+earlier	1	469	bridge	3	41	
+earlier	1	469	bridge	4	156	
+earlier	1	469	cycles	0	0	0
+earlier	1	469	cycles	1	0	
+earlier	1	469	cycles	2	0	
+earlier	1	469	cycles	3	1	
+earlier	1	469	cycles	4	1	
+earlier	1	469	short	0	0	0
+earlier	1	469	short	1	0	
+earlier	1	469	short	2	0	
+earlier	1	469	short	3	0	
+earlier	1	469	short	4	1	
+earlier	1	469	five	0	0	0
+earlier	1	469	five	1	0	
+earlier	1	469	five	2	0	
+earlier	1	469	five	3	0	
+earlier	1	469	five	4	0	
+earlier	1	469	six	0	0	0
+earlier	1	469	six	1	0	
+earlier	1	469	six	2	0	
+earlier	1	469	six	3	0	
+earlier	1	469	six	4	0	
+earlier	1	469	cycles-pad	0	0	0
+earlier	1	469	cycles-pad	1	0	
+earlier	1	469	cycles-pad	2	0	
+earlier	1	469	cycles-pad	3	1	
+earlier	1	469	cycles-pad	4	4	
+earlier	1	469	short-pad	0	0	0
+earlier	1	469	short-pad	1	0	
+earlier	1	469	short-pad	2	0	
+earlier	1	469	short-pad	3	0	
+earlier	1	469	short-pad	4	2	
+earlier	1	469	five-pad	0	0	0
+earlier	1	469	five-pad	1	0	
+earlier	1	469	five-pad	2	0	
+earlier	1	469	five-pad	3	0	
+earlier	1	469	five-pad	4	0	
+earlier	1	469	six-pad	0	0	0
+earlier	1	469	six-pad	1	0	
+earlier	1	469	six-pad	2	0	
+earlier	1	469	six-pad	3	0	
+earlier	1	469	six-pad	4	0	
+later	0	4050	copy	0	3	3
+later	0	4050	copy	1	45	
+later	0	4050	copy	2	671	
+later	0	4050	copy	3	3331	
+later	0	4050	copy	4	0	
+later	0	4050	bridge	0	1	1
+later	0	4050	bridge	1	0	
+later	0	4050	bridge	2	30	
+later	0	4050	bridge	3	364	
+later	0	4050	bridge	4	1637	
+later	0	4050	cycles	0	0	0
+later	0	4050	cycles	1	0	
+later	0	4050	cycles	2	0	
+later	0	4050	cycles	3	3	
+later	0	4050	cycles	4	21	
+later	0	4050	short	0	0	0
+later	0	4050	short	1	0	
+later	0	4050	short	2	0	
+later	0	4050	short	3	1	
+later	0	4050	short	4	12	
+later	0	4050	five	0	0	0
+later	0	4050	five	1	0	
+later	0	4050	five	2	0	
+later	0	4050	five	3	0	
+later	0	4050	five	4	0	
+later	0	4050	six	0	0	0
+later	0	4050	six	1	0	
+later	0	4050	six	2	0	
+later	0	4050	six	3	0	
+later	0	4050	six	4	0	
+later	0	4050	cycles-pad	0	0	0
+later	0	4050	cycles-pad	1	0	
+later	0	4050	cycles-pad	2	0	
+later	0	4050	cycles-pad	3	3	
+later	0	4050	cycles-pad	4	37	
+later	0	4050	short-pad	0	0	0
+later	0	4050	short-pad	1	0	
+later	0	4050	short-pad	2	0	
+later	0	4050	short-pad	3	1	
+later	0	4050	short-pad	4	22	
+later	0	4050	five-pad	0	0	0
+later	0	4050	five-pad	1	0	
+later	0	4050	five-pad	2	0	
+later	0	4050	five-pad	3	0	
+later	0	4050	five-pad	4	0	
+later	0	4050	six-pad	0	0	0
+later	0	4050	six-pad	1	0	
+later	0	4050	six-pad	2	0	
+later	0	4050	six-pad	3	0	
+later	0	4050	six-pad	4	0	
+later	1	255	copy	0	0	0
+later	1	255	copy	1	4	
+later	1	255	copy	2	36	
+later	1	255	copy	3	215	
+later	1	255	copy	4	0	
+later	1	255	bridge	0	0	0
+later	1	255	bridge	1	0	
+later	1	255	bridge	2	5	
+later	1	255	bridge	3	13	
+later	1	255	bridge	4	101	
+later	1	255	cycles	0	0	0
+later	1	255	cycles	1	0	
+later	1	255	cycles	2	0	
+later	1	255	cycles	3	0	
+later	1	255	cycles	4	2	
+later	1	255	short	0	0	0
+later	1	255	short	1	0	
+later	1	255	short	2	0	
+later	1	255	short	3	0	
+later	1	255	short	4	1	
+later	1	255	five	0	0	0
+later	1	255	five	1	0	
+later	1	255	five	2	0	
+later	1	255	five	3	0	
+later	1	255	five	4	0	
+later	1	255	six	0	0	0
+later	1	255	six	1	0	
+later	1	255	six	2	0	
+later	1	255	six	3	0	
+later	1	255	six	4	0	
+later	1	255	cycles-pad	0	0	0
+later	1	255	cycles-pad	1	0	
+later	1	255	cycles-pad	2	0	
+later	1	255	cycles-pad	3	0	
+later	1	255	cycles-pad	4	3	
+later	1	255	short-pad	0	0	0
+later	1	255	short-pad	1	0	
+later	1	255	short-pad	2	0	
+later	1	255	short-pad	3	0	
+later	1	255	short-pad	4	2	
+later	1	255	five-pad	0	0	0
+later	1	255	five-pad	1	0	
+later	1	255	five-pad	2	0	
+later	1	255	five-pad	3	0	
+later	1	255	five-pad	4	0	
+later	1	255	six-pad	0	0	0
+later	1	255	six-pad	1	0	
+later	1	255	six-pad	2	0	
+later	1	255	six-pad	3	0	
+later	1	255	six-pad	4	0	
+z340	0	309	copy	0	0	0
+z340	0	309	copy	1	2	
+z340	0	309	copy	2	67	
+z340	0	309	copy	3	240	
+z340	0	309	copy	4	0	
+z340	0	309	bridge	0	0	0
+z340	0	309	bridge	1	0	
+z340	0	309	bridge	2	7	
+z340	0	309	bridge	3	26	
+z340	0	309	bridge	4	113	
+z340	0	309	cycles	0	0	0
+z340	0	309	cycles	1	0	
+z340	0	309	cycles	2	0	
+z340	0	309	cycles	3	0	
+z340	0	309	cycles	4	1	
+z340	0	309	short	0	0	0
+z340	0	309	short	1	0	
+z340	0	309	short	2	0	
+z340	0	309	short	3	0	
+z340	0	309	short	4	0	
+z340	0	309	five	0	0	0
+z340	0	309	five	1	0	
+z340	0	309	five	2	0	
+z340	0	309	five	3	0	
+z340	0	309	five	4	0	
+z340	0	309	six	0	0	0
+z340	0	309	six	1	0	
+z340	0	309	six	2	0	
+z340	0	309	six	3	0	
+z340	0	309	six	4	0	
+z340	0	309	cycles-pad	0	0	0
+z340	0	309	cycles-pad	1	0	
+z340	0	309	cycles-pad	2	0	
+z340	0	309	cycles-pad	3	0	
+z340	0	309	cycles-pad	4	1	
+z340	0	309	short-pad	0	0	0
+z340	0	309	short-pad	1	0	
+z340	0	309	short-pad	2	0	
+z340	0	309	short-pad	3	0	
+z340	0	309	short-pad	4	0	
+z340	0	309	five-pad	0	0	0
+z340	0	309	five-pad	1	0	
+z340	0	309	five-pad	2	0	
+z340	0	309	five-pad	3	0	
+z340	0	309	five-pad	4	0	
+z340	0	309	six-pad	0	0	0
+z340	0	309	six-pad	1	0	
+z340	0	309	six-pad	2	0	
+z340	0	309	six-pad	3	0	
+z340	0	309	six-pad	4	0	
+z340	1	21	copy	0	0	0
+z340	1	21	copy	1	0	
+z340	1	21	copy	2	7	
+z340	1	21	copy	3	14	
+z340	1	21	copy	4	0	
+z340	1	21	bridge	0	0	0
+z340	1	21	bridge	1	0	
+z340	1	21	bridge	2	1	
+z340	1	21	bridge	3	2	
+z340	1	21	bridge	4	7	
+z340	1	21	cycles	0	0	0
+z340	1	21	cycles	1	0	
+z340	1	21	cycles	2	0	
+z340	1	21	cycles	3	0	
+z340	1	21	cycles	4	0	
+z340	1	21	short	0	0	0
+z340	1	21	short	1	0	
+z340	1	21	short	2	0	
+z340	1	21	short	3	0	
+z340	1	21	short	4	0	
+z340	1	21	five	0	0	0
+z340	1	21	five	1	0	
+z340	1	21	five	2	0	
+z340	1	21	five	3	0	
+z340	1	21	five	4	0	
+z340	1	21	six	0	0	0
+z340	1	21	six	1	0	
+z340	1	21	six	2	0	
+z340	1	21	six	3	0	
+z340	1	21	six	4	0	
+z340	1	21	cycles-pad	0	0	0
+z340	1	21	cycles-pad	1	0	
+z340	1	21	cycles-pad	2	0	
+z340	1	21	cycles-pad	3	0	
+z340	1	21	cycles-pad	4	0	
+z340	1	21	short-pad	0	0	0
+z340	1	21	short-pad	1	0	
+z340	1	21	short-pad	2	0	
+z340	1	21	short-pad	3	0	
+z340	1	21	short-pad	4	0	
+z340	1	21	five-pad	0	0	0
+z340	1	21	five-pad	1	0	
+z340	1	21	five-pad	2	0	
+z340	1	21	five-pad	3	0	
+z340	1	21	five-pad	4	0	
+z340	1	21	six-pad	0	0	0
+z340	1	21	six-pad	1	0	
+z340	1	21	six-pad	2	0	
+z340	1	21	six-pad	3	0	
+z340	1	21	six-pad	4	0	
+z408	0	359	copy	0	0	0
+z408	0	359	copy	1	6	
+z408	0	359	copy	2	53	
+z408	0	359	copy	3	300	
+z408	0	359	copy	4	0	
+z408	0	359	bridge	0	0	0
+z408	0	359	bridge	1	0	
+z408	0	359	bridge	2	1	
+z408	0	359	bridge	3	37	
+z408	0	359	bridge	4	139	
+z408	0	359	cycles	0	0	0
+z408	0	359	cycles	1	0	
+z408	0	359	cycles	2	0	
+z408	0	359	cycles	3	0	
+z408	0	359	cycles	4	1	
+z408	0	359	short	0	0	0
+z408	0	359	short	1	0	
+z408	0	359	short	2	0	
+z408	0	359	short	3	0	
+z408	0	359	short	4	0	
+z408	0	359	five	0	0	0
+z408	0	359	five	1	0	
+z408	0	359	five	2	0	
+z408	0	359	five	3	0	
+z408	0	359	five	4	0	
+z408	0	359	six	0	0	0
+z408	0	359	six	1	0	
+z408	0	359	six	2	0	
+z408	0	359	six	3	0	
+z408	0	359	six	4	0	
+z408	0	359	cycles-pad	0	0	0
+z408	0	359	cycles-pad	1	0	
+z408	0	359	cycles-pad	2	0	
+z408	0	359	cycles-pad	3	0	
+z408	0	359	cycles-pad	4	3	
+z408	0	359	short-pad	0	0	0
+z408	0	359	short-pad	1	0	
+z408	0	359	short-pad	2	0	
+z408	0	359	short-pad	3	0	
+z408	0	359	short-pad	4	1	
+z408	0	359	five-pad	0	0	0
+z408	0	359	five-pad	1	0	
+z408	0	359	five-pad	2	0	
+z408	0	359	five-pad	3	0	
+z408	0	359	five-pad	4	0	
+z408	0	359	six-pad	0	0	0
+z408	0	359	six-pad	1	0	
+z408	0	359	six-pad	2	0	
+z408	0	359	six-pad	3	0	
+z408	0	359	six-pad	4	0	
+z408	1	22	copy	0	0	0
+z408	1	22	copy	1	0	
+z408	1	22	copy	2	5	
+z408	1	22	copy	3	17	
+z408	1	22	copy	4	0	
+z408	1	22	bridge	0	0	0
+z408	1	22	bridge	1	0	
+z408	1	22	bridge	2	0	
+z408	1	22	bridge	3	1	
+z408	1	22	bridge	4	11	
+z408	1	22	cycles	0	0	0
+z408	1	22	cycles	1	0	
+z408	1	22	cycles	2	0	
+z408	1	22	cycles	3	0	
+z408	1	22	cycles	4	0	
+z408	1	22	short	0	0	0
+z408	1	22	short	1	0	
+z408	1	22	short	2	0	
+z408	1	22	short	3	0	
+z408	1	22	short	4	0	
+z408	1	22	five	0	0	0
+z408	1	22	five	1	0	
+z408	1	22	five	2	0	
+z408	1	22	five	3	0	
+z408	1	22	five	4	0	
+z408	1	22	six	0	0	0
+z408	1	22	six	1	0	
+z408	1	22	six	2	0	
+z408	1	22	six	3	0	
+z408	1	22	six	4	0	
+z408	1	22	cycles-pad	0	0	0
+z408	1	22	cycles-pad	1	0	
+z408	1	22	cycles-pad	2	0	
+z408	1	22	cycles-pad	3	0	
+z408	1	22	cycles-pad	4	0	
+z408	1	22	short-pad	0	0	0
+z408	1	22	short-pad	1	0	
+z408	1	22	short-pad	2	0	
+z408	1	22	short-pad	3	0	
+z408	1	22	short-pad	4	0	
+z408	1	22	five-pad	0	0	0
+z408	1	22	five-pad	1	0	
+z408	1	22	five-pad	2	0	
+z408	1	22	five-pad	3	0	
+z408	1	22	five-pad	4	0	
+z408	1	22	six-pad	0	0	0
+z408	1	22	six-pad	1	0	
+z408	1	22	six-pad	2	0	
+z408	1	22	six-pad	3	0	
+z408	1	22	six-pad	4	0	
