@@ -624,6 +624,13 @@ example : Zodiac.Attestation.Classification := Zodiac.Attestation.classification
 example : Zodiac.Attestation.Readings := Zodiac.Attestation.readings
 example : Zodiac.Attestation.Change := Zodiac.Attestation.change
 
+example : Zodiac.Outside.Shapes := Zodiac.Outside.shapes
+example : Zodiac.Outside.Opening := Zodiac.Outside.opening
+example : Zodiac.Outside.Closing := Zodiac.Outside.closing
+example : Zodiac.Outside.Extra := Zodiac.Outside.extra
+example : Zodiac.Outside.Survival := Zodiac.Outside.survival
+example : Zodiac.Outside.Narrowing := Zodiac.Outside.narrowing
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
