@@ -189,3 +189,5 @@ import Zodiac.Intervals.Starts
 import Zodiac.Intervals.Long
 import Zodiac.Intervals.Short
 import Zodiac.Intervals.Transcription
+
+import Zodiac.Intervals.Ranks

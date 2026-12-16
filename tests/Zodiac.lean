@@ -353,6 +353,8 @@ example : Zodiac.Intervals.LongCounts := Zodiac.Intervals.longCounts
 example : Zodiac.Intervals.ShortCounts := Zodiac.Intervals.shortCounts
 example : Zodiac.Intervals.SourceMatch := Zodiac.Intervals.sourceMatch
 
+example : Zodiac.Intervals.ComparePrinted := Zodiac.Intervals.comparePrinted
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
