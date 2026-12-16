@@ -597,6 +597,12 @@ example : Zodiac.Alternatives.Near := Zodiac.Alternatives.near
 example : Zodiac.Alternatives.Replacement := Zodiac.Alternatives.replacement
 example : Zodiac.Alternatives.Optimal := Zodiac.Alternatives.optimal
 
+example : Zodiac.Exchanges.Limits := Zodiac.Exchanges.limits
+example : Zodiac.Exchanges.Totals := Zodiac.Exchanges.totals
+example : Zodiac.Exchanges.Reversible := Zodiac.Exchanges.reversible
+example : Zodiac.Exchanges.Balance := Zodiac.Exchanges.balance
+example : Zodiac.Exchanges.Classification := Zodiac.Exchanges.classification
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

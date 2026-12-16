@@ -312,3 +312,5 @@ import Zodiac.Omission.Reduction
 import Zodiac.Census.Totals
 
 import Zodiac.Alternatives.Minimum
+
+import Zodiac.Exchanges.Classification
