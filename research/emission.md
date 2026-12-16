@@ -66,6 +66,8 @@ In printed order the page and text schedules at 0.33 describe the same probabili
 
 All twelve direct three-letter settings put printed order first among the five alternatives. Under a common key its share of the summed likelihoods ranges from 29% to 53%. Under separate keys the range is 21% to 33%. These are relative weights within five choices, which include closely related routes. Many other choices are possible. Some estimates with longer context differ by over three estimated standard errors between the two orders of processing the messages. The [direct values](results/emission/summary.tsv) include both block halves, the largest single contribution, the order check and the larger independent four-letter rerun labelled brown4b. The [independent values](results/emission/merged.tsv) include sensitivity to omitting one group.
 
+The [diagonal comparison](insertion.md) tests a different way to score the page during search. The [single-sign model](sparse.md) allows the short message to use a restricted set of signs. That change permits [summing over every short reading](extension.md) and checking how much probability remains for [one-letter changes to the NOT and MAN clues](repair-class.md).
+
 ## Where the evidence comes from
 
 The [subset experiment](links-plan.md) retains the two internal repetition patterns. It asks for only the listed matches across messages, leaving all other possible coincidences open. The [results](results/emission/subsets.tsv) cover all 32 subsets under both three-letter language models. Across the ten distinct settings the largest predictor among the two preselected short spacings is A–M, adjacent in that order in each message.
