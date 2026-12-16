@@ -515,6 +515,10 @@ example : Zodiac.Runs.Classification := Zodiac.Runs.classification
 example : Zodiac.Runs.TwelveSites := Zodiac.Runs.twelveSites
 example : Zodiac.Runs.BothSites := Zodiac.Runs.bothSites
 
+example : Zodiac.Runs.OneBreak := Zodiac.Runs.oneBreak
+example : Zodiac.Runs.OneSkip := Zodiac.Runs.oneSkip
+example : Zodiac.Runs.TightSizes := Zodiac.Runs.tightSizes
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
