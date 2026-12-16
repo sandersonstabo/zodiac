@@ -1,0 +1,42 @@
+#pragma once
+
+#include "filter.hpp"
+
+namespace emission {
+struct Sequence {
+    std::vector<Cell> order;
+    unsigned boundary{};
+
+    Sequence(Observation const& data,std::vector<size_t> const& x,std::vector<size_t> const& y)
+        : order(data.path.size()),boundary(data.boundary) {
+        if (x.size()!=data.boundary || x.size()+y.size()!=data.path.size())
+            throw std::invalid_argument("Route length mismatch");
+        std::vector<bool> taken(order.size());
+        for (unsigned j=0;j<order.size();++j) {
+            bool shortSide=j<boundary;
+            unsigned dest=shortSide?x[j]:y[j-boundary]+boundary;
+            if ((dest<boundary)!=shortSide || taken.at(dest)) throw std::invalid_argument("Invalid route");
+            taken[dest]=true;
+            order[dest]=data.path[j];
+        }
+        std::array<bool,maxCells> seen{};
+        for (auto& c:order) c.first=!std::exchange(seen[c.id],true);
+    }
+
+    double factor(State const& s,Wheels& target,Kernel const& k) const {
+        State trace(target,k.sizes,k.base);
+        double ratio=1;
+        for (unsigned j=0;j<order.size();++j) {
+            if (j==boundary) trace.reset(target,k.base);
+            auto cell=order[j];
+            unsigned a=s.key[cell.id]/width;
+            auto& nid=trace.nodes[a];
+            unsigned ordinal=cell.first?target[nid].seen:trace.key[cell.id];
+            if (cell.first) trace.key[cell.id]=ordinal;
+            ratio*=target[nid].chance[ordinal]*k.sizes[a]/(cell.first?k.sizes[a]-ordinal:1);
+            nid=target.step(nid,ordinal);
+        }
+        return ratio;
+    }
+};
+}

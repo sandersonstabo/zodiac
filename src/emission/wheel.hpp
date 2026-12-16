@@ -24,7 +24,7 @@ inline Counts inventory(std::string const& code) {
 inline std::vector<Slots> rotations(unsigned m) {
     if (m==0 || m>limit) throw std::invalid_argument("Invalid wheel length");
     std::vector<Slots> ring;
-    Slots order{};
+    std::array<unsigned,limit> order{};
     std::iota(order.begin(),order.end(),0);
     do {
         Slots next{};
