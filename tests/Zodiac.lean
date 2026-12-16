@@ -250,6 +250,10 @@ example : Zodiac.Orders.Population := Zodiac.Orders.population
 example : Zodiac.Orders.Fixed := Zodiac.Orders.fixed
 example : Zodiac.Orders.Routes := Zodiac.Orders.routes
 
+example : Zodiac.Symmetry.Rigidity := Zodiac.Symmetry.rigidity
+example : Zodiac.Symmetry.Edges := Zodiac.Symmetry.edges
+example : Zodiac.Symmetry.Fingerprint := Zodiac.Symmetry.fingerprint
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

@@ -131,3 +131,5 @@ import Zodiac.Sites.Classification
 import Zodiac.Regions.Profile
 
 import Zodiac.Orders.Routes
+
+import Zodiac.Symmetry.Rigidity
