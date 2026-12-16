@@ -342,6 +342,8 @@ example : Zodiac.Substitution.Coefficient := Zodiac.Substitution.coefficient
 example : Zodiac.Substitution.Product := Zodiac.Substitution.product
 example : Zodiac.Substitution.Normalized := Zodiac.Substitution.normalized
 
+example : Zodiac.Intervals.Fixed := Zodiac.Intervals.fixed
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
