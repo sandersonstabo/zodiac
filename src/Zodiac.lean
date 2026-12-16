@@ -302,3 +302,5 @@ import Zodiac.Terms.Conflict
 import Zodiac.Projection.Totals
 
 import Zodiac.Projection.Witnesses
+
+import Zodiac.Amend.Three

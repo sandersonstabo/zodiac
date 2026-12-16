@@ -573,6 +573,9 @@ example : Zodiac.Projection.Cardinalities := Zodiac.Projection.cardinalities
 example : Zodiac.Projection.FourSites := Zodiac.Projection.fourSites
 example : Zodiac.Projection.Crossings := Zodiac.Projection.crossings
 
+example : Zodiac.Amend.SingleD := Zodiac.Amend.singleD
+example : Zodiac.Amend.ThreeSuffice := Zodiac.Amend.threeSuffice
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
