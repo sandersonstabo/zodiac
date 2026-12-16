@@ -714,6 +714,11 @@ example : Zodiac.Retention.FreeExact := Zodiac.Retention.freeExact
 example : Zodiac.Retention.FreeAltered := Zodiac.Retention.freeAltered
 example : Zodiac.Retention.Lists := Zodiac.Retention.lists
 
+example : Zodiac.Keyboard.Moments := Zodiac.Keyboard.moments
+example : Zodiac.Keyboard.Recovery := Zodiac.Keyboard.recovery
+example : Zodiac.Keyboard.Historical := Zodiac.Keyboard.historical
+example : Zodiac.Keyboard.Chances := Zodiac.Keyboard.chances
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
