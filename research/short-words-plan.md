@@ -1,0 +1,12 @@
+# Summing over all Z13 word spellings
+
+The [first constrained word study](boxed.md) assumed a short guess selected from the literature. This study drops the guess and uses the printed orders with no sign changes. It asks how much the exact shared rotation rules and a literal pair of unit words affect the evidence for short word sequences. The rank comparison in [units](units.md) used a different model of letters.
+
+## Before looking at the results
+
+1. Take the entire short pattern. Compute mass under unrestricted homophonic substitution, under cycles in the short alone and under cycles shared in the two messages. Use all uppercase strings. Compare the exact weight left at each step to the fraction of strings left. Report both whole tokens and clipped edges, with literal and optional one-letter spelling channels. Primary comparison uses the writer mixture and whole edges, as the short line is introduced as a separate answer. Compare the other vocabularies as sensitivities.
+2. Under shared cycles, permit any Z32 reading with the two whole literal words in the [420 nonoverlapping placements](units.md), one of them sufficient. Count distinct short readings once in the union, and in each individual placement in which they occur. Do not assign additional weight to a short reading just because it has many completions. Evaluate which placements are supported, keeping their different numbers of legal readings explicit. The primary test compares weight retained in the union to the uniform fraction of eligible short texts, with one optional substitution.
+3. Record the strongest word path in each family and its score after summing over divisions. Compare with the previous five-letter language winners. Test sensitivity to the choice of vocabulary. A leading path need not have the most probable letters after marginalization. Use the existing control passages and, when feasible, check alternative readings against all paths.
+4. Independently count each family and check that every winner has a completion under the asserted assumptions. Prove the rules for constructing, splitting and combining these families in Lean. Keep the finite score calculations and their statistical interpretation separate from the formal results.
+
+The long text has no word model in this test. It only constrains the feasible short readings. This comparison cannot confirm either the subject of the hint or its literal occurrence. The language models have already been used repeatedly. New patterns in the results will be considered exploratory.
