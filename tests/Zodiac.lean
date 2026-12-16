@@ -744,6 +744,10 @@ example : Zodiac.Transfer.Exact := Zodiac.Transfer.exactResult
 example : Zodiac.Transfer.Classification := Zodiac.Transfer.classification
 example : Zodiac.Transfer.Complete := Zodiac.Transfer.completeResult
 
+example : Zodiac.Correction.Necessary := Zodiac.Correction.necessary
+example : Zodiac.Correction.Sufficient := Zodiac.Correction.sufficient
+example : Zodiac.Correction.Exclusive := Zodiac.Correction.exclusive
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
