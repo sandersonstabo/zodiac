@@ -1,44 +1,6 @@
-#include "../fills/sequence.hpp"
-#include "catalog.hpp"
-#include <cmath>
-#include <iomanip>
-#include <iostream>
-#include <memory>
+#include "weigh.hpp"
 
 namespace turns {
-using namespace phrasing;
-constexpr std::string_view rules[3]={"separate","adjacent","prompted"};
-
-struct Tally {
-    uint64_t count{},better{},ties{},bestText{};
-    long double sum{},tail{};
-    double best{};
-
-    void include(double p,double reference,uint64_t code) {
-        ++count;
-        better+=p>reference;
-        ties+=p==reference;
-        sum+=p;
-        if (p<=reference) tail+=p;
-        if (p>best) {
-            best=p;
-            bestText=code;
-        }
-    }
-
-    void combine(Tally const& r) {
-        count+=r.count;
-        better+=r.better;
-        ties+=r.ties;
-        sum+=r.sum;
-        tail+=r.tail;
-        if (r.best>best || (r.best==best && r.bestText<bestText)) {
-            best=r.best;
-            bestText=r.bestText;
-        }
-    }
-};
-
 std::string display(Chain const& chain,Block block,std::string text,unsigned context) {
     std::string choice;
     double best=0;
@@ -90,19 +52,14 @@ void assess(std::vector<Thresholds> const& records,Text const& vocab,double shar
         [](Thresholds const& t,uint64_t n){return t.text<n;});
     if (baseline==records.end() || baseline->text!=reference)
         throw std::logic_error("Missing candidate");
-    Block first{shortId("IS"),shortId("NOT"),true};
-    Block second{shortId("NOT"),shortId("MAN"),false};
-    std::vector<Mass> x(firstSize),y(secondSize);
-    #pragma omp parallel for
-    for (size_t i=0;i<x.size();++i) x[i]=sum(chain,first,letters(i,3));
-    #pragma omp parallel for
-    for (size_t i=0;i<y.size();++i) y[i]=sum(chain,second,letters(i,4));
+    Weights weights(chain);
+    auto const& [first,second,x,y]=weights;
     for (unsigned k=0;k<3;++k) {
-        const double ref=x[reference/secondSize][k]*y[reference%secondSize][k];
+        const double ref=weights(reference,k);
         auto all=unrestricted(x,y,k,ref);
         Tally data[2][3][7]{};
         for (auto const& v:records) {
-            double p=x[v.text/secondSize][k]*y[v.text%secondSize][k];
+            double p=weights(v.text,k);
             for (unsigned c=0;c<2;++c)
                 for (unsigned e=0;e<3;++e) {
                     auto cost=v.cost[c][e];

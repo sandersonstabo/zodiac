@@ -46,8 +46,9 @@ struct alignas(64) Lanes {
     }
 };
 
+inline constexpr std::string_view unitLetters="RADINSCHE";
+
 class Plane {
-    static constexpr std::string_view letters="RADINSCHE";
     std::array<unsigned,26> type{};
     std::array<unsigned,128> bit{};
     std::array<char,8> signs{};
@@ -87,7 +88,7 @@ public:
         }
         if (seen!=8 || x.size()!=13 || y.size()!=32) throw std::invalid_argument("Wrong cipher shape");
         type.fill(9);
-        for (unsigned j=0;j<letters.size();++j) type[letters[j]-'A']=j;
+        for (unsigned j=0;j<unitLetters.size();++j) type[unitLetters[j]-'A']=j;
         for (unsigned r=0;r+7<=32;++r) for (unsigned i=0;i+6<=32;++i) {
             Key p{};
             if ((r+7<=i || i+6<=r) && assign(p,y.substr(r,7),"RADIANS") && assign(p,y.substr(i,6),"INCHES"))
@@ -97,15 +98,15 @@ public:
         #pragma omp parallel for schedule(dynamic)
         for (unsigned mask=0;mask<256;++mask) {
             other[mask]=score(mask,'B',{});
-            for (size_t j=0;j<letters.size();++j) {
+            for (size_t j=0;j<unitLetters.size();++j) {
                 auto& values=unit[j][mask].cells;
                 values.fill(16);
-                for (size_t i=0;i<placements.size();++i) values[i]=score(mask,letters[j],placements[i]);
+                for (size_t i=0;i<placements.size();++i) values[i]=score(mask,unitLetters[j],placements[i]);
             }
         }
     }
 
-    unsigned minimum(Key const& shortKey) const {
+    unsigned minimum(Key const& shortKey, unsigned limit=6) const {
         std::array<uint8_t,26> mask{};
         for (char c:signs) mask[shortKey[c]-'A']|=bit[c];
         Lanes sum;
@@ -115,6 +116,7 @@ public:
             else scalar+=other[mask[j]];
         }
         auto m=*std::min_element(sum.cells.begin(),sum.cells.end());
+        if (limit<6 && scalar+m>limit) return limit+1;
         if (m>=16) {
             bool legal=false;
             for (auto const& p:placements)
@@ -122,7 +124,7 @@ public:
                     legal=true;
                     break;
                 }
-            if (!legal) throw std::logic_error("No ordinary extension");
+            if (!legal) return 7;
         }
         return std::min(6u,scalar+m);
     }
