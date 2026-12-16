@@ -519,6 +519,9 @@ example : Zodiac.Runs.OneBreak := Zodiac.Runs.oneBreak
 example : Zodiac.Runs.OneSkip := Zodiac.Runs.oneSkip
 example : Zodiac.Runs.TightSizes := Zodiac.Runs.tightSizes
 
+example : Zodiac.Runs.RobustThree := Zodiac.Runs.robustThree
+example : Zodiac.Runs.RobustCounts := Zodiac.Runs.robustCounts
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
