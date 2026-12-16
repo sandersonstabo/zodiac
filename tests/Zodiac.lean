@@ -481,6 +481,10 @@ example : Zodiac.Ends.Exchanges := Zodiac.Ends.exchanges
 example : Zodiac.Ends.Labelings := Zodiac.Ends.labelings
 example : Zodiac.Ends.Denominators := Zodiac.Ends.denominators
 
+example : Zodiac.Ends.FixedPositions := Zodiac.Ends.fixedPositions
+example : Zodiac.Ends.Blank := Zodiac.Ends.blank
+example : Zodiac.Ends.Distinguish := Zodiac.Ends.distinguish
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

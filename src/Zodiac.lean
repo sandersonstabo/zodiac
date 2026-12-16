@@ -248,3 +248,5 @@ import Zodiac.Marginal.Assigned
 
 import Zodiac.Ends.Labelings
 import Zodiac.Ends.Denominators
+
+import Zodiac.Ends.Combination
