@@ -1,0 +1,19 @@
+# Does the long cipher independently favor the ONLY reading?
+
+Use [the complete rule](../src/Zodiac/Free/Statements.lean), [the previous plan](free-plan.md) and the [two-sided reduction](../src/Zodiac/Pruning/Bounds.lean). Here the aim is to measure the plausibility of all compatible long texts without guessing how to fill individual words first.
+
+## Language
+
+Take INCHES and RADIANS as printed, forward, exact whole words. Zero to three runs of letters can surround those words. For each run, use successive independent words from the PG-19 training books, conditioned on the run's length and on ending at a word boundary. With a second source mix in the same seven 1969 letters at 25% of token probability. Add one count of each single-letter word to the books. Exclude the two unit tokens, the proposed short strings and all candidate or solution material from estimation. Word starts and stops at both ends of each nonempty run are assumptions. Ignore the probabilities of the two unit words. Use the same conditional model to compare plans with different lengths of the three runs.
+
+Sum over every segmentation and allowed spelling. Use exact spelling as one test. In the primary test assign 50% probability to unchanged spelling and 50% to one uniformly located replacement in the 19 nonunit letters with alternatives equally likely among the other 25. This is a sensitivity assumption, reflecting the longer nonunit length than in the 13-cell experiment. Check performance against the actual retained letters of solved texts and compare the behavior on held-out books. Do not optimize the edit weight on these controls.
+
+For each placement report how much of the language distribution obeys the mask and the complete cycle rule. Report the same probability with independent uniform letters. Their ratio compares the mean probability of these texts to random spelling at the same length. Give the mass for ordinary substitution alongside four skips. The cardinalities and admissibility rules can be proved. The word model and numerical scores are empirical.
+
+## Comparisons
+
+* Fix both unit slots, the positions of the three repeated pairs and the short reading IAMNOTONOYMIN. Permute singleton signs outside both units, exhausting the placements of the three shared singletons E [ z among them. For starts 15 to 19 there are 14 possible locations for each before excluding occupied places. At start 20 there are 15. That gives 13,650 layouts. Every such layout represents equally many labelings within its start. A layout with no feasible extension gets zero mass. Compare the actual layout within each start for absolute mass and for the ratio to uniform. Report conditional comparisons among feasible layouts too. A second test allows all nonunit cells to move, including repetitions. Use a sample for this larger class.
+* For the actual ciphertext also test all fills of the form A?MNOTONO?MAN and I?MNOTONO?MIN under the same allowance on skips. Compare the long *without* using the short language scores. List how many alternatives survive, how often they carry more language mass than the proposed phrase, how much remains after rotation, and the results per fill across admissible placements. Give masses per placement and their sum, with equal weight per placement before seeing ciphertext. The count of placements is a feature of that model.
+* Look separately at what the masks allow for the common number words zero through twenty, decades through ninety and hundred, and simple connectors. These are textual controls for the proposed unit words. Do not use a map, presumed locations or a suspect list to select values.
+
+Check the mask program against independent complete counts where available, small brute force, the prior independent 676-fill scan, and randomly selected full keys. A high score on a chosen layout is useful evidence only if wrong layouts and meaningful alternative keys usually do worse.
