@@ -241,3 +241,5 @@ import Zodiac.Marginal.Pruning
 import Zodiac.Marginal.Orders
 
 import Zodiac.Marginal.Displacements
+
+import Zodiac.Marginal.Population

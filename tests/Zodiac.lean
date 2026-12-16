@@ -461,6 +461,12 @@ example : Zodiac.Marginal.Ordering.KnownOrders := Zodiac.Marginal.Ordering.known
 example : Zodiac.Marginal.Ordering.Partition := Zodiac.Marginal.Ordering.partition
 example : Zodiac.Marginal.Ordering.Original := Zodiac.Marginal.Ordering.original
 
+example : Zodiac.Marginal.Coincidence.Locations := Zodiac.Marginal.Coincidence.locations
+example : Zodiac.Marginal.Coincidence.Extension := Zodiac.Marginal.Coincidence.extension
+example : Zodiac.Marginal.Coincidence.Equivalence := Zodiac.Marginal.Coincidence.equivalence
+example : Zodiac.Marginal.Coincidence.Formula := Zodiac.Marginal.Coincidence.formula
+example : Zodiac.Marginal.Coincidence.Population := Zodiac.Marginal.Coincidence.population
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
