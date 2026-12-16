@@ -1,0 +1,9 @@
+# Can two joined terms occupy the entire message?
+
+No 32-letter entry survives the [flexible rotation experiment](floating-plan.md), even with all rotation tests disabled. Hold the 138 choices for each term fixed. Use both orders joined by AND or PLUS. Require the whole spelling to account for all 32 characters, including any error. This is a restrictive reading of the [July postscript](https://www.zodiackiller.com/LL5HR.html). A partial phrase, abbreviations, numerals, different joining words or different content could change the result.
+
+1. Start with no requirements except agreement between identical signs of Z32. Use a single deterministic key. Keep every spelling with zero or one substituted, extra, missing or transposed adjacent letter anywhere, including the connector and either join. Deduplicate identical literal spellings, retaining their possible source forms. Give exact counts independently of any sign-count inventory.
+2. Measure separately the constraints added by a shared key with eight distinct X letters, then five and six proposed links. Keep the full [flexible cycle result](../src/Zodiac/Floating/Statements.lean), measuring the minimum number of exempt letters instead of requiring strict rotations. Record consequences for all 13 positions when possible. Compare with simple substitution on X relaxed to ordinary homophonic substitution.
+3. Separate a difference in the six endpoint letters used by Z32's three repeated signs from a spelling elsewhere. Evaluate how many literal and one-edit results one would expect by taking three pairs at other positions. Keep the same length and number of doubletons, without choosing positions for a good fit. Recheck the strongest claims on the word lists in Lean.
+
+Study only the text and signs. The number of choices is a feature of the grammar and need not reflect what the writer intended.
