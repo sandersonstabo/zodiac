@@ -275,6 +275,9 @@ example : Zodiac.Anchors.Choices := Zodiac.Anchors.choices
 
 example : Zodiac.Anchors.Ordinary := Zodiac.Anchors.counts
 
+example : Zodiac.Anchors.WindowSet := Zodiac.Anchors.windows
+example : Zodiac.Anchors.Alternatives := Zodiac.Anchors.alternatives
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

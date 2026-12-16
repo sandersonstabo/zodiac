@@ -145,3 +145,5 @@ import Zodiac.Anchors.Attain
 import Zodiac.Anchors.Family
 
 import Zodiac.Anchors.Ordinary
+
+import Zodiac.Anchors.Alternatives
