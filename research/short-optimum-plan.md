@@ -1,0 +1,7 @@
+# Can a different division change the winner?
+
+The [word study](short-words-plan.md) chose the strongest individual path in each domain and rescored its letters. A second pass will use that exact rescore as a fixed floor. Count every string scoring at least as high when each string receives the sum over its divisions. Report how many are strictly higher, how many tie the highest score and one lexicographically first winner. Preserve both edge conventions and all three dictionaries. The primary comparison remains the whole writer mixture with an optional substitution. This is a follow-up after seeing the individual paths.
+
+For a set of strings use two upper bounds. The first bounds exact paths by the most frequent compatible word. The second bounds the sum of exact paths and paths with one substitution by the sum of counts of all words at distance zero or one from the set. Given bounds (a,b) and (c,d), composition yields (ac, ad + (b−a)c). Addition across segmentations bounds their sum even if the maxima occur at different strings. The upper score is 324 times the first plus the second. For a single string the recurrence is exact. Split on allowed letters and retain equality at each comparison so that ties survive. Verify the arithmetic in Lean. Test the implementation against exhaustive enumeration on smaller alphabets.
+
+This is a question about optimization under a stated letter and word model. The existing solved examples and alternative vocabularies serve as checks on any proposed interpretation.
