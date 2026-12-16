@@ -1,0 +1,13 @@
+# What can be recovered without the shared capitals?
+
+The [position experiment](layout.md) gives away which three capital letters are shared. Remove that information. Keep the [transcription](../data/sources.md) of Z13 and Z340. In Z32 cover the 15 single-occurrence capital letters. Reveal only that three distinct capital letters also occur in Z13, and leave all special characters alone. Compare all ten sets of three out of the five Z13 capitals in all 2,730 placements. The other twelve capitals cannot affect any check. This exercise uses observations on the target and has no blind test status.
+
+Apply the [width and directed spacings](layout.md) as before. For each eligible set predict the five shared signs in Z32, using the full Z13 list, the restricted list, both, or neither as a requirement. Tabulate every combination of these checks. Keep the four signs from all four messages separate. Withhold their identities and check the prediction that the four first occur in Z13 at the first four powers of two. Also check what survives when only the column width or the spacings or this last observation are given away.
+
+Repeat the column and spacing experiment with the three unusual sign positions in Z13 fixed but its five capitals relabeled in every way. Keep each of the 120 cases visible. Test the earlier prediction from printed Z340 with at most one inversion on the six shared signs. Measure how often that requires or rules out the actual three letters. There can be no wider inference about a common key from the layout alone.
+
+## Relative ordering under independent permutations
+
+Hold Z13 fixed and independently permute the sign identities in both outer ciphers. On the shared signs, a fixed ordering of all signs followed by restriction gives a uniform permutation, as does a fixed rearrangement of a uniformly permuted restricted list. For a fixed choice of rule at both ends, count the configurations with an exact match on each side, within the observed number of inversions and within that many in total. The full and restricted routes give the same prediction at the second transition here. For allowing either route on the first transition, account for the positions of the six signs in the list of 63. Try both fixed positions and a uniform choice of positions, since the two predictions are dependent.
+
+Count how many of the 120 relabelings of the five shared signs in Z32 survive if the positions of the two nonletters are fixed, of those how many preserve the two spacings, and how many also satisfy the alternating order. All relabelings preserve the entire pattern of which signs repeat.
