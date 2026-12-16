@@ -348,6 +348,11 @@ example : Zodiac.Intervals.GapCriterion := Zodiac.Intervals.gapCriterion
 
 example : Zodiac.Intervals.Spacing := Zodiac.Intervals.spacing
 
+example : Zodiac.Intervals.OverlapBound := Zodiac.Intervals.overlapBound
+example : Zodiac.Intervals.LongCounts := Zodiac.Intervals.longCounts
+example : Zodiac.Intervals.ShortCounts := Zodiac.Intervals.shortCounts
+example : Zodiac.Intervals.SourceMatch := Zodiac.Intervals.sourceMatch
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

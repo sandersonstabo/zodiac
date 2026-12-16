@@ -185,3 +185,7 @@ import Zodiac.Intervals.Fixed
 import Zodiac.Intervals.Hiding
 
 import Zodiac.Intervals.Starts
+
+import Zodiac.Intervals.Long
+import Zodiac.Intervals.Short
+import Zodiac.Intervals.Transcription
