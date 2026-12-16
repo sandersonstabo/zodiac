@@ -84,40 +84,48 @@ inline Availability freeSlots(Tagged const& s,Wheels const& w,unsigned base) {
     return out;
 }
 
-struct Terminal {
-    LetterTensor const& tensor;
-    std::vector<double> const& prior;
+struct Strata {
     unsigned draws,current=0;
     double mass=0,target=0;
     Stream rng;
 
-    Terminal(LetterTensor const& t,std::vector<double> const& f,unsigned n,uint64_t seed)
-        :tensor(t),prior(f),draws(n),rng(seed) {
+    Strata(unsigned n,uint64_t seed):draws(n),rng(seed) {
         target=rng.unit();
     }
 
+    double sample(double p) {
+        if (!draws) return p;
+        mass+=p*draws;
+        if (current==draws || mass<=target) return 0;
+        unsigned begin=current;
+        do {
+            target=(++current)+rng.unit();
+        } while (current<draws && mass>target);
+        return double(current-begin)/draws;
+    }
+
+    void verify() const {
+        if (current!=draws) throw std::runtime_error("Incomplete terminal sample");
+    }
+};
+
+struct Terminal : Strata {
+    LetterTensor const& tensor;
+    std::vector<double> const& prior;
+
+    Terminal(LetterTensor const& t,std::vector<double> const& f,unsigned n,uint64_t seed)
+        :Strata(n,seed),tensor(t),prior(f) {}
+
     template<class Save>
     void observe(Tagged const& s,Wheels const& w,double p,Save const& save) {
-        double adjusted=p;
-        if (draws) {
-            mass+=p*draws;
-            if (current==draws || mass<=target) return;
-            unsigned begin=current;
-            do {
-                target=(++current)+rng.unit();
-            } while (current<draws && mass>target);
-            adjusted=double(current-begin)/draws;
-        }
+        double adjusted=sample(p);
+        if (!adjusted) return;
         auto key=decode(tensor.base,s.branch);
         auto denominator=prior[s.branch];
         double value=tensor.integrate(key,freeSlots(s,w,tensor.base));
         if (!(denominator>0 && value>=0 && value<=denominator*1.0000000001))
             throw std::logic_error("Inconsistent availability weights");
         save(key,adjusted*value/denominator);
-    }
-
-    void verify() const {
-        if (current!=draws) throw std::runtime_error("Incomplete terminal sample");
     }
 };
 }
