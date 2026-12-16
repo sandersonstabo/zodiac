@@ -338,3 +338,5 @@ import Zodiac.Local.Classification
 import Zodiac.Controls.Rejection
 
 import Zodiac.Floating.Tight
+
+import Zodiac.Floating.Optimal

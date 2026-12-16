@@ -659,6 +659,9 @@ example : Zodiac.Floating.Criterion := Zodiac.Floating.criterion
 example : Zodiac.Floating.Bound := Zodiac.Floating.bound
 example : Zodiac.Floating.Sharp := Zodiac.Floating.sharp
 
+example : Zodiac.Floating.Reduced := Zodiac.Floating.reduced
+example : Zodiac.Floating.Optimal := Zodiac.Floating.optimal
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
