@@ -452,6 +452,11 @@ example : Zodiac.Marginal.Leaders.Separation := Zodiac.Marginal.Leaders.separati
 example : Zodiac.Marginal.Leaders.RowTotal := Zodiac.Marginal.Leaders.rowTotal
 example : Zodiac.Marginal.Leaders.Pruning := Zodiac.Marginal.Leaders.pruning
 
+example : Zodiac.Marginal.Ordering.Sites := Zodiac.Marginal.Ordering.sites
+example : Zodiac.Marginal.Ordering.Census := Zodiac.Marginal.Ordering.census
+example : Zodiac.Marginal.Ordering.Weights := Zodiac.Marginal.Ordering.weights
+example : Zodiac.Marginal.Ordering.Rearrangement := Zodiac.Marginal.Ordering.rearrangement
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

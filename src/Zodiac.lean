@@ -237,3 +237,5 @@ import Zodiac.Marginal.Scores
 import Zodiac.Emission.Integration
 
 import Zodiac.Marginal.Pruning
+
+import Zodiac.Marginal.Orders
