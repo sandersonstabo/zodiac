@@ -1,0 +1,9 @@
+sample	signature	skips	breaks	letters	breaks_at_skips	skips_at_breaks
+combined	SHRNN	17	5	4	5	17
+combined	SHRNN	17	5	4	5	17
+combined	SHRNN	17	5	4	5	17
+combined	SHRNN	15	5	4	5	15
+wiki	SHRNN	17	5	4	5	17
+wiki	SHRNN	17	5	4	5	17
+wiki	SHRNN	17	5	4	5	17
+wiki	SHRNN	15	5	4	5	15
