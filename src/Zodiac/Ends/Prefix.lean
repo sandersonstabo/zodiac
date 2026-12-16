@@ -11,7 +11,8 @@ theorem firstOrder {x : Word} (h : reduced x.eraseDups outgoing = outgoing) :
   decide +kernel
 
 theorem partialOrder {x : Word} (h : reduced x.eraseDups outgoing = outgoing) (k : Nat) :
-    ('E' ∈ x.take k → 'A' ∈ x.take k) ∧ ('M' ∈ x.take k → 'E' ∈ x.take k) := by
+    ('E' ∈ x.take k → 'A' ∈ x.take k) ∧ ('M' ∈ x.take k → 'E' ∈ x.take k) ∧
+    ('[' ∈ x.take k → 'z' ∈ x.take k) := by
   let p := project (x.take k).eraseDups outgoing
   let q := project ((x.drop k).removeAll (x.take k)).eraseDups outgoing
   have eq : p ++ q = ['A','E','z','M','['] := by
@@ -21,7 +22,7 @@ theorem partialOrder {x : Word} (h : reduced x.eraseDups outgoing = outgoing) (k
     exact fact
   have claim : ∀ n ∈ List.range 6,
       let f := ['A','E','z','M','['].take n
-      ('E' ∈ f → 'A' ∈ f) ∧ ('M' ∈ f → 'E' ∈ f) := by decide +kernel
+      ('E' ∈ f → 'A' ∈ f) ∧ ('M' ∈ f → 'E' ∈ f) ∧ ('[' ∈ f → 'z' ∈ f) := by decide +kernel
   have le : p.length < 6 := by
     have t := congrArg List.length eq
     simp only [List.length_append,List.length_cons,List.length_nil] at t
@@ -33,7 +34,8 @@ theorem partialOrder {x : Word} (h : reduced x.eraseDups outgoing = outgoing) (k
   have toP (z : Char) (hz : z ∈ x.take k) (ho : outgoing.contains z) : z ∈ p :=
     List.mem_filter.mpr ⟨List.mem_eraseDups.mpr hz,ho⟩
   exact ⟨fun e => fromP _ (c.1 (toP _ e (by decide +kernel))),
-    fun m => fromP _ (c.2 (toP _ m (by decide +kernel)))⟩
+    fun m => fromP _ (c.2.1 (toP _ m (by decide +kernel))),
+    fun b => fromP _ (c.2.2 (toP _ b (by decide +kernel)))⟩
 
 theorem getAt {x : Word} {i : Nat} {c : Char} (hi : i < x.length) (e : x.getD i ' ' = c) :
     x[i] = c := by
@@ -52,7 +54,7 @@ theorem sandwich {x : Word} {i j : Nat} (h : reduced x.eraseDups outgoing = outg
     (e : x.getD i ' ' = 'E') (m : x.getD j ' ' = 'M') :
     'A' ∈ x.take i ∧ 0 < i ∧ i < j := by
   have lhs := (partialOrder h (i+1)).1
-  have rhs := (partialOrder h (j+1)).2
+  have rhs := (partialOrder h (j+1)).2.1
   rw [List.take_succ_eq_append_getElem hi,getAt hi e] at lhs
   rw [List.take_succ_eq_append_getElem hj,getAt hj m] at rhs
   have a : 'A' ∈ x.take i := by simpa using lhs (by simp)

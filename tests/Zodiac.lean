@@ -488,6 +488,9 @@ example : Zodiac.Ends.Distinguish := Zodiac.Ends.distinguish
 example : Zodiac.Ends.Frame := Zodiac.Ends.frame
 example : Zodiac.Ends.Mismatch := Zodiac.Ends.mismatch
 
+example : Zodiac.Ends.SeparateMarks := Zodiac.Ends.separated
+example : Zodiac.Ends.Rebuild := Zodiac.Ends.rebuild
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
