@@ -4,6 +4,8 @@ The writer reused much of the symbol inventory. The two solved messages provide 
 
 See [the joint Z13 and Z32 investigation](joint.md) for the rotation tests, corpus comparison and limitations.
 
+The [order of first appearances](ends.md) also connects the short messages. Combining it with the 13 singleton columns of Z32 lets us [recover three covered letters in Z32](hidden.md) and, under specific positional assumptions, [reconstruct the printed Z13](shape-order.md). These tests concern sign arrangement. None identifies the underlying letters of plaintext.
+
 ## Layout and repetition
 
 | Cipher | Rows | Distinct symbols | Most useful comparison |
