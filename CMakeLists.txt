@@ -8,6 +8,11 @@ include(CTest)
 add_executable(frequencies src/infill/frequencies.cpp)
 find_package(OpenMP)
 
+add_executable(masked_order src/ends/randomization.cpp)
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(masked_order PRIVATE OpenMP::OpenMP_CXX)
+endif()
+
 find_library(GMP_LIBRARY gmp REQUIRED)
 find_library(GMPXX_LIBRARY gmpxx REQUIRED)
 find_path(GMP_INCLUDE gmp.h REQUIRED)
@@ -18,6 +23,16 @@ target_link_libraries(exact INTERFACE "${GMPXX_LIBRARY}" "${GMP_LIBRARY}")
 target_include_directories(exact INTERFACE "${GMP_INCLUDE}" "${GMPXX_INCLUDE}")
 
 option(NATIVE "Enable SIMD instructions supported on this machine" ON)
+
+if(NATIVE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(masked_order PRIVATE -march=native)
+endif()
+
+if(BUILD_TESTING)
+    add_executable(test_placement tests/ends/placement.cpp)
+    target_compile_options(test_placement PRIVATE -UNDEBUG)
+    add_test(NAME ends_placement COMMAND test_placement WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+endif()
 
 foreach(name IN ITEMS scan joint layout rotation evidence inventory reverse short reorder tolerance reading validation coupling history shape packing passages quotation reuse conditional clues placements alignment strip overlap groups assignment linkage relocate repairs sampling calibration keyphrase subsets lapses misprints)
     add_executable(${name} src/${name}.cpp)
