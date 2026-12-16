@@ -313,6 +313,12 @@ example : Zodiac.Pruning.Necessary := Zodiac.Pruning.necessary
 example : Zodiac.Pruning.Completion := Zodiac.Pruning.completion
 example : Zodiac.Pruning.Feasible := Zodiac.Pruning.feasible
 
+example : Zodiac.Competition.Distance := Zodiac.Competition.distance
+example : Zodiac.Competition.Unrestricted := Zodiac.Competition.unrestricted
+example : Zodiac.Competition.Scanned := Zodiac.Competition.scanned
+example : Zodiac.Competition.Coverage := Zodiac.Competition.coverage
+example : Zodiac.Competition.Census := Zodiac.Competition.census
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
