@@ -1,15 +1,6 @@
-#include "tokens.hpp"
-#include <chrono>
-#include <iostream>
-#include <iomanip>
-#include <sstream>
+#include "report.hpp"
 
 namespace surroundings {
-void print(Weight t,unsigned n) {
-    std::cout<<'\t'<<t.book<<'\t'<<.5*(t.book+t.typoBook/(25*n))
-             <<'\t'<<t.writer<<'\t'<<.5*(t.writer+t.typoWriter/(25*n));
-}
-
 void score(Sources const& model,std::vector<Sample> const& cases,std::string const& family,unsigned first,unsigned end) {
     Distribution totals(model);
     size_t start=0;
