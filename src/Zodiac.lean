@@ -276,3 +276,7 @@ import Zodiac.Runs.Eleven
 import Zodiac.Runs.Counts
 
 import Zodiac.Window.Separate
+
+import Zodiac.Window.Counts
+
+import Zodiac.Window.Totals

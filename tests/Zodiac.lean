@@ -527,6 +527,10 @@ example : Zodiac.Window.Pairs := Zodiac.Window.pairs
 example : Zodiac.Window.Extension := Zodiac.Window.extension
 example : Zodiac.Window.Variable := Zodiac.Window.variableKey
 
+example : Zodiac.Window.Counts := Zodiac.Window.counts
+
+example : Zodiac.Window.PairTotals := Zodiac.Window.pairTotals
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
