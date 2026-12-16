@@ -537,6 +537,12 @@ example : Zodiac.Inverse.Recovery := Zodiac.Inverse.recovery
 
 example : Zodiac.Inverse.Passage := Zodiac.Inverse.spellings
 
+example : Zodiac.Terms.Exact := Zodiac.Terms.exactPlaces
+example : Zodiac.Terms.ForwardSwap := Zodiac.Terms.swapPlaces
+
+example : Zodiac.Terms.Repeated := Zodiac.Terms.repeated
+example : Zodiac.Terms.Since := Zodiac.Terms.sinceOnly
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
