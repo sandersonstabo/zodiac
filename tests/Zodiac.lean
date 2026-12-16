@@ -382,6 +382,10 @@ example : Zodiac.Emission.Cardinalities := Zodiac.Emission.cardinalities
 example : Zodiac.Emission.Tie := Zodiac.Emission.tie
 example : Zodiac.Emission.SpecificAlignment := Zodiac.Emission.specificAlignment
 
+example : Zodiac.Emission.UniformWeight := Zodiac.Emission.uniformWeight
+example : Zodiac.Emission.LabelSplit := Zodiac.Emission.labelSplit
+example : Zodiac.Emission.Exchange := Zodiac.Emission.exchange
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
