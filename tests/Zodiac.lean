@@ -581,6 +581,11 @@ example : Zodiac.Amend.NewN := Zodiac.Amend.newN
 example : Zodiac.Amend.SingleH := Zodiac.Amend.singleH
 example : Zodiac.Amend.FullRule := Zodiac.Amend.fullRule
 
+example : Zodiac.Omission.Outcome := Zodiac.Omission.outcome
+example : Zodiac.Omission.OmissionOnly := Zodiac.Omission.omissionOnly
+example : Zodiac.Omission.Reduction := Zodiac.Omission.reduction
+example : Zodiac.Omission.ExtraShape := Zodiac.Omission.extraShape
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
