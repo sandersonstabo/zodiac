@@ -429,6 +429,9 @@ example : Zodiac.Marginal.Possibilities := Zodiac.Marginal.possibilities
 example : Zodiac.Marginal.UniqueExtension := Zodiac.Marginal.uniqueExtension
 example : Zodiac.Marginal.SlotCounts := Zodiac.Marginal.slotCounts
 
+example : Zodiac.Marginal.Decomposition := Zodiac.Marginal.decomposition
+example : Zodiac.Marginal.AllGroups := Zodiac.Marginal.allGroups
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
