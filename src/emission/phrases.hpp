@@ -75,6 +75,7 @@ struct Reading {
     Bounds const* shortStop{};
     unsigned alphabet;
     std::uint64_t cuts{};
+    std::uint64_t omit{};
 
     Reading(Bounds const& model):chain(model),alphabet(model.alphabet) {}
 
@@ -86,16 +87,20 @@ struct Reading {
 
     template<typename F>
     void each(View word,F emit) const {
-        if (cuts==0) {
+        if (cuts==0 && omit==0) {
             emit(chain,word,false);
             return;
         }
-        if (word.size()>=64 || (word.size()<63 && cuts>>(word.size()+1)))
+        if (word.size()>=64 || (word.size()<63 && cuts>>(word.size()+1)) || omit>>word.size())
             throw std::invalid_argument("Break beyond text");
         unsigned left=0;
         for (unsigned right=1;right<=word.size();++right) {
             bool last=(cuts>>right)&1;
-            if (!last && right!=word.size()) continue;
+            if ((omit>>(right-1))&1) {
+                left=right;
+                continue;
+            }
+            if (!last && right!=word.size() && !((omit>>right)&1)) continue;
             bool first=(cuts>>left)&1;
             View part=word.substr(left,right-left);
             emit(first?*start:chain,part,false);

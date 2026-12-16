@@ -79,12 +79,16 @@ Score finish(linkage::Model const& model,View word) {
     return value(model.probabilities[len][code]);
 }
 
-void segmented(std::mt19937& rng,int span) {
+void segmented(std::mt19937& rng,int span,bool omit) {
     auto a=make_table(rng,span,false),b=make_table(rng,span,false);
     auto c=make_table(rng,2,false),d=make_table(rng,2,false);
     Bounds reset(a),start(b),finishAll(c),finishShort(d);
     Reading x(reset,start,&finishAll,&finishShort,1+4+32);
     Reading y(reset,start,&finishAll,&finishShort,4+8+128);
+    if (omit) {
+        x.omit=7;
+        y.omit=240;
+    }
     for (unsigned n:{1,8,98}) {
         Best actual(n),expected(n);
         Instance q{"aEbac","bcBABDaAc","bcBABDaAc","111","32121",0};
@@ -97,6 +101,12 @@ void segmented(std::mt19937& rng,int span) {
             auto sy=direct(a,u.substr(0,2))+finish(c,u.substr(0,2))
                 +direct(b,u.substr(2,1))+finish(d,u.substr(2,1))
                 +direct(b,u.substr(3,4))+finish(c,u.substr(3,4))+direct(b,u.substr(7));
+            if (omit) {
+                sx=direct(a,t.substr(3))+finish(c,t.substr(3));
+                sy=direct(a,u.substr(0,2))+finish(c,u.substr(0,2))
+                    +direct(b,u.substr(2,1))+finish(d,u.substr(2,1))
+                    +direct(b,u.substr(3,1))+direct(a,u.substr(8));
+            }
             expected.offer({9*(sx+sy),sx,sy,t,u,u});
         }
         assert(expected.top==actual.top);
@@ -122,7 +132,7 @@ void boundaryCounts() {
 int main() {
     std::mt19937 rng(17837);
     boundaryCounts();
-    for (int span=1;span<=5;++span) segmented(rng,span);
+    for (int span=1;span<=5;++span) for (bool omit:{false,true}) segmented(rng,span,omit);
     for (int span=1;span<=5;++span)
         for (bool tied:{true,false}) for (bool norm:{true,false}) for (unsigned n:{1,8,80,20000})
             check(rng,span,tied,norm,n);

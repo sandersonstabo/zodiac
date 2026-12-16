@@ -54,6 +54,7 @@ struct Breaks {
         std::uint64_t x,y;
     };
     std::map<Text,Entry> masks;
+    Entry omitted{};
     std::unique_ptr<Bounds> continuous,start,after,stop,whole;
 
     Breaks(language::Path const& source,Text const& corpus,language::Path const& path,Text const& mode) {
@@ -65,7 +66,9 @@ struct Breaks {
             if (!masks.emplace(id,item).second) throw std::invalid_argument("Repeated boundary row");
         }
         if (!file.eof() || masks.empty()) throw std::invalid_argument("Invalid boundary table");
-        if (mode!="start" && mode!="edges" && mode!="cue") throw std::invalid_argument("Unexpected boundary type");
+        if (mode=="omitX") omitted.x=31;
+        else if (mode=="omitY") omitted.y=std::uint64_t(31)<<25;
+        else if (mode!="start" && mode!="edges" && mode!="cue") throw std::invalid_argument("Unexpected boundary type");
         Endings general,author;
         Training train(source,corpus,[&](TokenText const& doc,bool early) {
             (early?author:general).add(doc);
@@ -97,7 +100,9 @@ struct Breaks {
         auto m=masks.at(id);
         auto bits=x?m.x:m.y;
         if (x && after && !(bits&1)) throw std::invalid_argument("Unknown X opening");
-        return Reading(*continuous,x && after?*after:*start,stop.get(),whole.get(),bits);
+        Reading result(*continuous,x && after?*after:*start,stop.get(),whole.get(),bits);
+        result.omit=x?omitted.x:omitted.y;
+        return result;
     }
 };
 }

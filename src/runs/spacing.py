@@ -106,14 +106,16 @@ if __name__ == "__main__":
         summarize(*args)
     elif command == "prepare":
         prepare(*args)
-    elif command == "report":
+    elif command in ("report", "cut"):
         from unrestricted import analyze
 
-        modes = [name + "-" + mode for name in ("brown", "books") for mode in ("edges", "cue")]
+        cut = command == "cut"
+        options = ("omitX", "omitY") if cut else ("edges", "cue")
+        modes = [name + "-" + mode for name in ("brown", "books") for mode in options]
         write(
-            args[-1] / "pairs.tsv",
+            args[-1] / ("cut.tsv" if cut else "pairs.tsv"),
             "model id readings rank x y x_log y_log joint nodes leaves",
-            analyze(*args, variants=modes),
+            analyze(*args, variants=modes, cut=cut),
         )
     else:
         raise ValueError("Unknown operation")

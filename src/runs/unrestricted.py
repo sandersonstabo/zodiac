@@ -23,11 +23,14 @@ def records(data, path, pad):
                 yield k, *values
 
 
-def analyze(data, path, runs, variants=models):
-    specs = {k: v for p in (0, 1) for n in (5, 6) for k, v in units(data, path, p, n)}
+def analyze(data, path, runs, variants=models, cut=False):
+    pads = (0,) if cut else (0, 1)
+    widths = (5,) if cut else (5, 6)
+    specs = {k: v for p in pads for n in widths for k, v in units(data, path, p, n)}
     for model in variants:
-        for p in (0, 1):
-            table = ranked(runs / f"unit-{p}-{model}.tsv")
+        for p in pads:
+            filename = model if cut else f"unit-{p}-{model}"
+            table = ranked(runs / f"{filename}.tsv")
             if set(table) != {(k, "literal") for k in specs if k[0] == str(p)}:
                 raise ArithmeticError("Missing placements")
             for (k, form), group in table.items():
