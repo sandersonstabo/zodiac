@@ -85,7 +85,7 @@ theorem needsK (b : base pad extend k) (d : openD extend k)
   intro away
   apply no
   apply (fullRule _ _ _).mpr
-  have spare := tailSpare b hit v
+  have spare := tailSpare b hit v.2.1
   obtain ⟨_,e,n,_,zero,_⟩ := v
   exact ⟨b,.inr ⟨d,.inr (.inr ⟨e,n,c,fun h => (six h).elim,away,by rw [zero];decide +kernel,.inl spare⟩)⟩⟩
 

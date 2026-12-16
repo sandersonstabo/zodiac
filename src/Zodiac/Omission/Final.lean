@@ -16,7 +16,7 @@ open Amend.Form
 
 variable {u : Form} {q : Char}
 
-theorem tailSpare (b : base pad extend k) (hit : both k) (endAt : finalFive extend k) :
+theorem tailSpare (b : base pad extend k) (hit : both k) (atE : k 'E' = 'I') :
     room pad k := by
   apply Classical.byContradiction
   intro gone
@@ -32,7 +32,7 @@ theorem tailSpare (b : base pad extend k) (hit : both k) (endAt : finalFive exte
       exact Classical.byContradiction fun no => gone ⟨_,one,ne,no⟩
     change c ∈ [k 'A',k 'N',k '0'] ++ [k 'K',k 'E',k 'z',k 'M',k '['] at seen
     have mem := (List.mem_append.mp seen).resolve_left (fun j => nt (firstThree b j))
-    simpa [endAt.2.1,ni] using mem
+    simpa [atE,ni] using mem
   have nd : ['C','H','G','M','V'].Nodup := by decide +kernel
   exact (by decide +kernel : ¬5 ≤ 4) (nd.length_le_of_subset sub)
 
@@ -78,7 +78,7 @@ theorem shifted (h : u.ready pad extend k q 0 0 true) (m : q ∈ lone pad)
 theorem placeEnd (b : base pad extend k) (d : openD extend k) (hit : both k)
     (v : finalFive extend k) :
     possible pad extend (z13.map k) angle lessC ∨ possible pad extend (z13.map k) angle lessH := by
-  obtain ⟨q,m,_,no⟩ := tailSpare b hit v
+  obtain ⟨q,m,_,no⟩ := tailSpare b hit v.2.1
   obtain ⟨u,good,n,f,used,read⟩ : ∃ u : Form, u.free (k 'A') 0 true ∧ u.nine = k 'A' ∧
       u.far = false ∧ u.common.count 'S' = 2 ∧ (u.assemble k extend q 'S' |>.drop 14 |>.take 7) = angle := by
     rcases v.1 with a|a

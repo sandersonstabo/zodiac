@@ -31,10 +31,12 @@ theorem tight (z : saturated pad k) : pad = false := by
   have length := nd.length_le_of_subset z.1
   exact False.elim ((by decide +kernel : ¬9 ≤ 8) length)
 
-theorem longK (b : base pad extend k) (z : saturated pad k) (e : k 'E' = 'I') (c : k 'z' = 'C') :
-    k 'K' ∉ long := by
-  intro m
-  have sub : ['G','M','V'] ⊆ [k 'M',k '['] := by
+theorem remaining (b : base pad extend k) (z : saturated pad k) (e : k 'E' = 'I') (c : k 'z' = 'C') :
+    ∀ d ∈ [k 'K',k 'M',k '['], d ∉ multiple := by
+  intro d hd m
+  have sub : [d,'G','M','V'] ⊆ [k 'K',k 'M',k '['] := by
+    apply List.cons_subset.mpr
+    refine ⟨hd,?_⟩
     intro a ha
     have facts : ∀ a ∈ ['G','M','V'], a ∈ lone pad ∧ a ∉ multiple ∧ a ≠ 'I' ∧ a ≠ 'C' :=
       by cases pad <;> decide +kernel
@@ -42,17 +44,18 @@ theorem longK (b : base pad extend k) (z : saturated pad k) (e : k 'E' = 'I') (c
     have seen := z.1 one
     change a ∈ [k 'A',k 'N',k '0'] ++ [k 'K',k 'E',k 'z',k 'M',k '['] at seen
     have mem := (List.mem_append.mp seen).resolve_left (fun j => nt (Form.firstThree b j))
-    have nk : a ≠ k 'K' := fun eq => nt (eq.symm ▸ (show long ⊆ multiple by decide +kernel) m)
-    simpa [e,c,ni,nc,nk] using mem
-  exact (by decide +kernel : ¬3 ≤ 2)
-    ((by decide +kernel : ['G','M','V'].Nodup).length_le_of_subset sub)
+    simpa [e,c,ni,nc] using mem
+  have skip : d ∉ ['G','M','V'] :=
+    (by decide +kernel : ∀ x ∈ multiple, x ∉ ['G','M','V']) _ m
+  have nd : [d,'G','M','V'].Nodup := List.nodup_cons.mpr ⟨skip,by decide +kernel⟩
+  exact (by decide +kernel : ¬4 ≤ 3) (nd.length_le_of_subset sub)
 
 theorem forcedLate (b : base pad extend k) (d : openD extend k)
     (no : ¬ nearby pad extend (z13.map k)) (nh : 'H' ∉ signs.map k)
     (e : k 'E' = 'I') (n : k 'N' = 'N') (c : k 'z' = 'C') (zero : k '0' = 'E') :
     extend = true ∧ k 'K' ∉ long := by
   have z := forcedSmall b d no nh
-  have away := longK b z e c
+  have away : k 'K' ∉ long := fun h => remaining b z e c _ (.head _) ((show long ⊆ multiple by decide +kernel) h)
   refine ⟨?_,away⟩
   apply Classical.byContradiction
   intro five
