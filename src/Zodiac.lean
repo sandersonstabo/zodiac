@@ -243,3 +243,5 @@ import Zodiac.Marginal.Orders
 import Zodiac.Marginal.Displacements
 
 import Zodiac.Marginal.Population
+
+import Zodiac.Marginal.Assigned

@@ -467,6 +467,12 @@ example : Zodiac.Marginal.Coincidence.Equivalence := Zodiac.Marginal.Coincidence
 example : Zodiac.Marginal.Coincidence.Formula := Zodiac.Marginal.Coincidence.formula
 example : Zodiac.Marginal.Coincidence.Population := Zodiac.Marginal.Coincidence.population
 
+example : Zodiac.Marginal.Coincidence.Unrestricted := Zodiac.Marginal.Coincidence.unrestricted
+example : Zodiac.Marginal.Coincidence.Prescribed := Zodiac.Marginal.Coincidence.prescribed
+example : Zodiac.Marginal.Coincidence.Odds := Zodiac.Marginal.Coincidence.odds
+example : Zodiac.Marginal.Coincidence.Examples := Zodiac.Marginal.Coincidence.examples
+example : Zodiac.Marginal.Coincidence.Reading := Zodiac.Marginal.Coincidence.reading
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
