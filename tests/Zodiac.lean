@@ -508,6 +508,10 @@ example : Zodiac.Marginal.Tensor.Shifted.JointBound := Zodiac.Marginal.Tensor.Sh
 
 example : Zodiac.Ends.PriorPatterns := Zodiac.Ends.priorPatterns
 
+example : Zodiac.Runs.Limits := Zodiac.Runs.limits
+example : Zodiac.Runs.Attained := Zodiac.Runs.attained
+example : Zodiac.Runs.Classification := Zodiac.Runs.classification
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
