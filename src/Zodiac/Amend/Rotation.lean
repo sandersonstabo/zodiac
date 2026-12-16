@@ -33,7 +33,7 @@ theorem finishCounts (u : Form) (k : Key Char) (extend : Bool) (a d : Char)
   apply List.count_eq_zero_of_not_mem
   cases extend <;> cases h : u.far <;> simp [finish,ending,h] at * <;> grind
 
-theorem regularFor (h : u.ready pad extend k q i₁ i₂ hasH) (z : reserve k d)
+theorem regularFor (h : u.ready pad extend k q i₁ i₂ hasH) (out : u.nine ≠ d)
     (pq : p q = small pad q) (pa : p (k 'A') = firstSize (k 'A')) (pn : p u.nine = firstSize u.nine) :
     cycles p (u.assemble k extend q d) := by
   obtain ⟨b,_,s,_,rel,_,aq,nq,insideQ,_⟩ := h
@@ -57,7 +57,7 @@ theorem regularFor (h : u.ready pad extend k q i₁ i₂ hasH) (z : reserve k d)
       (show u.nine ∉ [k 'A'] by simp [link]),pn]
     simp at root
     exact ⟨by simpa using s.2.2.2.2 link,by simp;grind⟩
-  obtain ⟨out,ne⟩ := skips z (pad := pad) (.inr s.1)
+  have ne : u.nine ≠ 'E' := fun eq => (by decide +kernel : 'E' ∉ long) (eq ▸ s.1)
   intro pair mem
   simp only [Inverse.pairs,List.mem_cons,List.not_mem_nil,or_false] at mem
   rcases mem with rfl|rfl|rfl
@@ -70,7 +70,8 @@ theorem regularFor (h : u.ready pad extend k q i₁ i₂ hasH) (z : reserve k d)
     ([k 'A',u.nine] ++ u.beginWord ++ u.chunk k q).count q
   simp only [List.count_append,insideO]
 
-theorem simultaneousForm (h : u.ready pad extend k q i₁ i₂ hasH) (z : reserve k d) :
+theorem simultaneousWith (h : u.ready pad extend k q i₁ i₂ hasH) (out : u.nine ≠ d)
+    (spare : d ∈ Partial.alphabet) (capacity : ∀ c, (u.family k extend q d).count c ≤ sharedSize pad c) :
     simultaneous pad extend (z13.map k) (u.assemble k extend q d) := by
   obtain ⟨short,start,emit,read⟩ := u.intact k extend q d
   have clean : simple (u.writeKey k extend q d) := simpleOf (by rw [short];exact h.1.1.2.1)
@@ -78,16 +79,21 @@ theorem simultaneousForm (h : u.ready pad extend k q i₁ i₂ hasH) (z : reserv
   obtain ⟨_,three,four⟩ := sizes pad h.2.2.1.1
   refine ⟨_,⟨?_,clean,makesRun start,emit⟩,read,?_⟩
   · intro c hc
-    apply labels h z
+    apply labels h spare
     rw [← plan]
     exact List.mem_map_of_mem (f := u.writeKey k extend q d) ((show z13 ++ z32 ⊆ planOrder by decide +kernel) hc)
   apply (fitsBoth clean pad).mpr
   have eq : small pad q = large pad q := h.2.2.2.2.2.2.2.2.2.1
   rw [read]
-  refine ⟨regularFor h z rfl one three,regularFor h z eq.symm two four,?_⟩
+  refine ⟨regularFor h out rfl one three,regularFor h out eq.symm two four,?_⟩
   intro c
   rw [(shuffled.map _).count_eq c,plan]
-  exact validFamily h z c
+  exact capacity c
+
+theorem simultaneousForm (h : u.ready pad extend k q i₁ i₂ hasH) (z : reserve k d) :
+    simultaneous pad extend (z13.map k) (u.assemble k extend q d) :=
+  simultaneousWith h (skips z (pad := pad) (.inr h.2.2.1.1)).1
+    ((roomCommon pad).2.2.2.1 ((poolFacts pad).1 z.1)) (validFamily h z)
 
 end Form
 

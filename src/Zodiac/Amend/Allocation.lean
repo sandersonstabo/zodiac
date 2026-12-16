@@ -95,11 +95,10 @@ theorem validFamily (h : u.ready pad extend k q i₁ i₂ hasH) (z : reserve k d
   rw [List.count_eq_zero_of_not_mem mem,Nat.add_zero]
   exact external b z c
 
-theorem labels (h : u.ready pad extend k q i₁ i₂ hasH) (z : reserve k d) :
+theorem labels (h : u.ready pad extend k q i₁ i₂ hasH) (spare : d ∈ Partial.alphabet) :
     u.family k extend q d ⊆ Partial.alphabet := by
   have b := h.1
   have sub := List.Subset.trans b.1.2.2.1 (roomCommon pad).2.2.2.1
-  have spare := (roomCommon pad).2.2.2.1 ((poolFacts pad).1 z.1)
   have chosen : q ∈ Partial.alphabet := h.2.2.2.2.2.1
   have late : 'E' ∈ Partial.alphabet := by decide +kernel
   have w : u.outside extend d ⊆ Partial.alphabet := by
