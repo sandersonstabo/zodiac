@@ -389,6 +389,9 @@ example : Zodiac.Emission.Exchange := Zodiac.Emission.exchange
 example : Zodiac.Emission.ASlot := Zodiac.Emission.aSlot
 example : Zodiac.Emission.Phases := Zodiac.Emission.phases
 
+example : Zodiac.Emission.WheelCount := Zodiac.Emission.wheelCount
+example : Zodiac.Emission.Combined := Zodiac.Emission.combined
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

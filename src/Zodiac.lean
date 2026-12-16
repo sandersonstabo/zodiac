@@ -207,3 +207,5 @@ import Zodiac.Emission.Counts
 import Zodiac.Emission.Commutation
 
 import Zodiac.Emission.Alignment
+
+import Zodiac.Emission.Product
