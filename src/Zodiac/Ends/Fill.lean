@@ -48,21 +48,8 @@ theorem pieceOrder {s : Word} (h : s.length = 5) (e : (filled s).Perm z13) : s �
   rw [countFilled _ rfl,t.count_eq] at right
   omega
 
-theorem fillGiven {x : Word} (hp : x.Perm z13) (even : parity x ['['])
-    (zeros : centered x) (sep : separate x) (t : test x) :
-    filled (restFive x) = x ∧ x.eraseDups.drop 6 = "M[".toList := by
-  obtain ⟨short,full,r,hr,ok⟩ := t
-  have rev : reverseTest x r := ⟨hp,sep,hr,ok,short⟩
-  have len : x.length = 13 := hp.length_eq
-  have result := (frame.2 _ _ rev).1
-  have tail := (mismatch _ _ rev full).2.1
-  obtain ⟨_,_,_,_,_,disj⟩ := rotation rev
-  have z : x.getD 3 ' ' = 'z' := by
-    refine disj.resolve_right ?_
-    intro e
-    have bad := even 10 (by rw [len]; decide +kernel) (by rw [e]; decide +kernel)
-    contradiction
-  refine ⟨?_,tail⟩
+theorem placeFive {x : Word} (len : x.length = 13) (result : firstLast x)
+    (z : x.getD 3 ' ' = 'z') (zeros : centered x) : filled (restFive x) = x := by
   obtain ⟨openX,endX⟩ := result
   obtain ⟨u,v,w⟩ := zeros
   cases x with | nil => simp at len | cons a x =>
@@ -94,6 +81,22 @@ theorem fillGiven {x : Word} (hp : x.Perm z13) (even : parity x ['['])
   subst g
   subst i
   rfl
+
+theorem fillGiven {x : Word} (hp : x.Perm z13) (even : parity x ['['])
+    (zeros : centered x) (sep : separate x) (t : test x) :
+    filled (restFive x) = x ∧ x.eraseDups.drop 6 = "M[".toList := by
+  obtain ⟨short,full,r,hr,ok⟩ := t
+  have rev : reverseTest x r := ⟨hp,sep,hr,ok,short⟩
+  have len : x.length = 13 := hp.length_eq
+  have result := (frame.2 _ _ rev).1
+  have tail := (mismatch _ _ rev full).2.1
+  obtain ⟨_,_,_,_,_,disj⟩ := rotation rev
+  have z : x.getD 3 ' ' = 'z' := by
+    refine disj.resolve_right ?_
+    intro e
+    have bad := even 10 (by rw [len]; decide +kernel) (by rw [e]; decide +kernel)
+    contradiction
+  exact ⟨placeFive len result z zeros,tail⟩
 
 theorem fillEq {x : Word} (h : mask x) (t : test x) :
     filled (restFive x) = x ∧ x.eraseDups.drop 6 = "M[".toList :=

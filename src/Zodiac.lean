@@ -258,3 +258,5 @@ import Zodiac.Ends.Rebuild
 import Zodiac.Ends.History
 
 import Zodiac.Ends.Population
+
+import Zodiac.Ends.Spectrum

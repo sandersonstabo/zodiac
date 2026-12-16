@@ -495,6 +495,10 @@ example : Zodiac.Ends.Minimum := Zodiac.Ends.minimum
 example : Zodiac.Ends.Historical := Zodiac.Ends.historicalRebuild
 example : Zodiac.Ends.MaskSizes := Zodiac.Ends.maskSizes
 
+example : Zodiac.Ends.Connection := Zodiac.Ends.connection
+example : Zodiac.Ends.Five := Zodiac.Ends.fiveExact
+example : Zodiac.Ends.CountFive := Zodiac.Ends.countFive
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
