@@ -214,6 +214,11 @@ example : Zodiac.Bounds.Paths := Zodiac.Bounds.paths
 example : Zodiac.Bounds.Wide := Zodiac.Bounds.wide
 example : Zodiac.Bounds.Floor := Zodiac.Bounds.floor
 
+example : Zodiac.Panel.Filtering := Zodiac.Panel.filtering
+example : Zodiac.Panel.Separated := Zodiac.Panel.separated
+example : Zodiac.Panel.Count := Zodiac.Panel.count
+example : Zodiac.Panel.CoreCount := Zodiac.Panel.coreCount
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

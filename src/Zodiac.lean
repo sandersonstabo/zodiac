@@ -119,3 +119,5 @@ import Zodiac.Covering.Minimum
 import Zodiac.Choices.Essential
 
 import Zodiac.Bounds.Composition
+
+import Zodiac.Panel.Total
