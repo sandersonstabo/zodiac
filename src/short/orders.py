@@ -49,6 +49,11 @@ def check(row, regression, model, marks):
         same.extend(["reading", "segments", "path", "chosen", "total"])
     if any(sample[k] != row[k] for k in same):
         raise ValueError(("Original totals differ", row))
+    check_score(row, model)
+
+
+def check_score(row, model):
+    text = row["reading"]
     clipped = row["boundary"] == "clipped"
     noisy = row["model"] == "spelling"
     words = row["segments"].split()
