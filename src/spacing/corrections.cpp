@@ -1,10 +1,11 @@
+#include "vocabulary.hpp"
 #include "changes.hpp"
 #include <iostream>
 #include <set>
 
 int main(int argc, char** argv) {
-    if (argc != 2) return 1;
-    spacing::Corpus corpus(spacing::training(argv[1]),{13,32});
+    if (argc < 2 || argc > 4) return 1;
+    spacing::Corpus corpus(spacing::data(argc,argv),{13,32});
     spacing::Editor model(corpus);
     std::set<std::string> names;
     std::string code,text;

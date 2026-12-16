@@ -63,16 +63,22 @@ inline Split attach(Split const& left, Split const& right, Weight k) {
     return {join(left.chosen,right.chosen),best(a,b)};
 }
 
+inline Weight capped(Weight total, Weight choices, Weight largest) {
+    return choices && largest > total/choices ? total : choices*largest;
+}
+
 inline Bound rivals(Index const& index, Hits const& mask, std::string_view planned,
                     size_t hidden, Weight k, Number const& scale) {
     if (!hidden) return {};
     auto top = mask.first;
     if (top != absent && index[top].text == planned) top = mask.second;
     Weight literal = index.count(top);
-    Weight atVisible = std::min(mask.different,25*(planned.size()-hidden)*index.count(mask.near));
-    Weight atHidden = std::min(mask.equal,25*hidden*index.count(mask.first));
+    Weight atVisible = capped(mask.different,25*(planned.size()-hidden),index.count(mask.near));
+    Weight atHidden = capped(mask.equal,25*hidden,index.count(mask.first));
     Weight error = std::min(atVisible+atHidden,index.heaviest(25*planned.size()));
-    Weight joint = std::min(k*literal+error,(k-1)*literal+atVisible+mask.equal);
+    Number direct = Number(k)*literal+error;
+    Number adjusted = Number(k-1)*literal+atVisible+mask.equal;
+    Number joint = std::min(direct,adjusted);
     return {scale*literal,scale*error,scale*joint};
 }
 

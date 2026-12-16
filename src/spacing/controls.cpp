@@ -1,3 +1,4 @@
+#include "vocabulary.hpp"
 #include "solver.hpp"
 #include <cmath>
 #include <iomanip>
@@ -83,9 +84,9 @@ std::string evaluate(Store& store, Trial const& t) {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 2) return 1;
+    if (argc < 2 || argc > 4) return 1;
     auto trials = spacing::load(std::cin);
-    auto tokens = spacing::training(argv[1]);
+    auto tokens = spacing::data(argc,argv);
     spacing::Corpus corpus(tokens,{13,32});
     std::cerr << tokens.size() << " forms, " << corpus.tokens << " tokens, "
               << corpus.characters << " characters\n";

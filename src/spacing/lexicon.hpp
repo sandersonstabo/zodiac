@@ -203,7 +203,7 @@ struct Corpus {
         for (auto const& [word,count] : words) {
             if (!count || word.empty() || !std::ranges::all_of(word,capital))
                 throw std::invalid_argument("Bad corpus word");
-            if (count > (std::numeric_limits<uint32_t>::max()-characters)/word.size())
+            if (count > (std::numeric_limits<Weight>::max()/2-characters)/word.size())
                 throw std::overflow_error("Corpus too large");
             tokens += count;
             characters += count * word.size();

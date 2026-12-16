@@ -1,4 +1,5 @@
 #include "../../src/spacing/changes.hpp"
+#include "../../src/spacing/vocabulary.hpp"
 #include <cassert>
 #include <map>
 
@@ -146,7 +147,26 @@ void bitsets() {
     }
 }
 
+void composition() {
+    Frequencies words{{"A",7},{"B",11}};
+    Frequencies first{{"B",3},{"TEE",1}};
+    combine(words,first,4);
+    assert(words.at("TEE")*20 == sum(words));
+    assert(words.at("A")*90 == sum(words)*28);
+    assert(words.at("B")*180 == sum(words)*115);
+    auto previous = words;
+    combine(words,Frequencies{{"Q",19}},3);
+    assert(words.at("Q")*4 == sum(words));
+    for (auto const& [word,f] : previous) assert(4*words.at(word)*sum(previous) == 3*f*sum(words));
+    Weight high = 50000000000000000;
+    assert(capped(high,800,high/2) == high);
+    Index index({{"A",high},{"B",high-1}},1);
+    auto bound = rivals(index,index.lookup("."),"A",1,800,1);
+    assert(bound.joint >= Number(high-1)*800+high);
+}
+
 int main() {
+    composition();
     marginalization();
     bitsets();
 }
