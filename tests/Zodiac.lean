@@ -355,6 +355,11 @@ example : Zodiac.Intervals.SourceMatch := Zodiac.Intervals.sourceMatch
 
 example : Zodiac.Intervals.ComparePrinted := Zodiac.Intervals.comparePrinted
 
+example : Zodiac.Typos.Paths := Zodiac.Typos.necessaryPaths
+example : Zodiac.Typos.Readings := Zodiac.Typos.readings
+example : Zodiac.Typos.Escape := Zodiac.Typos.escape
+example : Zodiac.Typos.Price := Zodiac.Typos.price
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
