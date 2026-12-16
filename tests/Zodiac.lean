@@ -257,6 +257,9 @@ example : Zodiac.Symmetry.Fingerprint := Zodiac.Symmetry.fingerprint
 example : Zodiac.Swap.Count := Zodiac.Swap.count
 example : Zodiac.Swap.Criterion := Zodiac.Swap.criterion
 
+example : Zodiac.Swap.Retained := Zodiac.Swap.retained
+example : Zodiac.Swap.Units := Zodiac.Swap.units
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
