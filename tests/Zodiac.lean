@@ -195,6 +195,10 @@ example : Zodiac.Spacing.Normalization := Zodiac.Spacing.normalization
 example : Zodiac.Blind.Optimal := Zodiac.Blind.optimal
 example : Zodiac.Blind.Selection := Zodiac.Blind.selection
 
+example : Zodiac.Boxes.Emission := Zodiac.Boxes.emission
+example : Zodiac.Boxes.Disjoint := Zodiac.Boxes.disjoint
+example : Zodiac.Boxes.Gain := Zodiac.Boxes.gain
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
