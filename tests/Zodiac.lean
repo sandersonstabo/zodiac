@@ -403,6 +403,9 @@ example : Zodiac.Emission.Recomputation := Zodiac.Emission.recomputation
 example : Zodiac.Marginal.StateReduction := Zodiac.Marginal.stateReduction
 example : Zodiac.Marginal.Evidence := Zodiac.Marginal.evidence
 
+example : Zodiac.Marginal.BlockParameterization := Zodiac.Marginal.blockParameterization
+example : Zodiac.Marginal.CueEffect := Zodiac.Marginal.cueEffect
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
