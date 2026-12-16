@@ -46,7 +46,11 @@ def pin(f, row):
 
 
 def expand(f, row):
-    fixed = pin(f, row)
+    for x, y, demand, stock, per in realizations(f, pin(f, row), int(row["readings"])):
+        yield x, y, restore(row, y), demand, stock, per
+
+
+def realizations(f, fixed, count):
     written = 0
     for branch in f.branches(fixed):
         per = draws(
@@ -67,12 +71,12 @@ def expand(f, row):
                 return "".join(key[f.names[s]] for s in seq)
 
             x, y = literal(f.layout.x), literal(f.layout.y)
-            yield x, y, restore(row, y), demand or "-", stock, per
+            yield x, y, demand or "-", stock, per
             total += per
         if total != branch.count:
             raise ArithmeticError("Incorrect closure multiplicity")
         written += total
-    if written != int(row["readings"]):
+    if written != count:
         raise ArithmeticError("Wrong number of readings")
 
 
