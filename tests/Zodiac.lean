@@ -638,6 +638,13 @@ example : Zodiac.Unlink.Error := Zodiac.Unlink.error
 example : Zodiac.Unlink.Forced := Zodiac.Unlink.forced
 example : Zodiac.Unlink.Incompatible := Zodiac.Unlink.incompatible
 
+example : Zodiac.Sections.Returned := Zodiac.Sections.returned
+example : Zodiac.Sections.Tokens := Zodiac.Sections.tokens
+example : Zodiac.Sections.Eighteen := Zodiac.Sections.eighteen
+example : Zodiac.Sections.Size := Zodiac.Sections.size
+example : Zodiac.Sections.Condition := Zodiac.Sections.condition
+example : Zodiac.Sections.Count := Zodiac.Sections.count
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
