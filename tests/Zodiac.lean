@@ -501,6 +501,11 @@ example : Zodiac.Ends.CountFive := Zodiac.Ends.countFive
 
 example : Zodiac.Ends.Moves := Zodiac.Ends.moves
 
+example : Zodiac.Marginal.Tensor.Shifted.Move := Zodiac.Marginal.Tensor.Shifted.move
+example : Zodiac.Marginal.Tensor.Shifted.Factorization := Zodiac.Marginal.Tensor.Shifted.factorization
+example : Zodiac.Marginal.Tensor.Shifted.ExactProduct := Zodiac.Marginal.Tensor.Shifted.exactProduct
+example : Zodiac.Marginal.Tensor.Shifted.JointBound := Zodiac.Marginal.Tensor.Shifted.jointBound
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
