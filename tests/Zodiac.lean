@@ -748,6 +748,11 @@ example : Zodiac.Correction.Necessary := Zodiac.Correction.necessary
 example : Zodiac.Correction.Sufficient := Zodiac.Correction.sufficient
 example : Zodiac.Correction.Exclusive := Zodiac.Correction.exclusive
 
+example : Zodiac.Correction.Geometry := Zodiac.Correction.classification
+example : Zodiac.Correction.Primary := Zodiac.Correction.primary
+example : Zodiac.Correction.Link := Zodiac.Correction.link
+example : Zodiac.Correction.Blocks := Zodiac.Correction.blocks
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
