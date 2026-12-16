@@ -326,6 +326,10 @@ example : Zodiac.Numbers.Minimum := Zodiac.Numbers.minimum
 example : Zodiac.Numbers.Count := Zodiac.Numbers.count
 example : Zodiac.Numbers.Edges := Zodiac.Numbers.edges
 
+example : Zodiac.Precedence.Geometry := Zodiac.Precedence.geometry
+example : Zodiac.Precedence.Exclusion := Zodiac.Precedence.exclusion
+example : Zodiac.Precedence.Minimum := Zodiac.Precedence.minimum
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
