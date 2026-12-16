@@ -1,0 +1,15 @@
+# Testing the surviving single-change readings against Z32
+
+[Lean counts 15,960 different strings](../src/Zodiac/Marginal/RepairCount.lean) at exactly one change to the NOT and MAN blocks in printed Z13 under the one-sign restriction. These are testable predictions because the five letters that occur on shared signs differ from one another. The three remaining signs have the same decoded values M, O and T for every repair. The [anchor review](anchors.md) explains why the trigrams were suggested. A repair changes one of the **proposed** six letters. No change to the transcription is allowed in this experiment.
+
+## Target
+
+Let X be the short message in printed order, using one uniformly drawn sign per letter. Let Y be Z32 in printed order with the full wheel and a fresh start. Use the two inventories with their reading-order noise and with uniform noise, and Z340 with its printed fit. Use the same three- and five-letter language models at reset, then start X after the exact word IS with five-letter models. Start Y at reset. All sign labels are exchangeable.
+
+Give each possible X its exact language probability, normalized within the repair class. The front change at cell 4 and the back change at 13 each have 7,980 readings. Their priors in this class follow from the sums of the language probabilities. Report the leading readings under these priors, then infer the change in probability once the five shared signs and three nonshared signs are observed jointly. Record the full class factor under shared versus separate keys and compare to the unrestricted one-sign [model](sparse-plan.md). We are conditioning on a selected class, so a high factor by itself cannot establish a reading.
+
+## A second way to compute the joint probability
+
+For each candidate X, the shared signs in the order they appear on Y have values hook, A, right endpoint, E and left endpoint. The two endpoints are N and its replacement, in either order. The other three variables are distinct letters outside NOMAT. Thus each admissible Y key fixes X completely. Conditioned on that Y key and the required plaintext values, each shared sign matches with probability 1/m for its letter with m possible signs. Each of the three nonshared signs has to miss all r distinct slots used in Y for its letter, with probability (m−r)/m. These events are independent across letters since X is injective. Correct for the alphabet size as in the [full pattern likelihood](emission.md).
+
+Accumulate the X probabilities in a tree indexed by the five decoded letters. On Y, multiply the successive conditional probabilities down the tree at those five known positions. Weight by inverse capacity for each shared letter, and by the available fraction for each nonshared letter. Check that multiplying the weights equals the intended full probability on small cases and against independent sums. Estimate Monte Carlo uncertainty across independent blocks. Report mass changes, movement of the competing repair sites and the reproducibility of the leaders across model variants. Keep these estimates separate from any later spelling or clue filter.
