@@ -284,6 +284,13 @@ example : Zodiac.Anchors.Spectrum := Zodiac.Anchors.spectrum
 example : Zodiac.Turns.Limits := Zodiac.Turns.limits
 example : Zodiac.Turns.Minima := Zodiac.Turns.minima
 
+example : Zodiac.Turns.Necessary := Zodiac.Turns.necessary
+example : Zodiac.Turns.Criterion := Zodiac.Turns.criterion
+example : Zodiac.Turns.Count := Zodiac.Turns.count
+example : Zodiac.Turns.Spots := Zodiac.Turns.spots
+example : Zodiac.Turns.Three := Zodiac.Turns.threeSkips
+example : Zodiac.Turns.Sizes := Zodiac.Turns.sizes
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
