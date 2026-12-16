@@ -365,6 +365,11 @@ example : Zodiac.Prefix.Four := Zodiac.Prefix.four
 example : Zodiac.Prefix.Three := Zodiac.Prefix.three
 example : Zodiac.Prefix.Totals := Zodiac.Prefix.totals
 
+example : Zodiac.Diagonal.Route := Zodiac.Diagonal.route
+example : Zodiac.Diagonal.Native := Zodiac.Diagonal.native
+example : Zodiac.Diagonal.Cluster := Zodiac.Diagonal.cluster
+example : Zodiac.Diagonal.Singles := Zodiac.Diagonal.singles
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
