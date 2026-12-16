@@ -553,6 +553,11 @@ example : Zodiac.Truncation.ListCutoff := Zodiac.Truncation.listCutoff
 example : Zodiac.Truncation.Approximation := Zodiac.Truncation.approximation
 example : Zodiac.Truncation.VariationCount := Zodiac.Truncation.variationCount
 
+example : Zodiac.Truncation.Grid := Zodiac.Truncation.gridBound
+example : Zodiac.Truncation.ExactFloor := Zodiac.Truncation.exactFloor
+example : Zodiac.Truncation.PowerBounds := Zodiac.Truncation.powerBounds
+example : Zodiac.Truncation.Millionth := Zodiac.Truncation.millionth
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
