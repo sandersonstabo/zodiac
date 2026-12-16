@@ -485,6 +485,9 @@ example : Zodiac.Ends.FixedPositions := Zodiac.Ends.fixedPositions
 example : Zodiac.Ends.Blank := Zodiac.Ends.blank
 example : Zodiac.Ends.Distinguish := Zodiac.Ends.distinguish
 
+example : Zodiac.Ends.Frame := Zodiac.Ends.frame
+example : Zodiac.Ends.Mismatch := Zodiac.Ends.mismatch
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
