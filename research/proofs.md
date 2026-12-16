@@ -119,6 +119,10 @@ The [completion study](completion.md) proves the exact number of complete upperc
 
 [Regions](../src/Zodiac/Regions/Statements.lean) proves that overlaps can be removed without losing readings, and that the first eligible cost counts each reading once. [Rules](../src/Zodiac/Regions/Rules.lean) connects a letter's already assigned signs and its optional signs to the cycle catalogue. It proves that rejecting a forbidden required group, eliminating impossible extensions, accepting all subsets of a legal group and splitting on membership preserve the exact legal set and its multiplicities. Alternatives that agree on every other coordinate can be merged. [Labels](../src/Zodiac/Regions/Labels.lean) proves that a partition by observation results exists and preserves the weighted sum for every criterion on those results. These are mathematical guarantees for the operations used in the search. They do not certify the C++ implementation, the vocabularies or the computed rankings.
 
+## Reading orders and the symmetry of K
+
+[Orders](../src/Zodiac/Orders/Statements.lean) gives a recovery map between orders, proves the exact populations and checks 178 distinct sign strings from affine orders and the Z340 ending. [Symmetry](../src/Zodiac/Symmetry/Statements.lean) proves that exchanging K and the crosshair is the only change preserving all possible texts under the short cycle rule. Adding Z32 breaks that symmetry. [Swap](../src/Zodiac/Swap/Statements.lean) counts both kinds of loss, and [Distance](../src/Zodiac/Distance/Statements.lean) proves that every other sign order loses strictly more texts. The [explanation](symmetry.md) distinguishes set size from measured word weight.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
