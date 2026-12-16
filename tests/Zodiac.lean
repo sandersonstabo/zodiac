@@ -265,6 +265,11 @@ example : Zodiac.Distance.Labelings := Zodiac.Distance.labelings
 example : Zodiac.Distance.Separate := Zodiac.Distance.separate
 example : Zodiac.Distance.Closest := Zodiac.Distance.closest
 
+example : Zodiac.Anchors.Barriers := Zodiac.Anchors.barriers
+example : Zodiac.Anchors.Six := Zodiac.Anchors.six
+example : Zodiac.Anchors.Eleven := Zodiac.Anchors.eleven
+example : Zodiac.Anchors.Thirteen := Zodiac.Anchors.thirteen
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
