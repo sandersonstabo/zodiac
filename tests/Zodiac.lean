@@ -679,6 +679,12 @@ example : Zodiac.Overlap.Equivalence := Zodiac.Overlap.equivalence
 example : Zodiac.Overlap.Injective := Zodiac.Overlap.injective
 example : Zodiac.Overlap.Reduction := Zodiac.Overlap.reduction
 
+example : Zodiac.Exempt.Classification := Zodiac.Exempt.classification
+example : Zodiac.Exempt.Distinct := Zodiac.Exempt.distinct
+example : Zodiac.Exempt.Additive := Zodiac.Exempt.additive
+example : Zodiac.Exempt.Lower := Zodiac.Exempt.lower
+example : Zodiac.Exempt.Census := Zodiac.Exempt.census
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
