@@ -655,6 +655,10 @@ example : Zodiac.Controls.Consistency := Zodiac.Controls.consistency
 example : Zodiac.Controls.Coverage := Zodiac.Controls.coverage
 example : Zodiac.Controls.Rejection := Zodiac.Controls.rejection
 
+example : Zodiac.Floating.Criterion := Zodiac.Floating.criterion
+example : Zodiac.Floating.Bound := Zodiac.Floating.bound
+example : Zodiac.Floating.Sharp := Zodiac.Floating.sharp
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
