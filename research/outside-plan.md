@@ -1,0 +1,7 @@
+# What survives on the two sides of the supplied wording?
+
+The [short-text proof](../src/Zodiac/Attestation/Statements.lean) reduces the strict early-letter vocabulary test with a single edit to two possible literal X strings. For each of these, the exact phrase in Y at positions 9 through 25 leaves two outside sections of lengths eight and seven. Require full word boundaries there. Keep supplied words unscored. The same cipher sign appears at Y2 and Y32, so tests on the two sections must use a common assignment.
+
+For each combination of X, five or six links and observed or expanded sign counts, count every distinct extension. Independently compare the counts with the branch formula. For each vocabulary in the [attestation test](attestation-plan.md), check how many Y strings admit two exact sections. Then allow one additional edit total outside the supplied phrase, or one in each section. Include a comparison with the cap of one very short token per section. Changes used to read X have already been spent. This is a test of sensitivity to further changes. Never alter the underlying letters of the key.
+
+Inspect which terminal letters outside the supplied words make these splits possible. Record the most probable split under the same empirical word model, without using X or the fixed phrase in this score. Look for a direct obstruction relying on the shared signs that can be proved even without the short-token restriction.
