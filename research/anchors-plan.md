@@ -1,0 +1,10 @@
+# Testing NOT and MAN under imperfect spelling
+
+[Matthew Dominik's September 2026 preprint](https://zenodo.org/records/22818582) considers NOT in cells 4 through 6 and MAN in cells 11 through 13. Ordinary substitution then gives A?MNOTONO?MAN. The specific proposal has I and R in the open cells. These are independent assumptions, even though the printed equalities propagate many of the other values.
+
+Before scoring the proposal I noticed two obstacles. The crosshair and M would both mean N, which [breaks short cycles](symmetry.md). Literal RADIANS and INCHES also forbid A on A and N on M under [shared cycles](clues.md). This motivates an explicit tradeoff test. It is conditional on those assumptions and cannot exclude a candidate under a different encipherment scheme.
+
+1. Distinguish all six supplied anchor cells, the eleven fixed cells after propagation, the specific thirteen letters, and all 676 choices of the two open letters. A spelling substitution concerns one cell. If a repeated sign has to change in two places, that costs two when both places are observed. Do not require a missed anchor to propagate in the six-cell test.
+2. For each version use the printed order and a shared key with fresh starts. For every possible short reading find the fewest unit letters that must change across all 420 pair placements. Record the joint counts by short discrepancies and this minimum long cost. Compute the entire frontier of pairs of costs that cannot both be improved. Check the exact lower bounds in Lean and construct examples attaining them. Also check ordinary substitution without the rotation assumption.
+3. Compare the specific two-letter fill to all 676 on the strength of the constraints. If useful, test which particular printed cells must differ. Allow isolated word reversals and changes in reading order separately. Any improved fit after searching orders needs a comparison with matched permutations.
+4. Check the preprint's retrospective repetition count with labeled and unlabeled pairs. Test which features follow from the other chosen conditions. Keep this distinct from evidence for any proposed plaintext.
