@@ -423,6 +423,12 @@ example : Zodiac.Emission.Scaling := Zodiac.Emission.scaling
 example : Zodiac.Marginal.ExactRepairs := Zodiac.Marginal.exactRepairs
 example : Zodiac.Marginal.CountRepairs := Zodiac.Marginal.countRepairs
 
+example : Zodiac.Marginal.LinkTest := Zodiac.Marginal.linkTest
+example : Zodiac.Marginal.Determines := Zodiac.Marginal.determines
+example : Zodiac.Marginal.Possibilities := Zodiac.Marginal.possibilities
+example : Zodiac.Marginal.UniqueExtension := Zodiac.Marginal.uniqueExtension
+example : Zodiac.Marginal.SlotCounts := Zodiac.Marginal.slotCounts
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

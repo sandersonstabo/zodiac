@@ -225,3 +225,5 @@ import Zodiac.Marginal.Quadrature
 import Zodiac.Emission.Posterior
 
 import Zodiac.Marginal.RepairCount
+
+import Zodiac.Marginal.Extension
