@@ -370,6 +370,11 @@ example : Zodiac.Diagonal.Native := Zodiac.Diagonal.native
 example : Zodiac.Diagonal.Cluster := Zodiac.Diagonal.cluster
 example : Zodiac.Diagonal.Singles := Zodiac.Diagonal.singles
 
+example : Zodiac.Emission.Partition := Zodiac.Emission.partition
+example : Zodiac.Emission.Restart := Zodiac.Emission.restart
+example : Zodiac.Emission.ProbabilityLaw := Zodiac.Emission.probabilityLaw
+example : Zodiac.Emission.Forward := Zodiac.Emission.forward
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

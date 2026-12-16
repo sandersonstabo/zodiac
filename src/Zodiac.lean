@@ -197,3 +197,5 @@ import Zodiac.Typos.Minimum
 import Zodiac.Prefix.Totals
 
 import Zodiac.Diagonal.Singles
+
+import Zodiac.Emission.Law
