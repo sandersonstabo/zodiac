@@ -9,7 +9,7 @@ add_executable(frequencies src/infill/frequencies.cpp)
 find_package(OpenMP)
 
 add_executable(masked_order src/ends/randomization.cpp)
-foreach(name IN ITEMS scan cover outside connected positions)
+foreach(name IN ITEMS scan cover outside connected positions grade)
     add_executable(attestation_${name} src/attestation/${name}.cpp)
     if(OpenMP_CXX_FOUND)
         target_link_libraries(attestation_${name} PRIVATE OpenMP::OpenMP_CXX)
