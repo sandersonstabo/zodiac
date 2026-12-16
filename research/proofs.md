@@ -141,6 +141,8 @@ For fixed Z32 pairs the [five-position study](shared-positions.md) finds 25 of 6
 
 The [edit path study](edit-paths.md) covers insertion, deletion and adjacent transposition in addition to substitution. [Paths and Readings](../src/Zodiac/Typos/Readings.lean) classify every compatible two-edit path from IAMNOTONLYMAN. [Escape](../src/Zodiac/Typos/Witness.lean) proves that intact numbers require swapping IA. [Price](../src/Zodiac/Typos/Minimum.lean) proves a sharp minimum of five cyclic skips over nonempty concatenations of number tokens.
 
+[The wider anchor result](prefix.md) uses just NOT and MAN. The [forced positions](../src/Zodiac/Prefix/Forced.lean) and [counting proof](../src/Zodiac/Prefix/Totals.lean) show that 25 of 676 fillings are feasible at four skips, 21 at three. Explicit keys attain every allowed filling.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
