@@ -1,28 +1,41 @@
 #include "trigrams.hpp"
+#include "boundary.hpp"
+#include <optional>
 #include <iostream>
 #include <iomanip>
 
 using namespace emission;
 
 int main(int argc,char** argv) {
-    if (argc!=3) throw std::invalid_argument("Expected reference span");
+    if (argc!=3 && argc!=4) throw std::invalid_argument("Expected reference span [word]");
     auto span=std::stoi(argv[2]);
+    bool word=argc==4;
+    if (word && (std::string_view(argv[3])!="word" || span!=5))
+        throw std::invalid_argument("Word conditioning uses span five");
     auto reference=std::string(argv[1])+std::to_string(span);
-    auto model=linkage::model("build/inputs",argv[1],span);
+    std::optional<Training> train;
+    if (word) train.emplace("build/inputs",argv[1]);
+    auto model=word?train->fitted(false):linkage::model("build/inputs",argv[1],span);
+    std::optional<linkage::Model> alternate;
+    if (word) alternate.emplace(train->fitted(true));
+    train.reset();
     auto cipher=read_pattern("z13").symbols;
     auto words=vocabulary("build/inputs/brown",128);
     for (auto token:{"NOT","MAN"}) if (std::ranges::find(words,token)==words.end())
         throw std::invalid_argument("Target is outside comparison set");
     auto options=comparison();
     std::erase_if(options,[](Spec const& s){return s.code=="z408" && s.method==Operation::page;});
-    Bridge bridge(model,words);
-    Factorization reset(model,cipher,"ANz0MK","E["),cue(model,cipher,"ANz0MK","E[","MYNAMEIS");
-    auto base=bridge.prior(""),context=bridge.prior("MYNAMEIS");
+    auto const& conditioned=word?*alternate:model;
+    auto prefix=word?"":"MYNAMEIS";
+    Factorization reset(model,cipher,"ANz0MK","E["),cue(conditioned,cipher,"ANz0MK","E[",prefix);
+    auto base=Bridge(model,words).prior(""),context=Bridge(conditioned,words).prior(prefix);
     std::vector<WheelTable> wheels;
     for (auto const& spec:options) wheels.emplace_back(reset,spec.capacity,spec.error);
-    std::cout<<"reference\tcapacity\terror\tfirst\tlast\treset_prior\tcue_prior\treset_mass\tcue_mass"
-                "\treset_best\treset_peak\treset_sq\tcue_best\tcue_peak\tcue_sq\n"<<std::setprecision(16);
-    std::cerr<<"reference\tcapacity\terror\te\thook\treset\tcue\n"<<std::setprecision(16);
+    auto left=word?"start":"reset",right=word?"after":"cue";
+    std::cout<<"reference\tcapacity\terror\tfirst\tlast\t"<<left<<"_prior\t"<<right
+             <<"_prior\t"<<left<<"_mass\t"<<right<<"_mass\t"<<left<<"_best\t"<<left
+             <<"_peak\t"<<left<<"_sq\t"<<right<<"_best\t"<<right<<"_peak\t"<<right<<"_sq\n"<<std::setprecision(16);
+    std::cerr<<"reference\tcapacity\terror\te\thook\t"<<left<<'\t'<<right<<'\n'<<std::setprecision(16);
     for (unsigned cell=0;cell<base.size();++cell) {
         auto const& x=words[cell/words.size()];
         auto const& y=words[cell%words.size()];

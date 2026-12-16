@@ -46,6 +46,11 @@ inline Documents general(Path const& dir) {
     return texts;
 }
 
+inline constexpr std::array earlyFiles{
+    "1969-07-31-letter-sf-examiner.txt", "1969-07-31-letter-vallejo-times-herald.txt",
+    "1969-07-31-letter.txt", "1969-08-04-examiner.txt", "1969-10-13-examiner.txt",
+    "1969-11-09-chronicle.txt", "1969-12-20-melvin.txt"};
+
 struct Sources {
     Documents train;
     Documents held;
@@ -62,9 +67,7 @@ struct Sources {
             split.push_back(document(brown / name, true));
         }
         if (!list.eof() || i != 500) throw std::runtime_error("Incomplete Brown corpus");
-        for (auto file : {"1969-07-31-letter-sf-examiner.txt", "1969-07-31-letter-vallejo-times-herald.txt",
-                          "1969-07-31-letter.txt", "1969-08-04-examiner.txt", "1969-10-13-examiner.txt",
-                          "1969-11-09-chronicle.txt", "1969-12-20-melvin.txt"})
+        for (auto file : earlyFiles)
             letters.push_back(document(dir / "letters" / file));
         for (auto file : {"1970-04-20-my-name-is.txt", "1970-04-28-chronicle.txt", "1970-06-26-chronicle-cipher.txt",
                           "1970-07-24-chronicle.txt", "1970-07-26-chronicle.txt", "1970-10-27-avery.txt",

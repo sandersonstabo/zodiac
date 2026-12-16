@@ -55,12 +55,12 @@ def scores(histogram):
     return out
 
 
-def anchors(directory, names):
+def anchors(directory, names, modes=("reset", "cue")):
     yield ("reference", "context", "capacity", "error", "feature", "prior", "posterior", "ratio")
     for name in names:
         control = {(r["capacity"], r["error"], r["value"]): float(r["probability"])
                    for r in read(directory / f"short-{name}.tsv") if r["feature"] in ("cipher", "phrase")}
-        for context in ("reset", "cue"):
+        for context in modes:
             groups = defaultdict(dict)
             for row in read(directory / f"anchors-{name}-{context}.tsv"):
                 key = row["capacity"], row["error"]
@@ -83,5 +83,10 @@ if __name__ == "__main__":
         write(folder / "inserted.tsv", insertion(folder, ("books5", "brown5")))
     elif sys.argv[2] == "anchors":
         write(folder / "anchored.tsv", anchors(folder, ("brown3", "books3", "brown4", "brown5", "books5")))
+    elif sys.argv[2] == "word":
+        write(folder / "word-anchored.tsv", anchors(folder, ("brown5", "books5"), ("start", "after")))
+    elif sys.argv[2] == "direct":
+        from report import summary
+        write(folder / "direct.tsv", summary(folder, ("direct-brown5", "direct-books5")))
     else:
-        raise ValueError("Expected insertion or anchors")
+        raise ValueError("Expected insertion, direct, anchors or word")
