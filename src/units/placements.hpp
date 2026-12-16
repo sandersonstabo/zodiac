@@ -58,9 +58,10 @@ struct Placement {
     std::string text;
 };
 
-inline std::vector<Placement> arrange(unsigned length, std::string const& a, std::string const& b) {
+inline std::vector<Placement> align_masks(unsigned length, std::string const& a, std::string const& b) {
     if (a.empty() || b.empty() || length < a.size()+b.size() || length > 32 ||
-        length-a.size()-b.size() > 19 || !std::ranges::all_of(a+b,uppercase))
+        length-a.size()-b.size() > 20 ||
+        !std::ranges::all_of(a+b,[](char c) { return c=='.' || uppercase(c); }))
         throw std::invalid_argument("Unsupported pair of anchors");
     std::vector<Placement> rows;
     for (unsigned i = 0; i+a.size()+b.size() <= length; ++i) {
@@ -71,6 +72,13 @@ inline std::vector<Placement> arrange(unsigned length, std::string const& a, std
             rows.push_back(Placement{i,j,mask});
         }
     }
+    return rows;
+}
+
+inline std::vector<Placement> arrange(unsigned length, std::string const& a, std::string const& b) {
+    if (!std::ranges::all_of(a+b,uppercase)) throw std::invalid_argument("Unexpected unit letters");
+    auto rows = align_masks(length,a,b);
+    if (rows.size() > capacity) throw std::invalid_argument("Too many positions");
     return rows;
 }
 
