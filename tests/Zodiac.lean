@@ -346,6 +346,8 @@ example : Zodiac.Intervals.Fixed := Zodiac.Intervals.fixed
 
 example : Zodiac.Intervals.GapCriterion := Zodiac.Intervals.gapCriterion
 
+example : Zodiac.Intervals.Spacing := Zodiac.Intervals.spacing
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

@@ -183,3 +183,5 @@ import Zodiac.Substitution.Count
 import Zodiac.Intervals.Fixed
 
 import Zodiac.Intervals.Hiding
+
+import Zodiac.Intervals.Starts

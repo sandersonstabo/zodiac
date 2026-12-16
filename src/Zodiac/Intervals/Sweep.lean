@@ -10,12 +10,12 @@ structure State where
   twice : Nat
   valid : Nat
 
-def status (xs : Cells) : State :=
-  ⟨pack (one xs) longer, pack (two xs) longer, pack (avoids xs) units⟩
+def status (slots : List Location) (xs : Cells) : State :=
+  ⟨pack (one xs) longer, pack (two xs) longer, pack (avoids xs) slots⟩
 
-def visit (s : State) (j : Nat) : State :=
+def visit (slots : List Location) (s : State) (j : Nat) : State :=
   let b := pack (fun p => contains p 10 9 j) longer
-  let v := pack (fun p => !contains p 7 6 j) units
+  let v := pack (fun p => !contains p 7 6 j) slots
   ⟨s.once ||| b,s.twice ||| (s.once &&& b),s.valid &&& v⟩
 
 theorem twice (xs : Cells) (j : Nat) (new : j ∉ xs) (p : Location) :
@@ -34,8 +34,10 @@ theorem twice (xs : Cells) (j : Nat) (new : j ∉ xs) (p : Location) :
   · exact .inr ⟨⟨b,hb,v⟩,u⟩
   exact False.elim (ne rfl)
 
+variable (slots : List Location)
+
 theorem visitStatus (xs : Cells) (j : Nat) (new : j ∉ xs) :
-    visit (status xs) j = status (xs++[j]) := by
+    visit slots (status slots xs) j = status slots (xs++[j]) := by
   simp only [visit,status,joint,either,State.mk.injEq]
   refine ⟨identical _ _ _ ?_,identical _ _ _ ?_,identical _ _ _ ?_⟩
   · intro p _
@@ -46,24 +48,24 @@ theorem visitStatus (xs : Cells) (j : Nat) (new : j ∉ xs) :
   simp [avoids]
 
 theorem after (xs ys : Cells) (nd : (xs++ys).Nodup) :
-    ys.foldl visit (status xs) = status (xs++ys) := by
+    ys.foldl (visit slots) (status slots xs) = status slots (xs++ys) := by
   induction ys generalizing xs with
   | nil => simp
   | cons j ys ih =>
     have fresh : j ∉ xs := fun hj => (List.nodup_append.mp nd).2.2 j hj j (by simp) rfl
-    rw [List.foldl_cons,visitStatus _ _ fresh,ih]
+    rw [List.foldl_cons,visitStatus slots _ _ fresh,ih]
     · simp
     simpa
 
-def sweep (allow : State → Bool) : Cells → Nat → State → Nat
+def sweep (slots : List Location) (allow : State → Bool) : Cells → Nat → State → Nat
   | _,0,s => (allow s).toNat
   | [],_+1,_ => 0
-  | j::js,n+1,s => sweep allow js (n+1) s + sweep allow js n (visit s j)
+  | j::js,n+1,s => sweep slots allow js (n+1) s + sweep slots allow js n (visit slots s j)
 
 theorem sweepCounts (allow : State → Bool) (js : Cells) (nd : js.Nodup) (n : Nat) (s : State) :
-    Size (fun xs => Pick js n xs ∧ allow (xs.foldl visit s) = true) (sweep allow js n s) := by
+    Size (fun xs => Pick js n xs ∧ allow (xs.foldl (visit slots) s) = true) (sweep slots allow js n s) := by
   have base (xs : Cells) (u : State) :
-      Size (fun ys => Pick xs 0 ys ∧ allow (ys.foldl visit u) = true) (sweep allow xs 0 u) := by
+      Size (fun ys => Pick xs 0 ys ∧ allow (ys.foldl (visit slots) u) = true) (sweep slots allow xs 0 u) := by
     rw [sweep]
     cases h : allow u
     · exact Size.empty (fun y => by simp +contextual [Pick,h])
@@ -83,7 +85,7 @@ theorem sweepCounts (allow : State → Bool) (js : Cells) (nd : js.Nodup) (n : N
     | zero => exact base _ s
     | succ n =>
       obtain ⟨fresh,distinct⟩ := List.nodup_cons.mp nd
-      have added := (ih distinct n (visit s a)).image (List.cons a)
+      have added := (ih distinct n (visit slots s a)).image (List.cons a)
         (by intro _ _ _ _ e; exact (List.cons.inj e).2)
       have combine := (ih distinct (n+1) s).union added (by
         rintro y ⟨⟨sub,_⟩,_⟩ ⟨z,_,rfl⟩
@@ -99,16 +101,14 @@ theorem sweepCounts (allow : State → Bool) (js : Cells) (nd : js.Nodup) (n : N
       · exact .inl ⟨⟨h,l⟩,ok⟩
       exact .inr ⟨z,⟨⟨h,by simpa using l⟩,ok⟩,rfl⟩
 
-theorem sweepResult (allow : State → Bool) :
-    Size (fun xs => eligible xs ∧ allow (status xs) = true)
-      (sweep allow singletons 5 (status [])) := by
-  have nd : singletons.Nodup := List.nodup_range.filter _
-  apply (sweepCounts allow singletons nd 5 (status [])).transport
+theorem sweepResult (allow : State → Bool) (sites : Cells) (nd : sites.Nodup) :
+    Size (fun xs => Pick sites 5 xs ∧ allow (status slots xs) = true)
+      (sweep slots allow sites 5 (status slots [])) := by
+  apply (sweepCounts slots allow sites nd 5 (status slots [])).transport
   intro xs
-  unfold eligible
   apply and_congr_right
   intro h
-  rw [after [] xs (by simpa using h.1.nodup nd),List.nil_append]
+  rw [after slots [] xs (by simpa using h.1.nodup nd),List.nil_append]
 
 def forces (s : State) := s.twice == pack (fun _ => true) longer
 
