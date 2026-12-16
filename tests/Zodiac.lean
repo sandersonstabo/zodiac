@@ -295,6 +295,11 @@ example : Zodiac.Phrasing.Split := Zodiac.Phrasing.split
 example : Zodiac.Phrasing.NoInteraction := Zodiac.Phrasing.noInteraction
 example : Zodiac.Phrasing.Marginals := Zodiac.Phrasing.marginals
 
+example : Zodiac.Only.Nearest := Zodiac.Only.nearest
+example : Zodiac.Only.Forced := Zodiac.Only.forced
+example : Zodiac.Only.Places := Zodiac.Only.places
+example : Zodiac.Only.Retain := Zodiac.Only.retained
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

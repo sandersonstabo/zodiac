@@ -66,16 +66,16 @@ theorem suffix (r xs ys : Word) :
       rw [e] at ih
       exact Nat.le_trans ih (Nat.le_add_left _ _)
 
-theorem repeatForces {w : Schedule} (h : CoversAll w) {a : Char} (c b : Char)
-    (same : w.key c = a) (member : c ∈ z32) (s : Word) (initial : ∃ t, z32 = s ++ t)
+theorem segmentForces {w : Schedule} (h : CoversAll w) {a : Char} (c b : Char)
+    (same : w.key c = a) (member : c ∈ z32) (s : Word) (inside : ∃ u t, z32 = u ++ (s ++ t))
     (off : c ∉ s) (dup : 2 ≤ s.count b) (other : w.key b = a) : 1 ≤ skips w a z32 := by
-  obtain ⟨t,eq⟩ := initial
+  obtain ⟨u,t,eq⟩ := inside
   have hc : c ∈ wheel w a :=
     List.mem_filter.mpr ⟨h.2.2.1 (List.mem_append_right _ member),decide_eq_true same⟩
   have sub : project w.key a s ⊆ wheel w a := by
     intro q hq
     obtain ⟨is,letter⟩ := List.mem_filter.mp hq
-    have i : q ∈ z32 := by rw [eq]; exact List.mem_append_left _ is
+    have i : q ∈ z32 := by rw [eq]; exact List.mem_append_right _ (List.mem_append_left _ is)
     exact List.mem_filter.mpr ⟨h.2.2.1 (List.mem_append_right _ i),letter⟩
   have gone : c ∉ project w.key a s := fun e => off (List.mem_filter.mp e).1
   by_cases perfect : (gaps (wheel w a) (project w.key a s)).sum = 0
@@ -86,8 +86,18 @@ theorem repeatForces {w : Schedule} (h : CoversAll w) {a : Char} (c b : Char)
     rw [List.count_filter (by simp [other])] at le
     omega
   have v := monotone (wheel w a) (project w.key a s) (project w.key a t)
+  have ext := suffix (wheel w a) (project w.key a u) (project w.key a (s ++ t))
   unfold skips
   rw [eq,project,List.filter_append]
+  apply Nat.le_trans _ ext
+  unfold project
+  rw [List.filter_append]
   exact Nat.le_trans (by omega : 1 ≤ (gaps (wheel w a) (project w.key a s)).sum) v
+
+theorem repeatForces {w : Schedule} (h : CoversAll w) {a : Char} (c b : Char)
+    (same : w.key c = a) (member : c ∈ z32) (s : Word) (initial : ∃ t, z32 = s ++ t)
+    (off : c ∉ s) (dup : 2 ≤ s.count b) (other : w.key b = a) : 1 ≤ skips w a z32 := by
+  obtain ⟨t,eq⟩ := initial
+  exact segmentForces h c b same member s ⟨[],t,eq⟩ off dup other
 
 end Zodiac.Turns

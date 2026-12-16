@@ -33,7 +33,8 @@ theorem fresh {w : Schedule} {x y : Char} {p : Spot} (h : Exact w x y p) :
     exact (off (old.symm.trans new)).elim
   exact many
 
-theorem extend {w : Schedule} {x y a : Char} {p : Spot} (h : Exact w x y p)
+theorem enlarge {w : Schedule} {a : Char} {p : Spot} (cover : CoversAll w)
+    (matched : Matches w.key (pins p))
     (info : Nonempty p a) (unique : (project w.key a z13).eraseDups.Nodup) :
     (project w.key a z13).eraseDups.length + (extra p a).length ≤ (wheel w a).length := by
   have new (c : Char) (hc : c ∈ extra p a) : c ∉ z13 ∧ w.key c = a := by
@@ -41,7 +42,7 @@ theorem extend {w : Schedule} {x y a : Char} {p : Spot} (h : Exact w x y p)
     split at eq
     next ok =>
       obtain rfl := Option.some.inj eq
-      exact ⟨ok.1,(h.2.2.2 q hq).trans ok.2⟩
+      exact ⟨ok.1,(matched q hq).trans ok.2⟩
     simp at eq
   rw [←List.length_append]
   apply List.Nodup.length_le_of_subset
@@ -53,7 +54,12 @@ theorem extend {w : Schedule} {x y a : Char} {p : Spot} (h : Exact w x y p)
   apply List.mem_filter.mpr
   rcases List.mem_append.mp hc with old | added
   · obtain ⟨mem,eq⟩ := List.mem_filter.mp (List.mem_eraseDups.mp old)
-    exact ⟨h.1.2.2.1 (List.mem_append_left _ mem),eq⟩
-  exact ⟨h.1.2.2.1 (List.mem_append_right _ (info.2.2 added)),decide_eq_true (new _ added).2⟩
+    exact ⟨cover.2.2.1 (List.mem_append_left _ mem),eq⟩
+  exact ⟨cover.2.2.1 (List.mem_append_right _ (info.2.2 added)),decide_eq_true (new _ added).2⟩
+
+theorem extend {w : Schedule} {x y a : Char} {p : Spot} (h : Exact w x y p)
+    (info : Nonempty p a) (unique : (project w.key a z13).eraseDups.Nodup) :
+    (project w.key a z13).eraseDups.length + (extra p a).length ≤ (wheel w a).length :=
+  enlarge h.1 h.2.2.2 info unique
 
 end Zodiac.Turns
