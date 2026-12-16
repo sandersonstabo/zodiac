@@ -282,3 +282,5 @@ import Zodiac.Window.Counts
 import Zodiac.Window.Totals
 
 import Zodiac.Inverse.Decode
+
+import Zodiac.Inverse.Passage

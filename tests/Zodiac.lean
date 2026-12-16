@@ -535,6 +535,8 @@ example : Zodiac.Inverse.GapTheorem := Zodiac.Inverse.gapTheorem
 example : Zodiac.Inverse.Decode := Zodiac.Inverse.decode
 example : Zodiac.Inverse.Recovery := Zodiac.Inverse.recovery
 
+example : Zodiac.Inverse.Passage := Zodiac.Inverse.spellings
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
