@@ -288,3 +288,5 @@ import Zodiac.Inverse.Passage
 import Zodiac.Terms.Bounds
 
 import Zodiac.Terms.Pins
+
+import Zodiac.Terms.Tight

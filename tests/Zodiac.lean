@@ -543,6 +543,9 @@ example : Zodiac.Terms.ForwardSwap := Zodiac.Terms.swapPlaces
 example : Zodiac.Terms.Repeated := Zodiac.Terms.repeated
 example : Zodiac.Terms.Since := Zodiac.Terms.sinceOnly
 
+example : Zodiac.Terms.Lower := Zodiac.Terms.lower
+example : Zodiac.Terms.Tight := Zodiac.Terms.tight
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
