@@ -4,6 +4,12 @@
 using namespace emission;
 
 int main() {
+    auto target=examples("target",1).at(0);
+    std::array<std::string,5> orders{"[AMEz","AE[zM","EzAM[","zME[A","M[zAE"};
+    for (unsigned i=0;i<orders.size();++i) {
+        auto y=trial::shift(target.y,trial::common(target.x,target.y),i);
+        assert(trial::common(y,target.x)==orders[i]);
+    }
     for (auto const& code:{"z340","z408"}) {
         auto m=inventory(code);
         auto message=read_solution(code);

@@ -457,6 +457,10 @@ example : Zodiac.Marginal.Ordering.Census := Zodiac.Marginal.Ordering.census
 example : Zodiac.Marginal.Ordering.Weights := Zodiac.Marginal.Ordering.weights
 example : Zodiac.Marginal.Ordering.Rearrangement := Zodiac.Marginal.Ordering.rearrangement
 
+example : Zodiac.Marginal.Ordering.KnownOrders := Zodiac.Marginal.Ordering.knownOrders
+example : Zodiac.Marginal.Ordering.Partition := Zodiac.Marginal.Ordering.partition
+example : Zodiac.Marginal.Ordering.Original := Zodiac.Marginal.Ordering.original
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
