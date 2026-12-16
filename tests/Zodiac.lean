@@ -546,6 +546,13 @@ example : Zodiac.Terms.Since := Zodiac.Terms.sinceOnly
 example : Zodiac.Terms.Lower := Zodiac.Terms.lower
 example : Zodiac.Terms.Tight := Zodiac.Terms.tight
 
+example : Zodiac.Truncation.BranchBound := Zodiac.Truncation.branchBound
+example : Zodiac.Truncation.ExactBound := Zodiac.Truncation.exactBound
+example : Zodiac.Truncation.Truncated := Zodiac.Truncation.truncated
+example : Zodiac.Truncation.ListCutoff := Zodiac.Truncation.listCutoff
+example : Zodiac.Truncation.Approximation := Zodiac.Truncation.approximation
+example : Zodiac.Truncation.VariationCount := Zodiac.Truncation.variationCount
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

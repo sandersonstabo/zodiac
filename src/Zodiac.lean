@@ -290,3 +290,5 @@ import Zodiac.Terms.Bounds
 import Zodiac.Terms.Pins
 
 import Zodiac.Terms.Tight
+
+import Zodiac.Truncation.Lists
