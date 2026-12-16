@@ -536,7 +536,7 @@ if(BUILD_TESTING)
     add_test(NAME filter COMMAND test_filter WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
 
-foreach(name IN ITEMS measure target links merge predict marginal anchors trigrams boundary sparse joint blind frequency repairs extension recovery transfer leaders)
+foreach(name IN ITEMS measure target links merge predict marginal anchors trigrams boundary sparse joint blind frequency repairs extension recovery transfer leaders selected)
     add_executable(emission_${name} src/emission/${name}.cpp)
     if(OpenMP_CXX_FOUND)
         target_link_libraries(emission_${name} PRIVATE OpenMP::OpenMP_CXX)
@@ -581,6 +581,9 @@ if(NATIVE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" AND CMAKE_SYSTEM_PROCESS
 endif()
 
 if(BUILD_TESTING)
+    add_executable(test_selection tests/emission/selection.cpp)
+    target_compile_options(test_selection PRIVATE -UNDEBUG)
+    add_test(NAME emission_selection COMMAND test_selection WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
     add_executable(test_leaders tests/emission/leaders.cpp)
     target_compile_options(test_leaders PRIVATE -UNDEBUG)
     add_test(NAME emission_leaders COMMAND test_leaders WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
