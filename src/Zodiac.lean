@@ -233,3 +233,5 @@ import Zodiac.Marginal.Bundles
 import Zodiac.Marginal.Product
 
 import Zodiac.Marginal.Scores
+
+import Zodiac.Emission.Integration

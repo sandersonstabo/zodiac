@@ -442,6 +442,10 @@ example : Zodiac.Marginal.Recovery.Formula := Zodiac.Marginal.Recovery.formula
 example : Zodiac.Marginal.Recovery.Displacement := Zodiac.Marginal.Recovery.displacement
 example : Zodiac.Marginal.Recovery.Excess := Zodiac.Marginal.Recovery.excess
 
+example : Zodiac.Emission.Capacity.Marginalization := Zodiac.Emission.Capacity.marginalization
+example : Zodiac.Emission.Capacity.UpdateRule := Zodiac.Emission.Capacity.updateRule
+example : Zodiac.Emission.Capacity.ShortInvariant := Zodiac.Emission.Capacity.shortInvariant
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
