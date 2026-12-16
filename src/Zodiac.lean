@@ -181,3 +181,5 @@ import Zodiac.Planting.Calibration
 import Zodiac.Substitution.Count
 
 import Zodiac.Intervals.Fixed
+
+import Zodiac.Intervals.Hiding
