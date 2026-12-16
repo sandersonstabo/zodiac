@@ -674,6 +674,11 @@ example : Zodiac.Connected.NoRotation := Zodiac.Connected.noRotation
 example : Zodiac.Connected.Sharp := Zodiac.Connected.sharp
 example : Zodiac.Connected.Census := Zodiac.Connected.census
 
+example : Zodiac.Overlap.Constraint := Zodiac.Overlap.constraint
+example : Zodiac.Overlap.Equivalence := Zodiac.Overlap.equivalence
+example : Zodiac.Overlap.Injective := Zodiac.Overlap.injective
+example : Zodiac.Overlap.Reduction := Zodiac.Overlap.reduction
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

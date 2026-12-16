@@ -344,3 +344,5 @@ import Zodiac.Floating.Optimal
 import Zodiac.Whole.Leading
 
 import Zodiac.Connected.Sharp
+
+import Zodiac.Overlap.Application
