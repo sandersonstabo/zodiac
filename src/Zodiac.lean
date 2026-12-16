@@ -229,3 +229,5 @@ import Zodiac.Marginal.RepairCount
 import Zodiac.Marginal.Extension
 
 import Zodiac.Marginal.Bundles
+
+import Zodiac.Marginal.Product

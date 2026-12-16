@@ -432,6 +432,11 @@ example : Zodiac.Marginal.SlotCounts := Zodiac.Marginal.slotCounts
 example : Zodiac.Marginal.Decomposition := Zodiac.Marginal.decomposition
 example : Zodiac.Marginal.AllGroups := Zodiac.Marginal.allGroups
 
+example : Zodiac.Marginal.Tensor.Feasible := Zodiac.Marginal.Tensor.feasible
+example : Zodiac.Marginal.Tensor.Factorization := Zodiac.Marginal.Tensor.factorization
+example : Zodiac.Marginal.Tensor.ExactProduct := Zodiac.Marginal.Tensor.exactProduct
+example : Zodiac.Marginal.Tensor.Bound := Zodiac.Marginal.Tensor.bound
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
