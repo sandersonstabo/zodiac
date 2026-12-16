@@ -125,3 +125,5 @@ import Zodiac.Panel.Total
 import Zodiac.Repairs.Extremes
 
 import Zodiac.Sites.Check
+
+import Zodiac.Sites.Classification
