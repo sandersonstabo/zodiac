@@ -117,3 +117,5 @@ import Zodiac.Boxes.Mass
 import Zodiac.Covering.Minimum
 
 import Zodiac.Choices.Essential
+
+import Zodiac.Bounds.Composition

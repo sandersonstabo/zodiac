@@ -208,6 +208,12 @@ example : Zodiac.Choices.Family := Zodiac.Choices.family
 example : Zodiac.Choices.Census := Zodiac.Choices.census
 example : Zodiac.Choices.Essential := Zodiac.Choices.essential
 
+example : Zodiac.Bounds.Arc := Zodiac.Bounds.arc
+example : Zodiac.Bounds.Compose := Zodiac.Bounds.compose
+example : Zodiac.Bounds.Paths := Zodiac.Bounds.paths
+example : Zodiac.Bounds.Wide := Zodiac.Bounds.wide
+example : Zodiac.Bounds.Floor := Zodiac.Bounds.floor
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
