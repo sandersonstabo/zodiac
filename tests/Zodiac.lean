@@ -703,6 +703,17 @@ example : Zodiac.Twins.Invariance := Zodiac.Twins.invariance
 example : Zodiac.Twins.UniquePair := Zodiac.Twins.uniquePair
 example : Zodiac.Twins.Endpoints := Zodiac.Twins.endpoints
 
+example : Zodiac.Retention.CountLimit := Zodiac.Retention.countLimit
+example : Zodiac.Retention.Period := Zodiac.Retention.period
+example : Zodiac.Retention.Rule := Zodiac.Retention.rule
+example : Zodiac.Retention.AndReadings := Zodiac.Retention.andReadings
+example : Zodiac.Retention.Survivors := Zodiac.Retention.survivors
+example : Zodiac.Retention.Nine := Zodiac.Retention.nine
+example : Zodiac.Retention.Flexible := Zodiac.Retention.flexible
+example : Zodiac.Retention.FreeExact := Zodiac.Retention.freeExact
+example : Zodiac.Retention.FreeAltered := Zodiac.Retention.freeAltered
+example : Zodiac.Retention.Lists := Zodiac.Retention.lists
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
