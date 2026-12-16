@@ -446,6 +446,12 @@ example : Zodiac.Emission.Capacity.Marginalization := Zodiac.Emission.Capacity.m
 example : Zodiac.Emission.Capacity.UpdateRule := Zodiac.Emission.Capacity.updateRule
 example : Zodiac.Emission.Capacity.ShortInvariant := Zodiac.Emission.Capacity.shortInvariant
 
+example : Zodiac.Marginal.Leaders.Feasibility := Zodiac.Marginal.Leaders.feasibility
+example : Zodiac.Marginal.Leaders.FrameCount := Zodiac.Marginal.Leaders.frameCount
+example : Zodiac.Marginal.Leaders.Separation := Zodiac.Marginal.Leaders.separation
+example : Zodiac.Marginal.Leaders.RowTotal := Zodiac.Marginal.Leaders.rowTotal
+example : Zodiac.Marginal.Leaders.Pruning := Zodiac.Marginal.Leaders.pruning
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

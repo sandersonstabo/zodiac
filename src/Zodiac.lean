@@ -235,3 +235,5 @@ import Zodiac.Marginal.Product
 import Zodiac.Marginal.Scores
 
 import Zodiac.Emission.Integration
+
+import Zodiac.Marginal.Pruning
