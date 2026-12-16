@@ -386,6 +386,9 @@ example : Zodiac.Emission.UniformWeight := Zodiac.Emission.uniformWeight
 example : Zodiac.Emission.LabelSplit := Zodiac.Emission.labelSplit
 example : Zodiac.Emission.Exchange := Zodiac.Emission.exchange
 
+example : Zodiac.Emission.ASlot := Zodiac.Emission.aSlot
+example : Zodiac.Emission.Phases := Zodiac.Emission.phases
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
