@@ -62,7 +62,19 @@ void masks(Inventory const& inventory, Alphabet const& a, Alphabet const& b) {
         std::shuffle(abc.begin(),abc.end(),rng);
         Slots slots;
         for (size_t j=0;j<slots.size();++j) slots[j]=bit(abc[j]);
-        assert(inventory.allow(slots)==direct(slots,a,b));
+        auto baseline=direct(slots,a,b);
+        assert(inventory.allow(slots)==baseline);
+        unsigned units=0;
+        auto x=reading(slots);
+        if (x.find_first_of("CH")==Text::npos)
+            for (auto width:{5u,6u})
+                for (unsigned offset:{0u,4u}) {
+                    unsigned flag=1u<<(width-4+offset);
+                    if (!(baseline&flag)) continue;
+                    units|=flag;
+                    if (x[0]!='D' && x[2]!='D' && x[4]!='D' && (width==5 || x[5]!='D')) units|=flag<<2;
+                }
+        assert(unitFlags(baseline,slots)==units);
     }
 }
 

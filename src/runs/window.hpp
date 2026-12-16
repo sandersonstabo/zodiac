@@ -20,6 +20,21 @@ inline Mask bit(char c) {
     return 1u << symbol(c);
 }
 
+inline constexpr std::array<View,9> restrictions{
+    "free","distance","distance","both","both","distance-padded","distance-padded","both-padded","both-padded"
+};
+
+inline Flags unitFlags(Flags basic,Slots const& s) {
+    auto [a,e,n,z,c,k,m,h]=s;
+    if ((a|e|n|z|c|k|m|h)&(bit('C')|bit('H'))) return 0;
+    unsigned mask=basic&0x66u;
+    if (!((a|n|c)&bit('D'))) {
+        mask|=(mask&0x22u)<<2;
+        if (!(k&bit('D'))) mask|=(mask&0x44u)<<2;
+    }
+    return mask;
+}
+
 inline char letter(Mask b) {
     return char('A' + std::countr_zero(b));
 }

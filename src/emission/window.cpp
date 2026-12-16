@@ -43,6 +43,7 @@ struct Total {
 using Row = std::array<Total,groups>;
 using Bases = std::array<Axis,groups>;
 
+template<bool units>
 void scanPair(unsigned pair, Factorization const& f, Search const& stock, Row& row) {
     unsigned a=pair/26, n=pair%26;
     auto one=[](unsigned j){return 1u<<j;};
@@ -67,6 +68,7 @@ void scanPair(unsigned pair, Factorization const& f, Search const& stock, Row& r
                             unsigned h=std::countr_zero(hSet);
                             Slots signs{one(a),one(e),one(n),one(z),one(c),one(k),one(m),one(h)};
                             unsigned flags=stock.allow(signs)&~1u;
+                            if constexpr (units) flags=runs::window::unitFlags(flags,signs);
                             double value=scale*p.variable[1][h];
                             auto occupied=mid|one(m)|one(h);
                             auto raw=stock.lone&~occupied;
@@ -81,7 +83,7 @@ void scanPair(unsigned pair, Factorization const& f, Search const& stock, Row& r
                                 auto& target=row[g];
                                 starts[g][e]+=value;
                                 ++target.count;
-                                if (g<7) {
+                                if (!units && g<7) {
                                     auto first=g<5?smallO:largeO;
                                     auto second=g<5?smallN:largeN;
                                     target.associations+=first*second;
@@ -114,16 +116,21 @@ runs::Alphabet raw(Word const& name) {
     return out;
 }
 
-void report(Word const& corpus,Word const& context,Row& stats) {
-    std::cout << "model\tcontext\tclass\tlength\treadings\tassignments\tmass\tjoint\tshared\tforced\tevent\trank\ttext\tweight\tprobability\n";
+void report(Word const& corpus,Word const& context,Row& stats,bool units) {
+    std::cout << "model\tcontext\tclass\tlength\treadings\t";
+    if (units) std::cout<<"mass\t";
+    else std::cout<<"assignments\tmass\tjoint\tshared\tforced\t";
+    std::cout<<"event\trank\ttext\tweight\tprobability\n";
     std::cout<<std::setprecision(16);
-    for (unsigned i=1;i<groups;++i) {
+    for (unsigned i=1;i<(units?runs::window::restrictions.size():groups);++i) {
         auto& target=stats[i];
+        auto label=units?runs::window::restrictions[i]:runs::window::constraint[i];
         auto push=[&](Word const& event,unsigned rank,Word const& text,double value) {
-            std::cout<<corpus<<'\t'<<context<<'\t'<<runs::window::constraint[i]<<'\t'<<(i%2?5:6)<<'\t'
-                     <<target.count<<'\t'<<target.associations<<'\t'<<target.mass<<'\t'
-                     <<target.weighted<<'\t'<<target.same<<'\t'<<target.forced<<'\t'
-                     <<event<<'\t'<<rank<<'\t'<<text<<'\t'<<value<<'\t'<<value/target.mass<<'\n';
+            std::cout<<corpus<<'\t'<<context<<'\t'<<label<<'\t'<<(i%2?5:6)<<'\t'<<target.count<<'\t';
+            if (units) std::cout<<target.mass<<'\t';
+            else std::cout<<target.associations<<'\t'<<target.mass<<'\t'
+                          <<target.weighted<<'\t'<<target.same<<'\t'<<target.forced<<'\t';
+            std::cout<<event<<'\t'<<rank<<'\t'<<text<<'\t'<<value<<'\t'<<value/target.mass<<'\n';
         };
         auto total=std::accumulate(target.first.begin(),target.first.end(),0.);
         if (!target.count || !std::isfinite(total) || total<=0 || std::abs(1-total/target.mass)>1e-9)
@@ -138,7 +145,9 @@ void report(Word const& corpus,Word const& context,Row& stats) {
 }
 
 int main(int argc,char** argv) {
-    if (argc!=4) throw std::invalid_argument("Expected corpus, span and context");
+    if (argc!=4 && (argc!=5 || Word(argv[4])!="units"))
+        throw std::invalid_argument("Expected corpus, span, context and optionally units");
+    bool units=argc==5;
     int span=std::stoi(argv[2]);
     Word context=argv[3];
     if (context!="reset" && !(context=="after" && span==5)) throw std::invalid_argument("Invalid context");
@@ -149,12 +158,13 @@ int main(int argc,char** argv) {
     std::vector<std::unique_ptr<Row>> rows(26*26);
     #pragma omp parallel for schedule(dynamic,1)
     for (int i=0;i<26*26;++i) {
-        if (i/26==i%26 || !(stock.multiple&(1u<<(i/26))) || !(stock.multiple&(1u<<(i%26)))) continue;
+        if (i/26==i%26 || !((units?stock.closed:stock.multiple)&(1u<<(i/26))) || !(stock.multiple&(1u<<(i%26)))) continue;
         rows[i]=std::make_unique<Row>();
-        scanPair(i,f,stock,*rows[i]);
+        if (units) scanPair<true>(i,f,stock,*rows[i]);
+        else scanPair<false>(i,f,stock,*rows[i]);
     }
     Row output;
     for (auto& r:rows) if (r)
         for (unsigned i=1;i<groups;++i) output[i].combine(r->at(i));
-    report(Word(argv[1])+argv[2],context,output);
+    report(Word(argv[1])+argv[2],context,output,units);
 }
