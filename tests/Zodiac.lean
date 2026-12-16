@@ -727,6 +727,11 @@ example : Zodiac.LastRow.Pins := Zodiac.LastRow.pins
 example : Zodiac.LastRow.Printed := Zodiac.LastRow.printed
 example : Zodiac.LastRow.Both := Zodiac.LastRow.both
 
+example : Zodiac.Visible.Exhaustion := Zodiac.Visible.exhaustion
+example : Zodiac.Visible.Short := Zodiac.Visible.short
+example : Zodiac.Visible.Calibration := Zodiac.Visible.calibration
+example : Zodiac.Visible.Family := Zodiac.Visible.family
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
