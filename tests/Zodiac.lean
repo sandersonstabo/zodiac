@@ -420,6 +420,9 @@ example : Zodiac.Emission.Reweighting := Zodiac.Emission.reweighting
 example : Zodiac.Emission.Switch := Zodiac.Emission.switch
 example : Zodiac.Emission.Scaling := Zodiac.Emission.scaling
 
+example : Zodiac.Marginal.ExactRepairs := Zodiac.Marginal.exactRepairs
+example : Zodiac.Marginal.CountRepairs := Zodiac.Marginal.countRepairs
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
