@@ -1,0 +1,17 @@
+# Distinguishing a real repeat from an attractive error
+
+The [neighbor experiment](neighbor-plan.md) asks about the frequency profiles of swapped signs. Here the change must create a three-sign sequence already present in the long message. The likely advantage of a common English trigram suggested these tests after the [first link removal](removal-plan.md). The tasks below answer different questions.
+
+## Accidental matches in the solved texts
+
+Use the uncorrected readings of Z408 and Z340. Take 13 consecutive letters and use the first actual sign of each letter in that fragment for the whole fragment. Leave a non-overlapping 32-sign window of the same solved message unchanged. Look for four consecutive, mutually distinct short signs. In either direction call these H N A M, referring to roles and not the literal signs. Require N to be absent from the long text and H A M to occur there consecutively in the same direction. A swap of H and N creates the repeated trigram in the short window. This is a false repair. Repeat the experiment with the actual short reading N H A M. In that case the repeated trigram is authentic. In both cases compare the weight of the repeated version to the version without the repeat.
+
+The eligibility census finds 1,017 false and 6,148 authentic pairs, with strong overlap. No false case duplicates the four local frequencies exactly. For each distinct short start, offset and direction, order eligible long starts by proximity of the number of shared signs to five, then of the number of distinct long signs to 29, then of the leftmost occurrence of the repeated trigram to position 8, then by smaller start. Use the first one. Choose without looking at the language scores. Report both start-specific results and results averaging log ratios within each distinct source location and orientation, so a four-sign event inside ten short windows gets the same weight as a single one. Use 24 groups of 16,384 particles and the other solved cipher's inventory. Report numerical error and whether the chosen inventory has room for the original message. Keep unsupported examples in the main analysis.
+
+## Holding the five columns fixed
+
+Permute the free signs in `AE·z······[AM` in all 420 ways, without conditioning on an order prediction. Call the version ending in `[AM` the repeat. Compare it with the version exchanging positions 10 and 11, the nonrepeat. Thus every pair has the five column matches in its repeat version and shares `AM` and the gap of two from E to the crosshair in both versions. The target is one of these comparisons. The words 'repeat' and 'nonrepeat' refer only to the final triplet.
+
+Use the same two inventories as in the direct test, with 16 groups of 8,192 particles to start. Compare joint scores and the change from scoring X alone. Summarize the whole group, then the cases moving N, then the ones moving N with all three circled marks at 5, 7 and 9. Also report the subset preserving both order predictions in the repeated version. Check against [direct estimates](neighbor-plan.md) at the observed input. There is no known answer within this group and its definition uses the observation. Counts in it describe specificity, without supplying a probability that an exchange occurred.
+
+Use both corpora and both spans throughout. Check the known-control truth orientation by direct reconstruction, retain raw trajectories of the block averages, and validate the repeat window even when it runs backwards.
