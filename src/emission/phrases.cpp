@@ -7,11 +7,12 @@
 #include <sstream>
 
 namespace emission::phrases {
-std::string solve(Group const& group,Bounds const& a,Bounds const& b,unsigned k) {
+std::string solve(Group const& group,Bounds const& a,Bounds const& b,unsigned k,bool literal) {
     std::ostringstream res;
     res<<std::setprecision(13);
     std::vector<std::pair<Score,size_t>> priority;
     for (bool normalize:{false,true}) {
+        if (normalize && literal) break;
         Best best(k);
         priority.clear();
         auto len=(normalize?group.cases[0].canonical:group.cases[0].longText).size();
@@ -38,7 +39,7 @@ std::string solve(Group const& group,Bounds const& a,Bounds const& b,unsigned k)
     return res.str();
 }
 
-void main_run(char** v) {
+void main_run(char** v,bool literal) {
     auto all=groups(v[2]);
     auto span=std::stoi(v[4]);
     bool after=Text(v[5])=="after";
@@ -55,9 +56,9 @@ void main_run(char** v) {
     unsigned done=0;
     #pragma omp parallel for schedule(dynamic,1)
     for (unsigned i=0;i<all.size();++i) {
-        answer[i]=solve(all[i],*a,b?*b:*a,k);
+        answer[i]=solve(all[i],*a,b?*b:*a,k,literal);
         #pragma omp critical
-        if (++done%100==0) std::cerr<<done<<" / "<<all.size()<<'\n';
+        if (++done%100==0 || all.size()<100) std::cerr<<all[i].id<<' '<<done<<" / "<<all.size()<<'\n';
     }
     std::cout<<"id\tspelling\trank\tx\ty\tscored\tx_log\ty_log\tscored_log\tjoint\tnodes\tleaves\n";
     for (auto const& s:answer) std::cout<<s;
@@ -65,6 +66,7 @@ void main_run(char** v) {
 }
 
 int main(int argc,char** argv) {
-    if (argc!=7) throw std::invalid_argument("Expected inputs cases corpus span condition keep");
-    emission::phrases::main_run(argv);
+    if (argc!=7 && (argc!=8 || std::string_view(argv[7])!="literal"))
+        throw std::invalid_argument("Expected inputs cases corpus span condition keep [literal]");
+    emission::phrases::main_run(argv,argc==8);
 }
