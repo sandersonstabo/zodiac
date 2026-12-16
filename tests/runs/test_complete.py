@@ -5,6 +5,7 @@ from itertools import product
 from pathlib import Path
 
 from complete import Frame, draws
+from unlink import Trial, literal, pairs, subsets
 
 from units import changes, locations
 
@@ -85,6 +86,38 @@ class Counts(unittest.TestCase):
                     full = {s: guess[alias] for s, alias in f.names.items()}
                     successes += f.layout.verify(full, *f.profiles)
                 self.assertEqual(total, successes, (pad, length, pair))
+
+    def test_partial_equalities_against_direct_rotation(self):
+        rng = random.Random(778664)
+        for pad, required in product((0, 1), (None, *subsets)):
+            f = Frame.load(Path("data"), pad, 0, required or "", paired=required is not None)
+            source = next(f.branches({}))
+            for pair in ("C9", "CO", "AC", "9O", "LA", "WP", "J[", rng.sample(f.blocks, 2)):
+                key = source.realize()
+                missing = tuple(dict.fromkeys(f.names[s] for s in pair))
+                fixed = {s: a for s, a in key.items() if s not in missing}
+                total, example = f.summary(fixed)
+                direct = 0
+                for letters in product(f.common, repeat=len(missing)):
+                    givens = fixed | dict(zip(missing, letters, strict=True))
+                    full = {s: givens[alias] for s, alias in f.names.items()}
+                    direct += f.layout.verify(full, *f.profiles)
+                self.assertEqual(total, direct, (pad, required, pair))
+                self.assertGreater(total, 0)
+                x, y = f.read(example)
+                if required is not None:
+                    for s, t in pairs.items():
+                        if s in required:
+                            self.assertEqual(y[f.layout.y.index(s)], x[f.layout.x.index(t)])
+                source = example
+
+    def test_known_text_with_each_subset(self):
+        for pad, x in product((0, 1), literal):
+            t = Trial.load(Path("data"), pad, x)
+            for required in subsets:
+                f = Frame.load(Path("data"), pad, 0, required)
+                key = {f.names[c]: v for c, v in t.known().items()}
+                self.assertEqual(f.summary(key)[0], t.completions(required), (pad, x, required))
 
     def test_sum_of_placements(self):
         for length in (5, 6):
