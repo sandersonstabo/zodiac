@@ -669,6 +669,11 @@ example : Zodiac.Whole.TotalSources := Zodiac.Whole.totalSources
 example : Zodiac.Whole.TotalReadings := Zodiac.Whole.totalReadings
 example : Zodiac.Whole.Initial := Zodiac.Whole.initial
 
+example : Zodiac.Connected.Obstruction := Zodiac.Connected.obstruction
+example : Zodiac.Connected.NoRotation := Zodiac.Connected.noRotation
+example : Zodiac.Connected.Sharp := Zodiac.Connected.sharp
+example : Zodiac.Connected.Census := Zodiac.Connected.census
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
