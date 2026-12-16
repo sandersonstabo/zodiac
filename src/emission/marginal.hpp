@@ -102,8 +102,9 @@ struct WheelTable {
     std::array<std::array<RowProfile,64>,width> table{};
     Counts sizes;
     unsigned base,count;
-    WheelTable(Factorization const& f,Counts capacity,double e)
+    WheelTable(Factorization const& f,Counts capacity,double e,double single=0)
         :sizes(capacity),base(f.base),count(f.core.size()) {
+        if (!(single>=0 && single<=1)) throw std::invalid_argument("Invalid probability of using one sign");
         for (unsigned m=1;m<=limit;++m) if (std::find(sizes.begin(),sizes.end(),m)!=sizes.end()) {
             for (unsigned mask=0;mask<256;++mask) {
                 if (unsigned(std::popcount(mask))>m) continue;
@@ -111,7 +112,9 @@ struct WheelTable {
                 for (char mark:f.signs) if (mask&(1u<<f.alphabet.find(mark))) path+=mark;
                 History h;
                 h.add(path);
-                table[m][mask%unsigned(1<<count)].probability[mask>>count]=Profile(m,h).likelihood(e);
+                double p=Profile(m,h).likelihood(e);
+                double restricted=mask==0 || std::has_single_bit(mask);
+                table[m][mask%unsigned(1<<count)].probability[mask>>count]=(1-single)*p+single*restricted;
             }
             for (auto& item:table[m]) if (item.probability[0]>0)
                 for (unsigned j=1;j<8;++j) item.probability[j]/=item.probability[0];
@@ -233,11 +236,9 @@ struct Marginal {
     }
 };
 
-inline std::vector<Marginal> sum(Factorization const& f,std::vector<Spec> const& settings) {
-    std::vector<WheelTable> wheels;
-    for (auto const& spec:settings) wheels.emplace_back(f,spec.capacity,spec.error);
+inline std::vector<Marginal> marginalize(Factorization const& f,std::vector<WheelTable> const& wheels) {
     size_t parts=f.base*f.base,inner=linkage::cells(f.base,f.core.size()-2);
-    std::vector<std::vector<Marginal>> chunks(parts,std::vector<Marginal>(settings.size()));
+    std::vector<std::vector<Marginal>> chunks(parts,std::vector<Marginal>(wheels.size()));
     #pragma omp parallel for schedule(dynamic,1)
     for (size_t i=0;i<parts;++i) {
         for (size_t j=0;j<inner;++j) {
@@ -247,8 +248,14 @@ inline std::vector<Marginal> sum(Factorization const& f,std::vector<Spec> const&
             for (size_t t=0;t<wheels.size();++t) chunks[i][t].add(f,wheels[t],key,used,prior);
         }
     }
-    std::vector<Marginal> answer(settings.size());
+    std::vector<Marginal> answer(wheels.size());
     for (auto const& row:chunks) for (size_t j=0;j<row.size();++j) answer[j].join(row[j]);
     return answer;
+}
+
+inline std::vector<Marginal> sum(Factorization const& f,std::vector<Spec> const& settings) {
+    std::vector<WheelTable> wheels;
+    for (auto const& spec:settings) wheels.emplace_back(f,spec.capacity,spec.error);
+    return marginalize(f,wheels);
 }
 }
