@@ -49,3 +49,5 @@ Z340   DREA_A_O__EDO
 ```
 
 Both keys leave four positions open but only two distinct signs unknown. Under a fixed symbol-to-letter substitution, positions 5, 7 and 9 must agree. That leaves at most 26² = 676 completions per inherited key. For example, extending the Z340 prefix into DREAM A TORPEDO would require M, T and R for the very same sign. [Prior work](https://github.com/winchxyz/zodiac-z13-z32/blob/main/REPORT.md) discusses this ambiguity. Splitting the sign into three would need independent evidence. Neither partial reading establishes a name or an identity.
+
+The [interval counts](intervals.md) test repetition spacing against both solved orders. The [five-position analysis](shared-positions.md) measures what the location of the shared signs forces and how the result changes with the choice of thresholds.

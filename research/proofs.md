@@ -131,6 +131,12 @@ The [completion study](completion.md) proves the exact number of complete upperc
 - [Number words](numbers.md) gives the unique one-change pair under those assumptions and proves there are still 185,220 texts. [The reverse test](precedence.md) proves that even compound number words require a third discrepancy somewhere if both numbers precede their units. Its [census](../src/Zodiac/Precedence/Totals.lean) verifies the two single-token placement counts.
 - [The language test](surroundings.md) uses a [substitution count](../src/Zodiac/Substitution/Statements.lean) equivalent to literal enumeration and a [calibration identity](../src/Zodiac/Planting/Statements.lean) for balanced sets of bijections. Those results do not certify that the writer sampled from the models.
 
+## Repeated pairs and shared positions
+
+The [interval study](intervals.md) compares both ciphers with other arrangements of the same multiplicities. The raw-file checks and counts are formalized in [Transcription](../src/Zodiac/Intervals/Transcription.lean), [Long](../src/Zodiac/Intervals/Long.lean) and [Short](../src/Zodiac/Intervals/Short.lean). A span sum of 63 in Z32 alone forces intersection. Lean verifies 3,276 short layouts and 119,604 long layouts under the broad spacing criteria.
+
+For fixed Z32 pairs the [five-position study](shared-positions.md) finds 25 of 65,780 possible shared sets under two observed inequalities. The [fixed count](../src/Zodiac/Intervals/Fixed.lean), [gap criterion](../src/Zodiac/Intervals/Hiding.lean) and [unrestricted count](../src/Zodiac/Intervals/Starts.lean) have separate proofs. In the 455-case capital-letter comparison the [rank proof](../src/Zodiac/Intervals/Ranks.lean) shows that three sets pass the printed cutoffs and nine do at least as well when each can choose its cutoffs. This distinction does not depend on the C++ simulations.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
