@@ -531,6 +531,10 @@ example : Zodiac.Window.Counts := Zodiac.Window.counts
 
 example : Zodiac.Window.PairTotals := Zodiac.Window.pairTotals
 
+example : Zodiac.Inverse.GapTheorem := Zodiac.Inverse.gapTheorem
+example : Zodiac.Inverse.Decode := Zodiac.Inverse.decode
+example : Zodiac.Inverse.Recovery := Zodiac.Inverse.recovery
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
