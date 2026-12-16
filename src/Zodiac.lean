@@ -143,3 +143,5 @@ import Zodiac.Distance.Closest
 import Zodiac.Anchors.Attain
 
 import Zodiac.Anchors.Family
+
+import Zodiac.Anchors.Ordinary
