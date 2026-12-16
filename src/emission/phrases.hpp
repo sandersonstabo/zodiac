@@ -72,6 +72,19 @@ struct Instance {
     std::uint64_t count;
 };
 
+struct Replacement {
+    unsigned site=maxLength;
+    char letter{};
+
+    char original(Instance const& q) const {
+        return site<q.shortText.size()?q.shortText[site]:q.longText.at(site-q.shortText.size());
+    }
+
+    bool possible(Instance const& q) const {
+        return site==maxLength || original(q)!=letter;
+    }
+};
+
 struct Pair {
     Score total,xscore,yscore;
     Text x,y,canonical;
@@ -135,7 +148,8 @@ struct Search {
     Bounds const& first;
     Bounds const& second;
     Best& best;
-    View y;
+    Text x,y;
+    unsigned forbidden=maxVariables,excluded=maxVariables;
     unsigned n,alphabet;
     std::array<unsigned,maxVariables> stock{},result{},order{};
     std::array<Variable,maxVariables> variables;
@@ -144,8 +158,8 @@ struct Search {
     Mask held{};
     Score upper{};
 
-    Search(Instance const& input,Bounds const& a,Bounds const& b,bool normalize,Best& destination)
-        :q(input),first(a),second(b),best(destination),y(normalize?q.canonical:q.longText),
+    Search(Instance const& input,Bounds const& a,Bounds const& b,bool normalize,Best& destination,Replacement change={})
+        :q(input),first(a),second(b),best(destination),x(q.shortText),y(normalize?q.canonical:q.longText),
          n(q.costs=="-"?0:q.costs.size()),alphabet(a.alphabet) {
         if (q.shortText.size()+y.size()>maxLength || first.alphabet!=second.alphabet ||
             q.stock.size()!=alphabet || n>maxVariables || y.empty() || q.longText.empty())
@@ -160,13 +174,30 @@ struct Search {
             if (!d || d>2) throw std::invalid_argument("Invalid demand");
             variables[j].cost=d;
         }
-        append(first,q.shortText,y.size(),true);
-        append(second,y,q.longText.size(),false);
+        for (char c:x) {
+            unsigned v=c-'a',l=c-'A';
+            if (v<n) variables[v].inX=true;
+            else if (l<alphabet) held|=1u<<l;
+            else throw std::invalid_argument("Invalid short sign");
+        }
+        if (change.site!=maxLength) {
+            if (normalize || !change.possible(q) || unsigned(change.letter-'A')>=alphabet)
+                throw std::invalid_argument("Replacement mismatch");
+            unsigned v=change.original(q)-'a';
+            if (v<n) {
+                forbidden=v;
+                excluded=change.letter-'A';
+            }
+            if (change.site<x.size()) x[change.site]=change.letter;
+            else y[change.site-x.size()]=change.letter;
+        }
+        append(first,x,y.size());
+        append(second,y,q.longText.size());
         for (unsigned j=0;j<n;++j)
-            if (!variables[j].count) throw std::invalid_argument("Unused variable");
+            if (j!=forbidden && !variables[j].count) throw std::invalid_argument("Unused variable");
     }
 
-    void append(Bounds const& model,View text,unsigned weight,bool shortSide) {
+    void append(Bounds const& model,View text,unsigned weight) {
         for (unsigned i=0;i<text.size();++i) {
             unsigned k=std::min(i+1,model.span);
             auto& f=factors[count];
@@ -178,7 +209,6 @@ struct Search {
                 unsigned v=c-'a';
                 if (v<n) {
                     auto& variable=variables[v];
-                    if (shortSide) variable.inX=true;
                     if (f.variables&(1u<<v)) variable.impacts[variable.count-1].multiplier+=stride;
                     else variable.impacts[variable.count++]={count,stride};
                     f.variables|=1u<<v;
@@ -186,7 +216,6 @@ struct Search {
                 } else {
                     unsigned l=c-'A';
                     if (l>=alphabet) throw std::invalid_argument("Invalid symbol");
-                    if (shortSide) held|=1u<<l;
                     f.index+=l*stride;
                 }
                 stride*=alphabet+1;
@@ -224,11 +253,11 @@ struct Search {
 
     void save(Score score) {
         ++best.leaves;
-        auto x=complete(q.shortText),actual=complete(q.longText),canonical=complete(y);
-        auto sx=first.score(x),sy=second.score(canonical);
+        auto literal=complete(q.shortText),actual=complete(q.longText),canonical=complete(y);
+        auto sx=first.score(complete(x)),sy=second.score(canonical);
         if (Score(y.size())*sx+Score(q.longText.size())*sy!=score)
             throw std::logic_error("Factor mismatch");
-        best.offer({score,sx,sy,std::move(x),std::move(actual),std::move(canonical)});
+        best.offer({score,sx,sy,std::move(literal),std::move(actual),std::move(canonical)});
     }
 
     void visit(unsigned depth,Score ceiling,Mask used) {
@@ -243,7 +272,7 @@ struct Search {
         unsigned size=0;
         auto cutoff=best.threshold();
         for (unsigned c=0;c<alphabet;++c) {
-            if (stock[c]<local.cost || (local.inX && (used&(1u<<c)))) continue;
+            if ((v==forbidden && c==excluded) || stock[c]<local.cost || (local.inX && (used&(1u<<c)))) continue;
             auto value=ceiling;
             unsigned shift=alphabet-c;
             for (unsigned k=0;k<local.count;++k) {
