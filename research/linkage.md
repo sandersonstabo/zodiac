@@ -54,6 +54,22 @@ At span 2 the observed rank is 79. The [154 control rows](results/linkage/calibr
 
 Where the search stopped upon finding 79 rivals, rank_low is a lower bound. For a rank of 79 or better the program examines every triple. The least relative separation from a rival was greater than 0.000014. The [calibration plan](calibration-plan.md) explains the primary threshold at span 3.
 
+For span 3, all [154 new control rows](results/linkage/calibration-brown-3.tsv) finished all 455 sets of six orders. This exceeds the planned minimum. The smallest reported relative gap to a rival was 6.19 × 10⁻⁸. The largest discrepancy in the normalization was about 10⁻¹³. The column named rank_low now gives the full inclusive rank in every row. The actual ciphers' rank of 41 is the descriptive cutoff chosen before looking at the controls.
+
+| Primary Brown span 3 statistic | Shared key | Independent keys |
+|---|---:|---:|
+| Top 10 | 1/77 | 2/77 |
+| At least as high as the printed links | 4/77 | 3/77 |
+| Top tenth | 18/77 | 6/77 |
+| Mean rank, fixed pilot estimate | 1,008.7 | 1,439.5 |
+| Mean rank, complete search | 1,000.7 | 1,438.8 |
+| Median rank, complete search | 944 | 1,472 |
+| First of the six orders of the original set | 22/77 | 9/77 |
+
+The linked rank beats its paired independent rank 47 times out of 77. The method detects some genuine sharing over the full distribution. Near the actual rank, both groups have very few examples and differ by one. The observed rank alone offers little evidence for treating the short and long keys as identical. These are descriptive comparisons. The overlapping windows, selection of the observed threshold and artificial encodings preclude reading these fractions as a probability of sharing.
+
+Under the additional requirement of at least four different letters, the printed links have rank 14. Five linked and one independent examples reach it. Four of the five linked examples are the same four passages that meet the primary threshold. Full mean ranks are 1,016.3 and 1,390.6. This restriction was proposed after seeing how a repeated X distorted the score, so the small tail count needs independent confirmation.
+
 The [longer-context sampling test](sampling.md) did not produce reliable rankings. Both samplers missed the known rank even at span 3.
 
 ## Reproduce the direct calculations
