@@ -50,17 +50,18 @@ void emit(unsigned job,Trial const& trial,Settings const& settings,std::vector<E
 }
 
 int main(int argc,char** argv) {
-    if (argc!=7 && argc!=8)
-        throw std::invalid_argument("Expected corpus span particles groups seed sample [start]");
+    if (argc<7 || argc>9)
+        throw std::invalid_argument("Expected corpus span particles groups seed sample [start [end]]");
     auto model=linkage::model("build/inputs",argv[1],std::stoi(argv[2]));
-    unsigned n=std::stoul(argv[3]),groups=std::stoul(argv[4]),start=argc==8?std::stoul(argv[7]):0;
+    unsigned n=std::stoul(argv[3]),groups=std::stoul(argv[4]),start=argc>=8?std::stoul(argv[7]):0;
     Text kind=argv[6];
     if (kind!="target" && kind!="known") throw std::invalid_argument("Unrecognized sample");
     auto work=listTrials(kind,std::stoull(argv[5]));
-    if (!n || groups<2 || groups%2 || start>=work.size())
+    unsigned limit=argc==9?std::stoul(argv[8]):work.size();
+    if (!n || groups<2 || groups%2 || start>=limit || limit>work.size())
         throw std::invalid_argument("Invalid run size");
     std::array<Settings,2> settings{Settings("z408"),Settings("z340")};
-    if (!start) {
+    if (!start || argc==9) {
         std::cout<<"job\tcode\tstart\tpartner\tx\ty\tcandidates\tnx\tny\tlinks\tinventory\tsupported"
                     "\tleft\tright\tseed\tblock\tlog";
         for (auto label:labels) std::cout<<'\t'<<label;
@@ -71,7 +72,7 @@ int main(int argc,char** argv) {
     {
         Population<State> particles(n);
         #pragma omp for ordered schedule(dynamic,1)
-        for (unsigned i=start;i<work.size();++i) {
+        for (unsigned i=start;i<limit;++i) {
             auto const& job=work[i];
             auto const& setting=settings[job.setting];
             auto data=job.site.pair.reading();
