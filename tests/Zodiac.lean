@@ -392,6 +392,12 @@ example : Zodiac.Emission.Phases := Zodiac.Emission.phases
 example : Zodiac.Emission.WheelCount := Zodiac.Emission.wheelCount
 example : Zodiac.Emission.Combined := Zodiac.Emission.combined
 
+example : Zodiac.Marginal.Spacing := Zodiac.Marginal.spacing
+example : Zodiac.Marginal.Coverage := Zodiac.Marginal.coverage
+example : Zodiac.Marginal.Triple := Zodiac.Marginal.triple
+example : Zodiac.Marginal.Exclusion := Zodiac.Marginal.exclusion
+example : Zodiac.Marginal.Entire := Zodiac.Marginal.entire
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
