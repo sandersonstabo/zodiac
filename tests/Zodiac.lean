@@ -303,6 +303,10 @@ example : Zodiac.Only.Retain := Zodiac.Only.retained
 example : Zodiac.Only.Tight := Zodiac.Only.tight
 example : Zodiac.Only.Letters := Zodiac.Only.letters
 
+example : Zodiac.Free.ExactRule := Zodiac.Free.rule
+example : Zodiac.Free.Individual := Zodiac.Free.individual
+example : Zodiac.Free.Total := Zodiac.Free.total
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
