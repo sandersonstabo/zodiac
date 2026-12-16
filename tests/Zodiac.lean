@@ -291,6 +291,10 @@ example : Zodiac.Turns.Spots := Zodiac.Turns.spots
 example : Zodiac.Turns.Three := Zodiac.Turns.threeSkips
 example : Zodiac.Turns.Sizes := Zodiac.Turns.sizes
 
+example : Zodiac.Phrasing.Split := Zodiac.Phrasing.split
+example : Zodiac.Phrasing.NoInteraction := Zodiac.Phrasing.noInteraction
+example : Zodiac.Phrasing.Marginals := Zodiac.Phrasing.marginals
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
