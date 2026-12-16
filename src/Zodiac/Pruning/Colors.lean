@@ -11,13 +11,11 @@ def style (c : Char) : Fin 4 :=
 def fresh (w : Schedule) (s : Word) (g : Fin 4 → Char) :=
   Function.Injective g ∧ ∀ j, g j ∈ alphabet ∧ ∀ c ∈ s, w.key c ≠ g j
 
-theorem choose {w : Schedule} {s : Word} (hs : Assigned w s) (len : w.deck.length ≤ 22) :
-    ∃ g, fresh w s g := by
-  let ban := w.deck.map w.key
+theorem chooseAvoiding {w : Schedule} {s ban : Word} (len : ban.length ≤ 22)
+    (cover : ∀ c ∈ s, w.key c ∈ ban) : ∃ g, fresh w s g := by
   let spare := (Multiplicity.unused ban).take 4
   have four : spare.length = 4 := by
     have enough := Multiplicity.left ban
-    have eq : ban.length = w.deck.length := List.length_map _
     rw [List.length_take]
     omega
   let g : Fin 4 → Char := fun i => spare[i.val]'(by omega)
@@ -29,7 +27,12 @@ theorem choose {w : Schedule} {s : Word} (hs : Assigned w s) (len : w.deck.lengt
   intro j
   have here : g j ∈ spare := List.getElem_mem _
   obtain ⟨upper,gone⟩ := Multiplicity.outside here
-  exact ⟨upper,fun c hc e => gone (List.mem_map.mpr ⟨c,hs.2.2.2.2.1 hc,e⟩)⟩
+  exact ⟨upper,fun c hc e => gone (e ▸ cover c hc)⟩
+
+theorem choose {w : Schedule} {s : Word} (hs : Assigned w s) (len : w.deck.length ≤ 22) :
+    ∃ g, fresh w s g :=
+  chooseAvoiding (ban:=w.deck.map w.key) (by simpa using len)
+    (fun c hc => List.mem_map.mpr ⟨c,hs.2.2.2.2.1 hc,rfl⟩)
 
 def whole := z32.eraseDups
 

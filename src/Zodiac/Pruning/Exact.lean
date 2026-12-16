@@ -26,9 +26,9 @@ theorem oldRing {w : Schedule} {s : Word} (g : Fin 4 → Char) {a : Char}
   simp only [expand,retain,List.filter_append,old,added,List.append_nil]
   rfl
 
-theorem completion : Completion := by
-  intro w s hs len
-  obtain ⟨g,ok⟩ := choose hs len
+theorem completeFresh {w : Schedule} {s : Word} (hs : Assigned w s)
+    (yes : ∃ g, fresh w s g) : Completes w s := by
+  obtain ⟨g,ok⟩ := yes
   refine ⟨expand w s g,covered hs ok,agreed w s g,?_⟩
   intro f law a t ht
   by_cases hit : ∃ j, g j = a
@@ -37,6 +37,8 @@ theorem completion : Completion := by
   have off (j) : g j ≠ a := fun bad => hit ⟨j,bad⟩
   rw [cost,oldRing g hs off,oldLetters _ _ _ off]
   rfl
+
+theorem completion : Completion := fun _ _ hs len => completeFresh hs (choose hs len)
 
 theorem commute (k : Key Char) (a : Char) (s t : Word) :
     project k a (retain s t) = (project k a t).filter s.contains := by
