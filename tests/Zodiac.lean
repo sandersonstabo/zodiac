@@ -698,6 +698,11 @@ example : Zodiac.Diagnosis.Attained := Zodiac.Diagnosis.attained
 example : Zodiac.Diagnosis.Exact := Zodiac.Diagnosis.classification
 example : Zodiac.Diagnosis.FalsePositive := Zodiac.Diagnosis.falsePositive
 
+example : Zodiac.Twins.Characterization := Zodiac.Twins.characterization
+example : Zodiac.Twins.Invariance := Zodiac.Twins.invariance
+example : Zodiac.Twins.UniquePair := Zodiac.Twins.uniquePair
+example : Zodiac.Twins.Endpoints := Zodiac.Twins.endpoints
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
