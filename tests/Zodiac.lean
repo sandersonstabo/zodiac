@@ -612,6 +612,10 @@ example : Zodiac.Forward.Classification := Zodiac.Forward.classification
 example : Zodiac.Forward.Tight := Zodiac.Forward.tight
 example : Zodiac.Forward.Count := Zodiac.Forward.count
 
+example : Zodiac.Conjunction.Criterion := Zodiac.Conjunction.criterion
+example : Zodiac.Conjunction.Totals := Zodiac.Conjunction.totals
+example : Zodiac.Conjunction.Separation := Zodiac.Conjunction.separation
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

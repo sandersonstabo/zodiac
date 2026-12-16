@@ -318,3 +318,5 @@ import Zodiac.Exchanges.Classification
 import Zodiac.Grammar.Classification
 
 import Zodiac.Forward.Classification
+
+import Zodiac.Conjunction.Totals
