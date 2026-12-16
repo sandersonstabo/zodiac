@@ -18,10 +18,9 @@ theorem forces (h : fits pad extend form ws x y) :
     form = none ∧ (x = Attestation.first ∨ x = Attestation.second) :=
   (Attestation.readings _ _ _ h.1 x).mp ⟨ws,h.2.1⟩
 
-theorem count (h : simultaneous pad extend x y) (a : atPos y 0 = 'O')
+theorem count (h : cycles (small pad) y) (a : atPos y 0 = 'O')
     (p : Terms.position y (target none) 8) : (beginning y).count 'O' = 3 := by
-  obtain ⟨_,g,_⟩ := (Inverse.decode ..).mp h
-  have z := g.2.2.2.2.2.2.1 (0,25) (by decide +kernel)
+  have z := h (0,25) (by decide +kernel)
   change (y.take 0).count (atPos y 0) + small pad (atPos y 0) = (y.take (8+17)).count (atPos y 0) at z
   have len : (y.drop 8).take 17 = target none := p.2
   have four : small pad 'O' = 4 := by cases pad <;> decide +kernel
@@ -51,7 +50,7 @@ theorem shapes : Shapes := by
   have c : atPos (z32.map k) 0 = 'O' := calc
     _ = atPos x 0 := (Inverse.starts hw).1.trans (congrArg (fun r => atPos r 0) hw.2.2.2)
     _ = 'O' := by rcases f with rfl|rfl <;> rfl
-  refine ⟨count ⟨k,hw,rfl,hk⟩ c p,c,w,?_,rfl,?_⟩
+  refine ⟨count ((fitsBoth hw.2.1 pad).mp hk).1 c p,c,w,?_,rfl,?_⟩
   · have t : atPos (z32.map k) 7 = atPos x 9 := congrArg (fun r => atPos r 9) hw.2.2.2
     rw [t]
     rcases f with rfl|rfl <;> decide +kernel

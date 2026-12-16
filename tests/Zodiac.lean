@@ -635,6 +635,9 @@ example : Zodiac.Unlink.Classification := Zodiac.Unlink.classification
 example : Zodiac.Unlink.Only := Zodiac.Unlink.only
 example : Zodiac.Unlink.Error := Zodiac.Unlink.error
 
+example : Zodiac.Unlink.Forced := Zodiac.Unlink.forced
+example : Zodiac.Unlink.Incompatible := Zodiac.Unlink.incompatible
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
