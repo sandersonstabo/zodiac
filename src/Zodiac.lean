@@ -316,3 +316,5 @@ import Zodiac.Alternatives.Minimum
 import Zodiac.Exchanges.Classification
 
 import Zodiac.Grammar.Classification
+
+import Zodiac.Forward.Classification

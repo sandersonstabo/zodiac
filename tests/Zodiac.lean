@@ -608,6 +608,10 @@ example : Zodiac.Grammar.Classification := Zodiac.Grammar.classification
 example : Zodiac.Grammar.Conjunction := Zodiac.Grammar.conjunction
 example : Zodiac.Grammar.Sizes := Zodiac.Grammar.sizes
 
+example : Zodiac.Forward.Classification := Zodiac.Forward.classification
+example : Zodiac.Forward.Tight := Zodiac.Forward.tight
+example : Zodiac.Forward.Count := Zodiac.Forward.count
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
