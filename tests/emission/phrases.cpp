@@ -1,4 +1,4 @@
-#include "../../src/emission/phrases.hpp"
+#include "../../src/emission/breaks.hpp"
 
 #include <cassert>
 #include <random>
@@ -72,8 +72,57 @@ void check(std::mt19937& rng,int span,bool tied,bool norm,unsigned n) {
     assert(expected.top==actual.top);
 }
 
+Score finish(linkage::Model const& model,View word) {
+    size_t len=std::min<size_t>(word.size(),model.degree);
+    unsigned code=0;
+    for (char c:word.substr(word.size()-len)) code=code*model.base+c-'A';
+    return value(model.probabilities[len][code]);
+}
+
+void segmented(std::mt19937& rng,int span) {
+    auto a=make_table(rng,span,false),b=make_table(rng,span,false);
+    auto c=make_table(rng,2,false),d=make_table(rng,2,false);
+    Bounds reset(a),start(b),finishAll(c),finishShort(d);
+    Reading x(reset,start,&finishAll,&finishShort,1+4+32);
+    Reading y(reset,start,&finishAll,&finishShort,4+8+128);
+    for (unsigned n:{1,8,98}) {
+        Best actual(n),expected(n);
+        Instance q{"aEbac","bcBABDaAc","bcBABDaAc","111","32121",0};
+        Search(q,x,y,false,actual).run();
+        for (char i='A';i<'E';++i) for (char j='A';j<'E';++j) for (char k='A';k<'E';++k) {
+            if (i==j || i==k || j==k) continue;
+            Text t={i,'E',j,i,k},u={j,k,'B','A','B','D',i,'A',k};
+            auto sx=direct(b,t.substr(0,2))+finish(d,t.substr(0,2))
+                +direct(b,t.substr(2))+finish(c,t.substr(2));
+            auto sy=direct(a,u.substr(0,2))+finish(c,u.substr(0,2))
+                +direct(b,u.substr(2,1))+finish(d,u.substr(2,1))
+                +direct(b,u.substr(3,4))+finish(c,u.substr(3,4))+direct(b,u.substr(7));
+            expected.offer({9*(sx+sy),sx,sy,t,u,u});
+        }
+        assert(expected.top==actual.top);
+    }
+}
+
+void boundaryCounts() {
+    emission::TokenText sample("A B AB BC BA B");
+    emission::Starts starts;
+    starts.add(sample,sample.text);
+    Endings counts;
+    counts.add(sample);
+    assert(counts.observations.count("AB")==3);
+    assert(counts.last.count("AB")==3);
+    assert(counts.both.count("AB")==2);
+    auto single=(3.+8.*6/9)/(5.+8);
+    auto p=(3.+8*single)/11;
+    auto q=(2.+8*p)/10;
+    assert(std::abs(counts.probability(starts,2,1,false)-p)<1e-12);
+    assert(std::abs(counts.probability(starts,2,1,true)-q)<1e-12);
+}
+
 int main() {
     std::mt19937 rng(17837);
+    boundaryCounts();
+    for (int span=1;span<=5;++span) segmented(rng,span);
     for (int span=1;span<=5;++span)
         for (bool tied:{true,false}) for (bool norm:{true,false}) for (unsigned n:{1,8,80,20000})
             check(rng,span,tied,norm,n);

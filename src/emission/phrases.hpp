@@ -15,6 +15,7 @@ using Score = std::int64_t;
 using Mask = std::uint32_t;
 constexpr unsigned maxVariables=26;
 constexpr unsigned maxLength=64;
+constexpr unsigned maxFactors=2*maxLength;
 constexpr Score floorScore=std::numeric_limits<Score>::lowest()/2;
 constexpr double scale=1000000.;
 
@@ -63,6 +64,60 @@ struct Bounds {
             code=(code*(alphabet+1)+a)%window;
             total+=tables[std::min(j+1,span)][code];
         }
+        return total;
+    }
+};
+
+struct Reading {
+    Bounds const& chain;
+    Bounds const* start{};
+    Bounds const* stop{};
+    Bounds const* shortStop{};
+    unsigned alphabet;
+    std::uint64_t cuts{};
+
+    Reading(Bounds const& model):chain(model),alphabet(model.alphabet) {}
+
+    Reading(Bounds const& model,Bounds const& initial,Bounds const* end,Bounds const* brief,std::uint64_t mask)
+        :chain(model),start(&initial),stop(end),shortStop(brief),alphabet(model.alphabet),cuts(mask) {
+        if (start->alphabet!=alphabet || (stop && stop->alphabet!=alphabet) ||
+            (shortStop && shortStop->alphabet!=alphabet)) throw std::invalid_argument("Unequal alphabets");
+    }
+
+    template<typename F>
+    void each(View word,F emit) const {
+        if (cuts==0) {
+            emit(chain,word,false);
+            return;
+        }
+        if (word.size()>=64 || (word.size()<63 && cuts>>(word.size()+1)))
+            throw std::invalid_argument("Break beyond text");
+        unsigned left=0;
+        for (unsigned right=1;right<=word.size();++right) {
+            bool last=(cuts>>right)&1;
+            if (!last && right!=word.size()) continue;
+            bool first=(cuts>>left)&1;
+            View part=word.substr(left,right-left);
+            emit(first?*start:chain,part,false);
+            if (last && stop) {
+                bool whole=first && shortStop && part.size()<=shortStop->span;
+                emit(whole?*shortStop:*stop,part,true);
+            }
+            left=right;
+        }
+    }
+
+    Score score(View word) const {
+        Score total=0;
+        each(word,[&](Bounds const& model,View part,bool final) {
+            if (!final) total+=model.score(part);
+            else {
+                auto len=std::min<unsigned>(part.size(),model.span);
+                unsigned index=0;
+                for (char c:part.substr(part.size()-len)) index=index*(alphabet+1)+(c-'A');
+                total+=model.tables[len].at(index);
+            }
+        });
         return total;
     }
 };
@@ -135,7 +190,7 @@ struct Variable {
     unsigned cost{};
     bool inX{};
     unsigned count{};
-    std::array<Impact,maxLength> impacts;
+    std::array<Impact,maxFactors> impacts;
 };
 
 struct Option {
@@ -145,20 +200,19 @@ struct Option {
 
 struct Search {
     Instance const& q;
-    Bounds const& first;
-    Bounds const& second;
+    Reading first,second;
     Best& best;
     Text x,y;
     unsigned forbidden=maxVariables,excluded=maxVariables;
     unsigned n,alphabet;
     std::array<unsigned,maxVariables> stock{},result{},order{};
     std::array<Variable,maxVariables> variables;
-    std::array<Factor,maxLength> factors;
+    std::array<Factor,maxFactors> factors;
     unsigned count{};
     Mask held{};
     Score upper{};
 
-    Search(Instance const& input,Bounds const& a,Bounds const& b,bool normalize,Best& destination,Replacement change={})
+    Search(Instance const& input,Reading a,Reading b,bool normalize,Best& destination,Replacement change={})
         :q(input),first(a),second(b),best(destination),x(q.shortText),y(normalize?q.canonical:q.longText),
          n(q.costs=="-"?0:q.costs.size()),alphabet(a.alphabet) {
         if (q.shortText.size()+y.size()>maxLength || first.alphabet!=second.alphabet ||
@@ -197,8 +251,14 @@ struct Search {
             if (j!=forbidden && !variables[j].count) throw std::invalid_argument("Unused variable");
     }
 
-    void append(Bounds const& model,View text,unsigned weight) {
-        for (unsigned i=0;i<text.size();++i) {
+    void append(Reading const& reading,View text,unsigned weight) {
+        reading.each(text,[&](Bounds const& model,View part,bool final) {
+            appendPiece(model,part,weight,final);
+        });
+    }
+
+    void appendPiece(Bounds const& model,View text,unsigned weight,bool final) {
+        for (unsigned i=final?text.size()-1:0;i<text.size();++i) {
             unsigned k=std::min(i+1,model.span);
             auto& f=factors[count];
             f.multiplier=weight;

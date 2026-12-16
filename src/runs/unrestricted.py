@@ -23,9 +23,9 @@ def records(data, path, pad):
                 yield k, *values
 
 
-def analyze(data, path, runs):
+def analyze(data, path, runs, variants=models):
     specs = {k: v for p in (0, 1) for n in (5, 6) for k, v in units(data, path, p, n)}
-    for model in models:
+    for model in variants:
         for p in (0, 1):
             table = ranked(runs / f"unit-{p}-{model}.tsv")
             if set(table) != {(k, "literal") for k in specs if k[0] == str(p)}:

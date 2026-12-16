@@ -96,13 +96,21 @@ struct Training {
     language::Sources sources;
     Starts author,common;
 
-    Training(language::Path const& path,std::string const& reference):sources(path) {
+    Training(language::Path const& path,std::string const& reference)
+        :Training(path,reference,[](TokenText const&,bool){}) {}
+
+    template<typename F>
+    Training(language::Path const& path,std::string const& reference,F inspect):sources(path) {
+        auto learn=[&](TokenText const& doc,bool early,std::string const& text){
+            (early?author:common).add(doc,text);
+            inspect(doc,early);
+        };
         size_t id=0;
         if (reference=="books") {
             sources.train=language::general(path);
             std::ifstream in(path/"general-words.txt");
             std::string line;
-            while (std::getline(in,line)) common.add(TokenText(line),sources.train.at(id++));
+            while (std::getline(in,line)) learn(TokenText(line),false,sources.train.at(id++));
         } else if (reference=="brown") {
             std::ifstream all(path/"brown"/"cats.txt");
             std::string name,category;
@@ -110,14 +118,14 @@ struct Training {
             while (all>>name>>category) {
                 if (++i%5==0) continue;
                 std::ifstream doc(path/"brown"/name);
-                common.add(TokenText(doc,true),sources.train.at(id++));
+                learn(TokenText(doc,true),false,sources.train.at(id++));
             }
         } else throw std::invalid_argument("Unknown source");
         if (id!=sources.train.size()) throw std::runtime_error("Missing word boundaries");
         id=0;
         for (auto name:language::earlyFiles) {
             std::ifstream doc(path/"letters"/name);
-            author.add(TokenText(doc),sources.letters.at(id++));
+            learn(TokenText(doc),true,sources.letters.at(id++));
         }
     }
 
