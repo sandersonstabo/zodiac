@@ -9,9 +9,9 @@ from floating import Board, modes
 from grammar import expressions
 
 
-def terms():
+def terms(width=32):
     for a, d, link in product(expressions(0), expressions(1), ("AND", "PLUS")):
-        if 31 <= len(a.text + d.text + link) <= 33:
+        if abs(len(a.text + d.text + link) - width) <= 1:
             yield f"{a.phrase} {link} {d.phrase}"
             yield f"{d.phrase} {link} {a.phrase}"
 
@@ -20,10 +20,10 @@ def problems(s, pairs):
     return [(i, j) for i, j in pairs if s[i] != s[j]]
 
 
-def variants(text, pairs):
+def variants(text, pairs, width=32):
     sites = {i: j for a, b in pairs for i, j in ((a, b), (b, a))}
-    if len(text) == 31:
-        for i in range(32):
+    if len(text) == width - 1:
+        for i in range(width):
             base = text[:i] + "?" + text[i:]
             if any(i not in p for p in problems(base, pairs)):
                 continue
@@ -32,7 +32,7 @@ def variants(text, pairs):
                     continue
                 yield base.replace("?", c), "extra", i + 1
         return
-    if len(text) == 33:
+    if len(text) == width + 1:
         for i, c in enumerate(text):
             if i and text[i - 1] == c:
                 continue
@@ -40,8 +40,8 @@ def variants(text, pairs):
             if not problems(w, pairs):
                 yield w, "missing", i + 1
         return
-    if len(text) != 32:
-        raise ValueError("Expected 31 to 33 letters")
+    if len(text) != width:
+        raise ValueError(f"Expected at most one edit to reach {width} letters")
     bad = problems(text, pairs)
     if not bad:
         yield text, "exact", 0
@@ -54,7 +54,7 @@ def variants(text, pairs):
     if len(bad) == 1:
         for i in bad[0]:
             yield text[:i] + text[sites[i]] + text[i + 1 :], "changed", i + 1
-    for i in range(31):
+    for i in range(width - 1):
         if text[i] == text[i + 1]:
             continue
         w = text[:i] + text[i + 1] + text[i] + text[i + 2 :]
