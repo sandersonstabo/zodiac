@@ -521,3 +521,11 @@ if(BUILD_TESTING)
     target_compile_options(test_diagonal_census PRIVATE -UNDEBUG)
     add_test(NAME diagonal_census COMMAND test_diagonal_census WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
+
+add_executable(emission_calibration src/emission/calibration.cpp)
+
+if(BUILD_TESTING)
+    add_executable(test_wheel tests/emission/wheel.cpp)
+    target_compile_options(test_wheel PRIVATE -UNDEBUG)
+    add_test(NAME wheel COMMAND test_wheel WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+endif()
