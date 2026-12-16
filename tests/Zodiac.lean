@@ -561,6 +561,12 @@ example : Zodiac.Truncation.Millionth := Zodiac.Truncation.millionth
 example : Zodiac.Terms.Three := Zodiac.Terms.three
 example : Zodiac.Terms.ForcedLetters := Zodiac.Terms.forcedLetters
 
+example : Zodiac.Terms.OneLink := Zodiac.Terms.oneLink
+example : Zodiac.Terms.Fourth := Zodiac.Terms.fourth
+example : Zodiac.Terms.Singular := Zodiac.Terms.singular
+example : Zodiac.Terms.Excludes := Zodiac.Terms.excludes
+example : Zodiac.Terms.BothForms := Zodiac.Terms.bothForms
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
