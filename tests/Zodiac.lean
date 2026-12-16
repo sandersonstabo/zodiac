@@ -690,6 +690,13 @@ example : Zodiac.Copied.Attained := Zodiac.Copied.attained
 example : Zodiac.Copied.Classification := Zodiac.Copied.classification
 example : Zodiac.Copied.Counts := Zodiac.Copied.counts
 
+example : Zodiac.Diagnosis.Coverage := Zodiac.Diagnosis.coverage
+example : Zodiac.Diagnosis.Cut := Zodiac.Diagnosis.cut
+example : Zodiac.Diagnosis.Robust := Zodiac.Diagnosis.robust
+example : Zodiac.Diagnosis.Reject := Zodiac.Diagnosis.reject
+example : Zodiac.Diagnosis.Attained := Zodiac.Diagnosis.attained
+example : Zodiac.Diagnosis.Exact := Zodiac.Diagnosis.classification
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
