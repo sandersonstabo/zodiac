@@ -193,3 +193,5 @@ import Zodiac.Intervals.Transcription
 import Zodiac.Intervals.Ranks
 
 import Zodiac.Typos.Minimum
+
+import Zodiac.Prefix.Totals

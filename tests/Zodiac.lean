@@ -360,6 +360,11 @@ example : Zodiac.Typos.Readings := Zodiac.Typos.readings
 example : Zodiac.Typos.Escape := Zodiac.Typos.escape
 example : Zodiac.Typos.Price := Zodiac.Typos.price
 
+example : Zodiac.Prefix.Forced := Zodiac.Prefix.forced
+example : Zodiac.Prefix.Four := Zodiac.Prefix.four
+example : Zodiac.Prefix.Three := Zodiac.Prefix.three
+example : Zodiac.Prefix.Totals := Zodiac.Prefix.totals
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

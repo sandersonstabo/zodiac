@@ -16,9 +16,10 @@ theorem bounds (w : Schedule) :
   simp only [both,order,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil]
   omega
 
-theorem tight {w : Schedule} (h : Exact w 'I' 'Y' (24,15)) (l : both skips w ≤ 4) : Tight w.key := by
-  obtain ⟨_,n,_,_,_,_,q⟩ := limits _ _ _ _ h
-  have a := (q (by decide +kernel)).1
+theorem tight {w : Schedule} {y : Char} (h : Exact w 'I' y (24,15)) (l : both skips w ≤ 4)
+    (notO : y ≠ 'O') (notN : y ≠ 'N') : Tight w.key := by
+  have n := (limits _ _ _ _ h).2.1
+  have a : 2 ≤ skips w 'A' z13 := (group h).1
   have cap := bounds w
   obtain ⟨ak,ek,nk,zk,ok,tk,mk,hk⟩ := Turns.known h
   have letter : w.key 'T' = 'N' := h.2.2.2 ('T','N') (by decide +kernel)
@@ -33,7 +34,7 @@ theorem tight {w : Schedule} (h : Exact w 'I' 'Y' (24,15)) (l : both skips w ≤
       have small : skips w 'O' z13 = 0 := by omega
       have low := back (wheel w 'O') '0'
       have size := distinct (enter h.1 mem hit) (enter h.1 (by decide +kernel) ok) ne
-      simp [skips,project,printed,ak,ek,nk,zk,ok,tk,mk,hk,gaps] at small
+      simp [skips,project,printed,ak,ek,nk,zk,ok,tk,mk,hk,notO,gaps] at small
       omega
     intro hit
     have small : skips w 'N' z13 ≤ 2 := by omega
@@ -48,7 +49,7 @@ theorem tight {w : Schedule} (h : Exact w 'I' 'Y' (24,15)) (l : both skips w ≤
       · exact enter h.1 (by decide +kernel) mk
       exact enter h.1 (by decide +kernel) letter
     change 4 ≤ _ at size
-    simp [skips,project,printed,ak,ek,nk,zk,ok,tk,mk,hk,gaps] at small
+    simp [skips,project,printed,ak,ek,nk,zk,ok,tk,mk,hk,notN,gaps] at small
     omega
   · intro same
     have fail := repeatForces (a:='E') h.1 '6' 'O' (h.2.2.2 ('6','E') (by decide +kernel))

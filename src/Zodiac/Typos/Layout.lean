@@ -25,10 +25,9 @@ theorem parts {k : Key Char} {r : Nat} {s t : Letters} (h : spelled k r (s ++ t)
     rw [Nat.add_assoc,h _ _ real,List.getElem?_eq_getElem lt]
   next ge => exact (List.getElem?_eq_none (by omega)).symm
 
-theorem exactBlocks {w : Schedule} {a b : List String} {r i : Nat}
-    (c : CoversAll w) (n : near w.key) (h : complete w.key a b r i) :
-    Exact w 'I' 'Y' (r+(numeral a).length+1,i+(numeral b).length+1) := by
-  have ok := must n h
+theorem exactUnits {w : Schedule} {x y : Char} {a b : List String} {r i : Nat}
+    (c : CoversAll w) (ok : Matches w.key (Anchors.span x y)) (h : complete w.key a b r i) :
+    Exact w x y (r+(numeral a).length+1,i+(numeral b).length+1) := by
   obtain ⟨_,_,p,q,sep⟩ := h
   have lr := p.1
   have li := q.1
@@ -51,17 +50,15 @@ theorem avoidA {k : Key Char} {b : List String} {i : Nat}
   obtain ⟨x,hx,hit⟩ := List.mem_flatMap.mp (List.mem_iff_getElem?.mpr ⟨_,cell⟩)
   exact (words _ (v.2 x hx)).2.2.1 hit
 
-theorem layout {w : Schedule} {a b : List String} {r i : Nat}
-    (c : CoversAll w) (n : near w.key) (h : complete w.key a b r i) (l : both skips w ≤ 4) :
+theorem layout {w : Schedule} {y : Char} {a b : List String} {r i : Nat}
+    (h : complete w.key a b r i)
+    (p : Exact w 'I' y (r+(numeral a).length+1,i+(numeral b).length+1))
+    (late : later 'I' y (r+(numeral a).length+1,i+(numeral b).length+1)) :
     r = 20 ∧ (numeral a).length = 3 ∧ i+(numeral b).length = 14 ∧
-    (numeral b).length ≤ 5 ∧ Exact w 'I' 'Y' (24,15) := by
-  have p := exactBlocks c n h
+    (numeral b).length ≤ 5 ∧ Exact w 'I' y (24,15) := by
   have ak := (Turns.known p).1
-  rcases restricted ⟨w,p,l⟩ with early|late
-  · have y : 'Y' = 'I' := early.2.1
-    exact ((by decide +kernel : 'Y' ≠ 'I') y).elim
-  obtain ⟨x,_,_,_,y⟩ := late
-  simp only [List.mem_cons,List.not_mem_nil,or_false] at y
+  obtain ⟨x,_,_,_,choices⟩ := late
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at choices
   obtain ⟨va,vb,f,g,sep⟩ := h
   have al := lengths va
   have bl := lengths vb
