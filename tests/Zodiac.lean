@@ -260,6 +260,11 @@ example : Zodiac.Swap.Criterion := Zodiac.Swap.criterion
 example : Zodiac.Swap.Retained := Zodiac.Swap.retained
 example : Zodiac.Swap.Units := Zodiac.Swap.units
 
+example : Zodiac.Distance.Complete := Zodiac.Distance.complete
+example : Zodiac.Distance.Labelings := Zodiac.Distance.labelings
+example : Zodiac.Distance.Separate := Zodiac.Distance.separate
+example : Zodiac.Distance.Closest := Zodiac.Distance.closest
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

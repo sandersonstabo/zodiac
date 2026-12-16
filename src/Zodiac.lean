@@ -137,3 +137,5 @@ import Zodiac.Symmetry.Rigidity
 import Zodiac.Swap.Count
 
 import Zodiac.Swap.Units
+
+import Zodiac.Distance.Closest
