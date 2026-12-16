@@ -406,6 +406,11 @@ example : Zodiac.Marginal.Evidence := Zodiac.Marginal.evidence
 example : Zodiac.Marginal.BlockParameterization := Zodiac.Marginal.blockParameterization
 example : Zodiac.Marginal.CueEffect := Zodiac.Marginal.cueEffect
 
+example : Zodiac.Marginal.OnlyOne := Zodiac.Marginal.onlyOne
+example : Zodiac.Marginal.RejectAnchors := Zodiac.Marginal.rejectAnchors
+example : Zodiac.Marginal.RepairSites := Zodiac.Marginal.repairSites
+example : Zodiac.Marginal.CompleteRepair := Zodiac.Marginal.completeRepair
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
