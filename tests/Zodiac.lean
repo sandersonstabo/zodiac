@@ -398,6 +398,8 @@ example : Zodiac.Marginal.Triple := Zodiac.Marginal.triple
 example : Zodiac.Marginal.Exclusion := Zodiac.Marginal.exclusion
 example : Zodiac.Marginal.Entire := Zodiac.Marginal.entire
 
+example : Zodiac.Emission.Recomputation := Zodiac.Emission.recomputation
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
