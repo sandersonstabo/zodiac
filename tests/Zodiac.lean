@@ -685,6 +685,11 @@ example : Zodiac.Exempt.Additive := Zodiac.Exempt.additive
 example : Zodiac.Exempt.Lower := Zodiac.Exempt.lower
 example : Zodiac.Exempt.Census := Zodiac.Exempt.census
 
+example : Zodiac.Copied.Necessary := Zodiac.Copied.necessary
+example : Zodiac.Copied.Attained := Zodiac.Copied.attained
+example : Zodiac.Copied.Classification := Zodiac.Copied.classification
+example : Zodiac.Copied.Counts := Zodiac.Copied.counts
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
