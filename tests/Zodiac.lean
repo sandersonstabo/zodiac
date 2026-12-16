@@ -590,6 +590,13 @@ example : Zodiac.Census.SubstitutionTotals := Zodiac.Census.substitutionTotals
 example : Zodiac.Census.AdditionalTotals := Zodiac.Census.additionalTotals
 example : Zodiac.Census.EditTotals := Zodiac.Census.editTotals
 
+example : Zodiac.Alternatives.Increase := Zodiac.Alternatives.increase
+example : Zodiac.Alternatives.Forties := Zodiac.Alternatives.forties
+example : Zodiac.Alternatives.Joint := Zodiac.Alternatives.joint
+example : Zodiac.Alternatives.Near := Zodiac.Alternatives.near
+example : Zodiac.Alternatives.Replacement := Zodiac.Alternatives.replacement
+example : Zodiac.Alternatives.Optimal := Zodiac.Alternatives.optimal
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
