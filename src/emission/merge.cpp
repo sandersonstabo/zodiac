@@ -21,12 +21,13 @@ int main(int argc,char** argv) {
     if (selection!="all" && std::ranges::none_of(panel(),[&](auto const& p){return p.name==selection;}))
         throw std::invalid_argument("Unknown reading order");
     std::cout<<"capacity\tschedule\treading\tgroup\tx\ty\tpositive\texact\thits\n"<<std::setprecision(15);
-    for (auto const& r:panel()) if (selection=="all" || selection==r.name) {
+    for (auto const& r:panel()) {
         Single left(data.x,r.x,diagonal::shared),right(data.y,r.y,diagonal::shared);
         for (auto const& s:comparison()) {
             if (r.name=="printed" && s.method==Operation::page && s.code=="z408") continue;
             std::vector<Tasks> work;
             for (int j=0;j<groups;++j) work.push_back({unsigned(j),rng(),{}});
+            if (selection!="all" && selection!=r.name) continue;
             #pragma omp parallel
             {
                 Merger runner(model,s,n,blocks);
