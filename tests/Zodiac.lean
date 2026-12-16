@@ -473,6 +473,14 @@ example : Zodiac.Marginal.Coincidence.Odds := Zodiac.Marginal.Coincidence.odds
 example : Zodiac.Marginal.Coincidence.Examples := Zodiac.Marginal.Coincidence.examples
 example : Zodiac.Marginal.Coincidence.Reading := Zodiac.Marginal.Coincidence.reading
 
+example : Zodiac.Ends.Inverse := Zodiac.Ends.inverse
+example : Zodiac.Ends.Distances := Zodiac.Ends.distances
+example : Zodiac.Ends.Choices := Zodiac.Ends.choices
+example : Zodiac.Ends.Chronology := Zodiac.Ends.chronology
+example : Zodiac.Ends.Exchanges := Zodiac.Ends.exchanges
+example : Zodiac.Ends.Labelings := Zodiac.Ends.labelings
+example : Zodiac.Ends.Denominators := Zodiac.Ends.denominators
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

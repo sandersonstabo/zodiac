@@ -245,3 +245,6 @@ import Zodiac.Marginal.Displacements
 import Zodiac.Marginal.Population
 
 import Zodiac.Marginal.Assigned
+
+import Zodiac.Ends.Labelings
+import Zodiac.Ends.Denominators
