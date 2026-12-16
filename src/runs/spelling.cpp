@@ -1,10 +1,11 @@
-#include "spelling.hpp"
+#include "window.hpp"
 #include "../language.hpp"
 #include "../passages.hpp"
 
 #include <iostream>
 #include <sstream>
 #include <tuple>
+#include <type_traits>
 
 namespace {
 using namespace runs;
@@ -53,7 +54,30 @@ std::array<Alphabet, 3> counts(Path const& source) {
 }
 
 using Scope = std::pair<Text, bool>;
-using Key = std::tuple<size_t, Test, Profile, Size>;
+using Key = std::tuple<size_t, size_t, Size>;
+
+struct CycleSearch {
+    Lookup lookup;
+
+    bool possible(std::uint64_t key) const {
+        return lookup.possible(key);
+    }
+
+    template <class F>
+    void find(std::uint64_t word, View text, F const& visit) const {
+        lookup.find(word, text, [&](Test t, Profile p, Hit const& hit) {
+            visit(index(t,p),hit);
+        });
+    }
+};
+
+struct Range {
+    View name;
+    View constraint;
+    Size radius;
+};
+using Ranges = std::vector<Range>;
+
 struct Entry {
     uint64_t count{};
     Text document, observed, proposed;
@@ -70,11 +94,15 @@ struct Entry {
     }
 };
 
+using Record = std::tuple<Text,size_t,Text,size_t,Size,Text>;
+
 struct Score {
     std::array<uint64_t, 16> trials{};
     std::map<Key, Entry> results;
+    std::vector<Record> retained;
 
     void merge(Score const& score) {
+        retained.insert(retained.end(), score.retained.begin(), score.retained.end());
         for (size_t j = 0; j < trials.size(); ++j) trials[j] += score.trials[j];
         for (auto const& [key, v] : score.results)
             results[key].add(v.document, v.position, v.observed, v.proposed, v.count);
@@ -83,7 +111,7 @@ struct Score {
 
 using Scores = std::map<Scope, Score>;
 
-void count(Scores& out, Lookup const& lookup, Text const& category, View name, View text,
+void count(Scores& out, auto const& lookup, Text const& category, View name, View text,
            passages::Text const* spaced = nullptr) {
     Score& all = out[{category, false}];
     Score* whole = spaced ? &out[{category, true}] : nullptr;
@@ -93,15 +121,20 @@ void count(Scores& out, Lookup const& lookup, Text const& category, View name, V
         if (full) ++whole->trials[n];
         if (!lookup.possible(word)) return;
         auto slice = text.substr(start, n);
-        lookup.find(word, slice, [&](Test t, Profile p, Hit const& hit) {
-            Key key(n, t, p, hit.distance);
+        lookup.find(word, slice, [&](size_t test, Hit const& hit) {
+            if constexpr (std::is_same_v<std::remove_cvref_t<decltype(lookup)>, window::Search>) {
+                bool zodiac = category == "earlier" || category == "later" || category == "z340" || category == "z408";
+                if ((test <= 2 && (zodiac || !hit.distance)) || test == 3 || test == 4)
+                    all.retained.emplace_back(name, start + 1, slice, test, hit.distance, hit.example);
+            }
+            Key key(n, test, hit.distance);
             all.results[key].add(name, start + 1, slice, hit.example);
             if (full) whole->results[key].add(name, start + 1, slice, hit.example);
         });
     });
 }
 
-void scan(Scores& out, Lookup const& lookup, Text const& category, language::Documents const& documents) {
+void scan(Scores& out, auto const& lookup, Text const& category, language::Documents const& documents) {
     std::vector<Scores> parts(documents.size());
     #pragma omp parallel for schedule(dynamic)
     for (long k = 0; k < long(documents.size()); ++k)
@@ -120,33 +153,37 @@ Text kind(Text const& name) {
     throw std::invalid_argument("Unrecognized work " + name);
 }
 
-void report(Scores const& data) {
+void report(Scores const& data, Ranges const& conditions) {
     std::cout << "group\twhole\tlength\ttrials\toverlap\tprofile\tedits\thits\tdocument\tstart\tobserved\treading\n";
     for (auto const& [group, score] : data) {
         for (size_t n = 11; n <= 15; ++n) {
-            for (Test t : {Test::Three, Test::Four, Test::Five}) {
-                for (Profile p : {Profile::Free, Profile::Early, Profile::Late}) {
-                    for (Size d = Size(n < 13 ? 13 - n : n - 13); d <= (t == Test::Three ? 1 : 2); ++d) {
-                        auto it = score.results.find(Key(n, t, p, d));
-                        Entry e = it == score.results.end() ? Entry{} : it->second;
-                        std::cout << group.first << '\t' << group.second << '\t' << n << '\t' << score.trials[n]
-                                  << '\t' << names[size_t(t)] << '\t' << labels[size_t(p)] << '\t' << int(d)
-                                  << '\t' << e.count << '\t' << (e.count ? e.document : "-") << '\t' << e.position
-                                  << '\t' << (e.count ? e.observed : "-") << '\t' << (e.count ? e.proposed : "-") << '\n';
-                    }
+            for (size_t i = 0; i < conditions.size(); ++i) {
+                auto const& [test,profile,radius] = conditions[i];
+                for (Size d = Size(n < 13 ? 13 - n : n - 13); d <= radius; ++d) {
+                    auto it = score.results.find(Key(n,i,d));
+                    Entry e = it == score.results.end() ? Entry{} : it->second;
+                    std::cout << group.first << '\t' << group.second << '\t' << n << '\t' << score.trials[n]
+                              << '\t' << test << '\t' << profile << '\t' << int(d)
+                              << '\t' << e.count << '\t' << (e.count ? e.document : "-") << '\t' << e.position
+                              << '\t' << (e.count ? e.observed : "-") << '\t' << (e.count ? e.proposed : "-") << '\n';
                 }
             }
         }
     }
 }
 
+void retain(Scores const& data, Ranges const& ranges, Path const& file) {
+    std::ofstream out(file);
+    out << "group\tdocument\tstart\tobserved\toverlap\tprofile\tedits\treading\n";
+    for (auto const& [scope,score] : data)
+        for (auto const& [doc,start,observed,id,edit,text] : score.retained)
+            out << scope.first << '\t' << doc << '\t' << start << '\t' << observed << '\t'
+                << ranges.at(id).name << '\t' << ranges.at(id).constraint << '\t' << int(edit) << '\t' << text << '\n';
+    out.close();
+    if (!out) throw std::runtime_error("Failed to record intervals");
 }
 
-int main(int argc, char** argv) {
-    if (argc != 5) throw std::invalid_argument("Expected classes, key directory, inputs directory and corpus");
-    Path inputs(argv[3]);
-    View corpus(argv[4]);
-    Lookup lookup(forms(argv[1]), counts(argv[2]));
+void analyze(auto const& lookup, Ranges const& conditions, Path const& inputs, View corpus, Path const& file = {}) {
     Scores data;
     if (corpus == "passages" || corpus == "all") {
         for (auto const& work : passages::load((inputs / "texts.tsv").string())) {
@@ -163,5 +200,24 @@ int main(int argc, char** argv) {
         scan(data, lookup, "books", language::general(inputs));
     }
     if (data.empty()) throw std::invalid_argument("Expected passages or all");
-    report(data);
+    report(data, conditions);
+    if (!file.empty()) retain(data, conditions, file);
+}
+}
+
+int main(int argc, char** argv) {
+    if (argc != 5 && !(argc == 6 && View(argv[1]) == "window"))
+        throw std::invalid_argument("Expected classes or window, keys, inputs, corpus and optional interval output for window");
+    auto inventory = counts(argv[2]);
+    Ranges ranges;
+    if (View(argv[1]) == "window") {
+        for (size_t i = 0; i < window::ranges.size(); ++i)
+            ranges.push_back({window::ranges[i],window::constraint[i],2});
+        analyze(window::Search(inventory[1],inventory[2]),ranges,argv[3],argv[4],argc == 6 ? argv[5] : "");
+    } else {
+        for (size_t i = 0; i < names.size(); ++i)
+            for (auto label : labels)
+                ranges.push_back({names[i],label,Size(i ? 2 : 1)});
+        analyze(CycleSearch{Lookup(forms(argv[1]),inventory)}, ranges, argv[3], argv[4]);
+    }
 }
