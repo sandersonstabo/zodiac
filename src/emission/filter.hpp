@@ -37,11 +37,13 @@ struct State {
     std::array<uint8_t,maxCells> key{};
     unsigned context=0;
 
-    State(Wheels const& w,Counts const& m,unsigned base) {
+    template<class Pool>
+    State(Pool const& w,Counts const& m,unsigned base) {
         for (unsigned a=0;a<base;++a) nodes[a]=w.root(m[a]);
     }
 
-    void reset(Wheels& w,unsigned base) {
+    template<class Pool>
+    void reset(Pool& w,unsigned base) {
         context=0;
         for (unsigned a=0;a<base;++a) nodes[a]=w.restart(nodes[a]);
     }
@@ -61,7 +63,8 @@ struct Kernel {
         return model.probabilities[std::min(span,position+1)].data()+s.context*base;
     }
 
-    double advance(State& s,Wheels& w,Cell cell,unsigned pos,Stream& rng) const {
+    template<bool single=false,class Pool>
+    double advance(State& s,Pool& w,Cell cell,unsigned pos,Stream& rng) const {
         auto p=row(s,pos);
         double total=0;
         unsigned a,code;
@@ -69,7 +72,8 @@ struct Kernel {
             double weights[26];
             #pragma omp simd reduction(+:total)
             for (unsigned c=0;c<base;++c) {
-                weights[c]=p[c]*w[s.nodes[c]].fresh;
+                auto const& node=w[s.nodes[c]];
+                weights[c]=p[c]*(single?double(!node.seen):node.fresh);
                 total+=weights[c];
             }
             if (!(total>0)) return 0;
@@ -86,9 +90,9 @@ struct Kernel {
         } else {
             a=s.key[cell.id]/width;
             code=s.key[cell.id]%width;
-            total=p[a]*w[s.nodes[a]].chance[code];
+            total=p[a]*(single?1:w[s.nodes[a]].chance[code]);
         }
-        s.nodes[a]=w.step(s.nodes[a],code);
+        if (!single || cell.first) s.nodes[a]=w.step(s.nodes[a],code);
         s.context=(s.context*base+a)%modulus;
         return total;
     }

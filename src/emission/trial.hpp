@@ -2,6 +2,7 @@
 
 #include "panel.hpp"
 #include "restriction.hpp"
+#include "capacity.hpp"
 
 namespace emission::trial {
 using Pattern=std::vector<unsigned>;
@@ -154,10 +155,8 @@ struct Evidence {
     }
 };
 
-inline Evidence recover(Kernel const& k,double error,Observation const& data,Population<Restricted>& particles,
-                        unsigned blocks,uint64_t seed) {
-    Restriction selected(k,error,1.);
-    Wheels wheels(error);
+template<class Generate>
+Evidence measure(unsigned blocks,uint64_t seed,Generate const& generate) {
     Evidence evidence;
     std::mt19937_64 generator(seed);
     for (unsigned block=0;block<blocks;++block) {
@@ -165,9 +164,26 @@ inline Evidence recover(Kernel const& k,double error,Observation const& data,Pop
         auto project=[&](State const& s,double weight) {
             for (unsigned j=0;j<8;++j) estimate[j][s.key[j]/width]+=weight;
         };
-        auto out=selected.run(particles,wheels,data,true,generator(),project);
+        auto out=generate(generator(),project);
         evidence.add(estimate,std::exp(out.pair),block%2);
     }
     return evidence;
+}
+
+inline Evidence recover(Kernel const& k,double error,Observation const& data,Population<Restricted>& particles,
+                        unsigned blocks,uint64_t seed) {
+    Restriction selected(k,error,1.);
+    Wheels wheels(error);
+    return measure(blocks,seed,[&](uint64_t state,auto const& project){
+        return selected.run(particles,wheels,data,true,state,project);
+    });
+}
+
+template<class Pool>
+Evidence adapt(Kernel const& k,Pool& wheels,Observation const& data,Population<State>& particles,
+               unsigned blocks,uint64_t seed) {
+    return measure(blocks,seed,[&](uint64_t state,auto const& project){
+        return constrained(k,wheels,particles,data,state,project);
+    });
 }
 }

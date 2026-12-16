@@ -11,8 +11,10 @@ struct Task {
 };
 
 int main(int argc,char** argv) {
-    if (argc!=6 && argc!=7)
-        throw std::invalid_argument("Expected corpus span particles blocks seed [start]");
+    if (argc<6 || argc>8)
+        throw std::invalid_argument("Expected corpus span particles blocks seed [start [capacity ratio]]");
+    unsigned ratio=argc==8?std::stoul(argv[7]):0;
+    if (ratio && ratio!=4 && ratio!=2) throw std::invalid_argument("Expected ratio 2 or 4");
     auto n=std::stoul(argv[3]),blocks=std::stoul(argv[4]);
     if (!n || blocks<2 || blocks%2) throw std::invalid_argument("Need positive particle count and even blocks");
     auto p=linkage::model("build/inputs",argv[1],std::stoi(argv[2]));
@@ -26,9 +28,11 @@ int main(int argc,char** argv) {
     }
     std::vector<Task> tasks;
     for (size_t i=0;i<pairs.size();++i)
-        for (size_t s=0;s<settings.size();++s)
+        for (size_t s=0;s<settings.size();++s) {
+            if (ratio && settings[s].model==pairs[i].pair.cipher) continue;
             for (int j=pairs[i].primary?-1:0;j<5;++j) tasks.push_back({i,s,j,random()});
-    auto start=argc==7?std::stoul(argv[6]):0;
+        }
+    auto start=argc>=7?std::stoul(argv[6]):0;
     if (start>=tasks.size()) throw std::invalid_argument("Invalid start");
     if (!start)
         std::cout<<"code\tstart\tpartner\ttier\tprimary\tmodel\tsupported\trotation\tlogp\trse\tmax_share"
@@ -37,6 +41,7 @@ int main(int argc,char** argv) {
     #pragma omp parallel
     {
         Population<Restricted> particles(n);
+        Population<State> adaptive(n);
         #pragma omp for schedule(dynamic,1) ordered
         for (size_t i=start;i<tasks.size();++i) {
             auto const& [which,s,rotation,seed]=tasks[i];
@@ -46,7 +51,11 @@ int main(int argc,char** argv) {
             auto links=item.links();
             auto data=item.data(rotation);
             Kernel k(p,model.capacity);
-            auto result=trial::recover(k,model.solved,data,particles,blocks,seed);
+            trial::Evidence result;
+            if (ratio) {
+                Adaptive pool(model.solved,ratio);
+                result=trial::adapt(k,pool,data,adaptive,blocks,seed);
+            } else result=trial::recover(k,model.solved,data,particles,blocks,seed);
             auto const& prob=result.joint;
             #pragma omp ordered
             {
@@ -55,7 +64,7 @@ int main(int argc,char** argv) {
                     char letter=pair.first.at(pair.x.find(name));
                     auto m=result.score(j,letter);
                     std::cout<<pair.cipher<<'\t'<<pair.start<<'\t'<<pair.finish<<'\t'<<int(item.tier)+1<<'\t'
-                        <<item.primary<<'\t'<<model.model<<'\t'<<item.possible(model.capacity)<<'\t'<<rotation<<'\t'
+                        <<item.primary<<'\t'<<model.model<<'\t'<<(ratio!=0 || item.possible(model.capacity))<<'\t'<<rotation<<'\t'
                         <<prob.logMean()<<'\t'<<prob.rse()<<'\t'<<prob.share()<<'\t'<<j+1<<'\t'
                         <<(links.find(name)!=links.npos)<<'\t'<<letter<<'\t'<<char('A'+m.winner)<<'\t'<<m.rank<<'\t'
                         <<char('A'+m.first)<<'\t'<<char('A'+m.second)<<'\t'<<m.truth<<'\t'<<m.highest<<'\t'

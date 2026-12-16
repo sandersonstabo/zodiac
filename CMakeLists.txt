@@ -581,6 +581,9 @@ if(NATIVE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" AND CMAKE_SYSTEM_PROCESS
 endif()
 
 if(BUILD_TESTING)
+    add_executable(test_capacity tests/emission/capacity.cpp)
+    target_compile_options(test_capacity PRIVATE -UNDEBUG)
+    add_test(NAME emission_capacity COMMAND test_capacity WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
     add_executable(test_trial tests/emission/trial.cpp)
     target_compile_options(test_trial PRIVATE -UNDEBUG)
     add_test(NAME emission_trial COMMAND test_trial WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
