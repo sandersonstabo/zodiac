@@ -123,6 +123,14 @@ The [completion study](completion.md) proves the exact number of complete upperc
 
 [Orders](../src/Zodiac/Orders/Statements.lean) gives a recovery map between orders, proves the exact populations and checks 178 distinct sign strings from affine orders and the Z340 ending. [Symmetry](../src/Zodiac/Symmetry/Statements.lean) proves that exchanging K and the crosshair is the only change preserving all possible texts under the short cycle rule. Adding Z32 breaks that symmetry. [Swap](../src/Zodiac/Swap/Statements.lean) counts both kinds of loss, and [Distance](../src/Zodiac/Distance/Statements.lean) proves that every other sign order loses strictly more texts. The [explanation](symmetry.md) distinguishes set size from measured word weight.
 
+## Conditional tests of two short words
+
+- [Turns](turns.md) states the minima for breaks and skips imposed by NOT and MAN when both unit words are available. [Pruning](../src/Zodiac/Pruning/Completion.lean) explains when deleting unassigned signs preserves feasibility. The result includes a constructive extension.
+- [Phrasing](phrasing.md) separates independent block products from one-substitution mixtures. [Competition](competition.md) counts all 26⁷ intended texts, those within zero to two changes of a short key and the combinations scanned. The empirical ordering of the words is a separate computation.
+- [The two nearest key readings](free.md) of I AM NOT ONLY MAN imply an exact lower bound of four skips with the long units. At four skips there are six layouts and exactly 749,400,558,338,132,820 long readings.
+- [Number words](numbers.md) gives the unique one-change pair under those assumptions and proves there are still 185,220 texts. [The reverse test](precedence.md) proves that even compound number words require a third discrepancy somewhere if both numbers precede their units. Its [census](../src/Zodiac/Precedence/Totals.lean) verifies the two single-token placement counts.
+- [The language test](surroundings.md) uses a [substitution count](../src/Zodiac/Substitution/Statements.lean) equivalent to literal enumeration and a [calibration identity](../src/Zodiac/Planting/Statements.lean) for balanced sets of bijections. Those results do not certify that the writer sampled from the models.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
