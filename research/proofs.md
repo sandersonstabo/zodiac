@@ -143,6 +143,10 @@ The [edit path study](edit-paths.md) covers insertion, deletion and adjacent tra
 
 [The wider anchor result](prefix.md) uses just NOT and MAN. The [forced positions](../src/Zodiac/Prefix/Forced.lean) and [counting proof](../src/Zodiac/Prefix/Totals.lean) show that 25 of 676 fillings are feasible at four skips, 21 at three. Explicit keys attain every allowed filling.
 
+## The Z340 reading sequence
+
+[Two projections of the route](diagonal.md) reproduce all 153 initial cells and show why a one-row diagonal contradicts the short anchor. [The six-cell count](../src/Zodiac/Diagonal/Singles.lean) handles any five singleton sites. [The panel counts](../src/Zodiac/Diagonal/Panel.lean) condition on the hook and crosshair. The historical text search and post-selection checks are separate C++ results.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
