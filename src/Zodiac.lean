@@ -308,3 +308,5 @@ import Zodiac.Amend.Three
 import Zodiac.Amend.Summary
 
 import Zodiac.Omission.Reduction
+
+import Zodiac.Census.Totals

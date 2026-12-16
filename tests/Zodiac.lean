@@ -586,6 +586,10 @@ example : Zodiac.Omission.OmissionOnly := Zodiac.Omission.omissionOnly
 example : Zodiac.Omission.Reduction := Zodiac.Omission.reduction
 example : Zodiac.Omission.ExtraShape := Zodiac.Omission.extraShape
 
+example : Zodiac.Census.SubstitutionTotals := Zodiac.Census.substitutionTotals
+example : Zodiac.Census.AdditionalTotals := Zodiac.Census.additionalTotals
+example : Zodiac.Census.EditTotals := Zodiac.Census.editTotals
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
