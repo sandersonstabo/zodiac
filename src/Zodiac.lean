@@ -171,3 +171,5 @@ import Zodiac.Numbers.Proof
 import Zodiac.Numbers.Count
 
 import Zodiac.Precedence.Minimum
+
+import Zodiac.Precedence.Enough
