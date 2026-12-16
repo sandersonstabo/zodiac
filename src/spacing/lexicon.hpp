@@ -7,6 +7,7 @@
 #include <filesystem>
 #include <fstream>
 #include <limits>
+#include <span>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -17,6 +18,8 @@ namespace spacing {
 using Weight = uint64_t;
 using Frequencies = std::unordered_map<std::string,Weight>;
 inline constexpr size_t maximum = 32;
+using Options = std::span<uint32_t const>;
+inline constexpr uint32_t alphabet = (1u << 26)-1;
 inline constexpr uint32_t absent = std::numeric_limits<uint32_t>::max();
 
 inline bool capital(char c) {
@@ -86,6 +89,24 @@ class Index {
         return (26*i+(c-'A')) * chunks;
     }
 
+    uint64_t available(size_t i, uint32_t choices, size_t block) const {
+        auto exclude = std::popcount(choices) > 13;
+        if (exclude) choices ^= alphabet;
+        uint64_t present = 0;
+        for (; choices; choices &= choices-1)
+            present |= bits[(i*26+std::countr_zero(choices))*chunks+block];
+        return exclude ? ~present : present;
+    }
+
+    Weight mass(uint64_t word, uint32_t base) const {
+        if (!word) return 0;
+        bool inverse = std::popcount(word)>32 && base+64<=size();
+        Weight amount = 0;
+        if (inverse) word = ~word;
+        for (; word; word &= word-1) amount += forms[base+std::countr_zero(word)].count;
+        return inverse ? totals[base+64]-totals[base]-amount : amount;
+    }
+
     void account(uint64_t mask, uint32_t base, Weight& weight, uint32_t& top, uint32_t* second) const {
         if (!mask) return;
         if (top == absent) {
@@ -130,6 +151,57 @@ public:
     Weight count(uint32_t rank) const { return rank == absent ? 0 : forms[rank].count; }
     Weight heaviest(size_t limit) const { return totals.at(std::min(limit,forms.size())); }
     size_t size() const { return forms.size(); }
+
+    Hits restricted(Options options) const {
+        if (options.size() != length || length > maximum) throw std::invalid_argument("Wrong row width");
+        struct Test { size_t where; uint32_t mask; unsigned width; };
+        std::array<Test,maximum> tests;
+        size_t n = 0;
+        for (size_t i = 0; i < length; ++i) {
+            auto set = options[i];
+            if (!set || set > alphabet) throw std::invalid_argument("Unexpected letter set");
+            if (set == alphabet) continue;
+            auto width = unsigned(std::popcount(set));
+            size_t at = n++;
+            while (at && tests[at-1].width>width) {
+                tests[at] = tests[at-1];
+                --at;
+            }
+            tests[at] = {i,set,width};
+        }
+        Hits result;
+        if (!n) {
+            result.equal = totals.back();
+            if (size()) result.first = 0;
+            return result;
+        }
+        std::array<uint64_t,maximum> failed;
+        for (size_t block = 0; block < chunks; ++block) {
+            uint64_t all = ~uint64_t(0);
+            if (block+1 == chunks && size()%64) all = (uint64_t(1) << (size()%64))-1;
+            uint64_t one = 0;
+            size_t possible = 0;
+            for (size_t j = 0; j < n && (one||all); ++j) {
+                uint64_t match = available(tests[j].where,tests[j].mask,block);
+                one &= match;
+                if (all) {
+                    failed[possible++] = all & ~match;
+                    one |= all & ~match;
+                    all &= match;
+                }
+            }
+            if (all) {
+                if (result.first == absent) result.first = block*64+std::countr_zero(all);
+                result.equal += mass(all,block*64);
+            }
+            if (one) {
+                if (result.near == absent) result.near = block*64+std::countr_zero(one);
+                for (size_t j = 0; j < possible; ++j)
+                    result.different += tests[j].width*mass(one & failed[j],block*64);
+            }
+        }
+        return result;
+    }
 
     std::vector<Difference> neighbors(std::string_view key) const {
         if (key.size() != length || !std::ranges::all_of(key,capital))
@@ -203,7 +275,7 @@ struct Corpus {
         for (auto const& [word,count] : words) {
             if (!count || word.empty() || !std::ranges::all_of(word,capital))
                 throw std::invalid_argument("Bad corpus word");
-            if (count > (std::numeric_limits<Weight>::max()/2-characters)/word.size())
+            if (count > (std::numeric_limits<Weight>::max()/26-characters)/word.size())
                 throw std::overflow_error("Corpus too large");
             tokens += count;
             characters += count * word.size();
