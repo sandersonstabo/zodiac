@@ -113,3 +113,5 @@ import Zodiac.Spacing.Normalization
 import Zodiac.Blind.Selection
 
 import Zodiac.Boxes.Mass
+
+import Zodiac.Covering.Minimum

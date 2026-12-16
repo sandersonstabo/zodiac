@@ -199,6 +199,11 @@ example : Zodiac.Boxes.Emission := Zodiac.Boxes.emission
 example : Zodiac.Boxes.Disjoint := Zodiac.Boxes.disjoint
 example : Zodiac.Boxes.Gain := Zodiac.Boxes.gain
 
+example : Zodiac.Covering.Shape := Zodiac.Covering.shape
+example : Zodiac.Covering.Avoidance := Zodiac.Covering.avoidance
+example : Zodiac.Covering.Complete := Zodiac.Covering.complete
+example : Zodiac.Covering.Minimal := Zodiac.Covering.minimal
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
