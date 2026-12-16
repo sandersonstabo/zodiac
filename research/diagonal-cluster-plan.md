@@ -1,0 +1,7 @@
+# Six consecutive positions in the projected route
+
+While checking the [route plan](diagonal-plan.md), I saw the five shared signs in positions 15, 16, 17, 19 and 20 of the Z340 nine-row projection. Its 16 nonzero increments had only one span below eight. This statistic was chosen after seeing that run. The two special signs lie at opposite ends. Z32 starts both rows at the same left margin in the [June manuscript](https://www.zodiackiller.com/PLHR.html).
+
+Measure the length of the shortest linear window that covers all five. Use the fixed increment, the best of its 16 alternatives, and the best of both native and projected increments. A separate test allows arbitrary starting points by measuring circular windows. Compare uniform five-subsets of singleton signs with fixing the two special signs and varying the three capital letters. Condition also on two upper and one lower capital and on the observed printed-row compactness. Compare with two interleaved rows of adjacent columns under all 17 horizontal offsets. The two special signs were already known to be near groups of shared capitals in printed order. Check whether either null treats that fact as surprising.
+
+Independently count shared signs in pairs of solved fragments as a descriptive control. Distinguish overlap and spacing from evidence for a specific key. Include the exact local ranks and the conditional counts in Lean where practical. This search cannot establish the historical route.
