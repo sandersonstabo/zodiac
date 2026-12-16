@@ -16,23 +16,26 @@ struct Sample {
 };
 
 std::vector<Sample> targets(Folder const& rows) {
-    std::string line,m,plain;
+    std::string line,m;
     std::ifstream in(rows);
     if (!std::getline(in,line) || !line.starts_with("mask\texactSources\t"))
         throw std::invalid_argument("Expected mask scores");
-    std::map<std::string,unsigned> patterns;
+    bool custom=line.starts_with("mask\texactSources\tsigns\t");
+    auto x=read_pattern("z13").symbols;
+    std::map<std::pair<std::string,std::string>,unsigned> patterns;
     while (std::getline(in,line)) {
         std::istringstream l(line);
         unsigned real;
-        if (!(l>>m>>real) || (patterns.contains(m) && patterns.at(m)!=real))
+        std::string signs=x;
+        if (!(l>>m>>real) || (custom && !(l>>signs)) || !std::ranges::is_permutation(signs,x))
             throw std::invalid_argument("Invalid pattern");
-        patterns[m]=real;
+        auto [it,inserted]=patterns.emplace(std::pair{signs,m},real);
+        if (!inserted && it->second!=real) throw std::invalid_argument("Conflicting pattern status");
     }
     if (patterns.empty() || !in.eof()) throw std::invalid_argument("Incomplete masks");
-    auto x=read_pattern("z13").symbols;
     std::vector<Sample> out;
     for (auto& [p,real]:patterns)
-        out.push_back({"z13",0,real,x,Puzzle(x,p),""});
+        out.push_back({"z13",0,real,p.first,Puzzle(p.first,p.second),""});
     return out;
 }
 
