@@ -3,12 +3,12 @@
 #include "filter.hpp"
 
 namespace emission {
-using Weights=std::array<double,width>;
+using CapacityWeights=std::array<double,width>;
 
-inline Weights capacityPrior(unsigned center,unsigned ratio) {
+inline CapacityWeights capacityPrior(unsigned center,unsigned ratio) {
     if (center<1 || center>limit || ratio<2 || ratio>64)
         throw std::invalid_argument("Invalid capacity prior");
-    Weights p{};
+    CapacityWeights p{};
     double sum=0;
     for (unsigned m=1;m<=limit;++m) {
         p[m]=std::pow(double(ratio),-std::abs(int(center)-int(m)));
@@ -20,7 +20,7 @@ inline Weights capacityPrior(unsigned center,unsigned ratio) {
 
 struct Mixture {
     unsigned seen{};
-    Weights probability{},chance{};
+    CapacityWeights probability{},chance{};
     std::array<uint32_t,width> component{},children{};
     uint32_t reset{};
     double fresh{};

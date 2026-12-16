@@ -16,7 +16,7 @@ void check(Adaptive& pool,unsigned c,unsigned ratio,double e,std::string const& 
     h.add(s.substr(0,cut));
     h.add(s.substr(cut));
     auto weights=capacityPrior(c,ratio);
-    Weights terms{};
+    CapacityWeights terms{};
     double total=0;
     for (unsigned m=h.names.size();m<=limit;++m) {
         terms[m]=Profile(m,h).likelihood(e)*weights[m];
