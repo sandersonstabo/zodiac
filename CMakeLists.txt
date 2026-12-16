@@ -536,7 +536,7 @@ if(BUILD_TESTING)
     add_test(NAME filter COMMAND test_filter WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
 
-foreach(name IN ITEMS measure target links merge predict marginal anchors trigrams boundary sparse joint blind frequency repairs extension)
+foreach(name IN ITEMS measure target links merge predict marginal anchors trigrams boundary sparse joint blind frequency repairs extension recovery)
     add_executable(emission_${name} src/emission/${name}.cpp)
     if(OpenMP_CXX_FOUND)
         target_link_libraries(emission_${name} PRIVATE OpenMP::OpenMP_CXX)
@@ -581,6 +581,9 @@ if(NATIVE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang" AND CMAKE_SYSTEM_PROCESS
 endif()
 
 if(BUILD_TESTING)
+    add_executable(test_trial tests/emission/trial.cpp)
+    target_compile_options(test_trial PRIVATE -UNDEBUG)
+    add_test(NAME emission_trial COMMAND test_trial WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
     add_executable(test_tensor tests/emission/tensor.cpp)
     target_compile_options(test_tensor PRIVATE -UNDEBUG)
     add_test(NAME emission_tensor COMMAND test_tensor WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

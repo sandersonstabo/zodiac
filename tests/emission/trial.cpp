@@ -1,0 +1,61 @@
+#include "../../src/emission/trial.hpp"
+#include <cassert>
+
+using namespace emission;
+
+int main() {
+    for (auto const& code:{"z340","z408"}) {
+        auto m=inventory(code);
+        auto message=read_solution(code);
+        for (auto const& item:trial::examples(code)) {
+            auto const& p=item.pair;
+            auto links=item.links();
+            auto existing=message.window(p.start-1,13);
+            assert(item.possible(m));
+            assert(Solution(code).decode(p.x)==existing.literal);
+            assert(p.start+13<=p.finish || p.finish+32<=p.start);
+            for (auto name:links) {
+                auto j=p.x.find(name);
+                assert(p.x[j]==existing.cipher[j]);
+            }
+            for (unsigned shift=0;shift<5;++shift) {
+                auto rotated=trial::shift(p.y,links,shift);
+                assert(trial::shift(rotated,links,5-shift)==p.y);
+                auto original=Observation(p.y,""),later=Observation(rotated,"");
+                auto joint=item.data(shift);
+                for (unsigned j=0;j<32;++j) {
+                    assert(original.path[j].id==later.path[j].id);
+                    auto id=joint.path[13+j].id;
+                    assert(joint.labels[id]==rotated[j]);
+                    if (id<8) assert((p.first[p.x.find(rotated[j])]==p.second[j])==(shift==0));
+                    else assert(rotated[j]==p.y[j]);
+                }
+            }
+        }
+    }
+    trial::Prediction a{},b{};
+    a[0][0]=.75;
+    a[0][1]=.25;
+    b[0][1]=.5;
+    b[0][2]=.5;
+    trial::Evidence e;
+    e.add(a,1,0);
+    e.add(b,2,1);
+    e.add(a,1,0);
+    auto s=e.score(0,'C');
+    assert(s.winner==0 && s.first==0 && s.second==1 && s.rank==3);
+    assert(s.truth==.25 && s.cross==.625 && s.distance==.75);
+    assert(e.score(0,'A').cross==.375);
+    linkage::Model p(26,1);
+    std::fill(p.probabilities[1].begin(),p.probabilities[1].end(),1./26);
+    Counts m{};
+    m.fill(2);
+    Kernel k(p,m);
+    Population<Restricted> particles(8192);
+    Observation data("abcdaefaghdce","dghyxgged");
+    auto recovered=trial::recover(k,.5,data,particles,8,21);
+    for (auto const& row:recovered.pooled.totals) {
+        assert(std::abs(std::accumulate(row.begin(),row.end(),0.)/recovered.pooled.weight-1)<1.e-9);
+        for (double x:row) assert(std::abs(x/recovered.pooled.weight-1./26)<.012);
+    }
+}
