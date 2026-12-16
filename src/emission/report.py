@@ -60,6 +60,8 @@ def summary(directory, names):
         groups = defaultdict(lambda: defaultdict(dict))
         for r in read(directory / f"{name}.tsv"):
             for s in ("language", "uniform", "page"):
+                if s not in r:
+                    continue
                 index = int(r["block"])
                 block = groups[r["capacity"], s][r["segment"], r["reading"]]
                 if index in block:

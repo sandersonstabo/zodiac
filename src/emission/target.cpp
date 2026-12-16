@@ -1,4 +1,5 @@
 #include "panel.hpp"
+#include "insertion.hpp"
 #include <deque>
 #include <iostream>
 #include <iomanip>
@@ -34,7 +35,9 @@ struct Batch {
 };
 
 int main(int argc,char** argv) {
-    if (argc!=6) throw std::invalid_argument("Expected reference span particles blocks seed");
+    if (argc!=6 && argc!=7) throw std::invalid_argument("Expected reference span particles blocks seed [insertion]");
+    bool adaptive=argc==7 && std::string_view(argv[6])=="insertion";
+    if (argc==7 && !adaptive) throw std::invalid_argument("Unknown filter");
     std::string reference=argv[1];
     int span=std::stoi(argv[2]),particles=std::stoi(argv[3]),blocks=std::stoi(argv[4]);
     auto seed=std::stoull(argv[5]);
@@ -46,23 +49,42 @@ int main(int argc,char** argv) {
     std::mt19937_64 rng(seed);
     for (size_t i=0;i<models.size();++i) for (size_t j=0;j<rows.size();++j)
         for (int b=0;b<blocks;++b) work.push_back({i,size_t(b),j,rng()});
-    #pragma omp parallel
-    {
-        std::deque<BatchRun> runs;
-        for (auto const& s:models) runs.emplace_back(p,s,particles);
-        #pragma omp for schedule(dynamic,1)
-        for (unsigned i=0;i<work.size();++i) {
-            auto& r=work[i];
-            auto const& job=rows[r.row];
-            auto result=runs[r.model].measure(job.data,job.path,r.seed,1);
-            for (size_t j=0;j<3;++j) r.values[j]=result[j].logMean();
+    if (adaptive) {
+        #pragma omp parallel
+        {
+            Population<Partial> sample(particles);
+            #pragma omp for schedule(dynamic,1)
+            for (unsigned i=0;i<work.size();++i) {
+                auto& r=work[i];
+                auto const& job=rows[r.row];
+                auto const& spec=models[r.model];
+                Kernel kernel(p,spec.capacity);
+                auto obs=job.data.apply(job.path).reading();
+                Sequence seq(obs,job.path.x,job.path.y);
+                Wheels wheels(spec.before);
+                Insertion measure(kernel,seq,wheels);
+                r.values[2]=measure.run(sample,obs,r.seed,nullptr).pair;
+            }
+        }
+    } else {
+        #pragma omp parallel
+        {
+            std::deque<BatchRun> runs;
+            for (auto const& s:models) runs.emplace_back(p,s,particles);
+            #pragma omp for schedule(dynamic,1)
+            for (unsigned i=0;i<work.size();++i) {
+                auto& r=work[i];
+                auto const& job=rows[r.row];
+                auto result=runs[r.model].measure(job.data,job.path,r.seed,1);
+                for (size_t j=0;j<3;++j) r.values[j]=result[j].logMean();
+            }
         }
     }
-    std::cout<<"capacity\tsegment\treading\tblock\tlanguage\tuniform\tpage\n"<<std::setprecision(15);
+    std::cout<<"capacity\tsegment\treading\tblock"<<(adaptive?"":"\tlanguage\tuniform")<<"\tpage\n"<<std::setprecision(15);
     for (auto const& r:work) {
         auto const& job=rows[r.row];
         std::cout<<models[r.model].model<<'\t'<<job.segment<<'\t'<<job.path.name<<'\t'<<r.block;
-        for (double v:r.values) std::cout<<'\t'<<v;
+        for (unsigned i=adaptive?2:0;i<3;++i) std::cout<<'\t'<<r.values[i];
         std::cout<<'\n';
     }
 }
