@@ -48,11 +48,10 @@ theorem pieceOrder {s : Word} (h : s.length = 5) (e : (filled s).Perm z13) : s �
   rw [countFilled _ rfl,t.count_eq] at right
   omega
 
-theorem fillEq {x : Word} (h : mask x) (t : test x) :
+theorem fillGiven {x : Word} (hp : x.Perm z13) (even : parity x ['['])
+    (zeros : centered x) (sep : separate x) (t : test x) :
     filled (restFive x) = x ∧ x.eraseDups.drop 6 = "M[".toList := by
-  obtain ⟨hp,even,zeros⟩ := h
   obtain ⟨short,full,r,hr,ok⟩ := t
-  have sep := separated _ hp short (paritySub even (by decide +kernel))
   have rev : reverseTest x r := ⟨hp,sep,hr,ok,short⟩
   have len : x.length = 13 := hp.length_eq
   have result := (frame.2 _ _ rev).1
@@ -95,5 +94,10 @@ theorem fillEq {x : Word} (h : mask x) (t : test x) :
   subst g
   subst i
   rfl
+
+theorem fillEq {x : Word} (h : mask x) (t : test x) :
+    filled (restFive x) = x ∧ x.eraseDups.drop 6 = "M[".toList :=
+  fillGiven h.1 (paritySub h.2.1 (by decide +kernel)) h.2.2
+    (separated _ h.1 t.1 (paritySub h.2.1 (by decide +kernel))) t
 
 end Zodiac.Ends

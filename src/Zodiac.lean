@@ -254,3 +254,7 @@ import Zodiac.Ends.Combination
 import Zodiac.Ends.Mismatch
 
 import Zodiac.Ends.Rebuild
+
+import Zodiac.Ends.History
+
+import Zodiac.Ends.Population

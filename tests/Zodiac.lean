@@ -491,6 +491,10 @@ example : Zodiac.Ends.Mismatch := Zodiac.Ends.mismatch
 example : Zodiac.Ends.SeparateMarks := Zodiac.Ends.separated
 example : Zodiac.Ends.Rebuild := Zodiac.Ends.rebuild
 
+example : Zodiac.Ends.Minimum := Zodiac.Ends.minimum
+example : Zodiac.Ends.Historical := Zodiac.Ends.historicalRebuild
+example : Zodiac.Ends.MaskSizes := Zodiac.Ends.maskSizes
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
