@@ -332,6 +332,9 @@ example : Zodiac.Precedence.Minimum := Zodiac.Precedence.minimum
 
 example : Zodiac.Precedence.Enough := Zodiac.Precedence.enough
 
+example : Zodiac.Precedence.Criterion := Zodiac.Precedence.criterion
+example : Zodiac.Precedence.Totals := Zodiac.Precedence.totals
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
