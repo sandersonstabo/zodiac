@@ -1,0 +1,11 @@
+# Which links prefer the exchange in Z13?
+
+The [local test](neighbor-plan.md) identified a reversal. Span 3 favors the printed Z13 in isolation but prefers exchanging cells 10 and 11 in the joint calculation. This was seen with both Brown and Books. The exchange gives all five [column matches](exact-columns.md) while retaining both alternating orders. The question is how much of the language change is specific to the way those five signs are connected.
+
+Keep Y as printed except for relabeling the five shared cells in all 120 orders. For each order measure the ratio of the joint likelihoods for the exchanged and printed X. Compare each with the ratio for X alone. Determine the rank of the actual mapping among the ratios as well as the rank of the mapping by joint weight at either end. Report the average joint likelihood across labelings and separately the averages with each individual link fixed. A single strong link can be useful without distinguishing between all 24 orders that preserve it.
+
+Use one proposal for both versions. For letters at the five common signs in Y, average the [assignment weights](orderings-plan.md) over both X versions and all orders, dividing by 240. With this distribution, draw Y paths, then integrate over the three missing X letters for all 240 alternatives. Use the same sampled paths throughout each block. The sum of the 240 importance weights before charging for occupied private signs must be 240 in each block. Retain within-block dependence when calculating uncertainty. Check the results against direct measurement of the actual pair, the existing calculation for the printed orders, and exact enumeration for X alone.
+
+Repeat after excluding OFTHE from either or both of the previously identified windows. These are diagnostics for a language prior selected on the printed case. We already know the five links, the two X patterns and their initial scores. None of the comparison ranks is a probability of authorial intent.
+
+Use 65,536 particles and a stratified sample of 4,096 terminal paths in each of 128 independent groups per model and inventory. Check both halves and refine noisy comparisons as necessary. Assess the two corpora at spans 3 and 5 with the same smoothing, fixed inventories and wheel error estimates as the local experiment.
