@@ -143,7 +143,7 @@ struct Stencil {
                 throw std::invalid_argument("Each shared position must be a first use");
         return particles.sample(Tagged(wheels,kernel.sizes,kernel.base),y,seed,
             [&](Tagged& s,Cell c,unsigned pos,Stream& rng){return advance(s,wheels,kernel,c,pos,rng);},
-            [](Tagged&){},[&](Tagged const& s,double weight){project(tree[s.branch].leaf,weight);});
+            [](Tagged&){},[&](Tagged const& s,double weight){project(tree[s.branch].leaf,weight,s);});
     }
 };
 }

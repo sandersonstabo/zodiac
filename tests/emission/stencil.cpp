@@ -1,4 +1,4 @@
-#include "../../src/emission/stencil.hpp"
+#include "../../src/emission/coarsening.hpp"
 #include <cassert>
 #include <set>
 
@@ -52,7 +52,7 @@ void check(double e) {
     unsigned rounds=128;
     for (unsigned seed=0;seed<rounds;++seed) {
         std::array<double,4> weights{};
-        auto estimate=stencil.run(k,population,w,y,seed,[&](int j,double v){weights.at(j)+=v;});
+        auto estimate=stencil.run(k,population,w,y,seed,[&](int j,double v,Tagged const&){weights.at(j)+=v;});
         for (unsigned j=0;j<4;++j) mean[j]+=weights[j]*std::exp(estimate.first)*stencil.scale()/rounds;
     }
     for (unsigned i=0;i<4;++i) assert(std::abs(mean[i]/target[i]-1)<.06);
@@ -80,4 +80,19 @@ int main() {
         assert(texts.insert(r.text).second);
     }
     assert(keys.size()==15960);
+    for (auto mode:{Scope::early,Scope::late,Scope::both,Scope::full}) {
+        Coarsening obs(readings,mode);
+        Stencil stencil(inventory("z408"),obs.choices,obs.positions,obs.reserved);
+        std::vector<double> sums(obs.choices.size());
+        for (unsigned i=0;i<readings.size();++i) {
+            auto j=obs.group[i];
+            auto const& v=obs.choices[j];
+            assert(std::abs(obs.inside[i]*v.prior/readings[i].prior-1)<1.e-13);
+            std::string word;
+            for (auto p:obs.positions) word+=readings[i].text[x.symbols.find(y.symbols[p])];
+            assert(word==v.linked);
+            sums[j]+=obs.inside[i];
+        }
+        for (double mass:sums) assert(std::abs(mass-1)<1.e-12);
+    }
 }
