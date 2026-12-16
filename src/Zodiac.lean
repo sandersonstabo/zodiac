@@ -264,3 +264,5 @@ import Zodiac.Ends.Spectrum
 import Zodiac.Ends.Exchanged
 
 import Zodiac.Marginal.Swapped
+
+import Zodiac.Ends.Origins

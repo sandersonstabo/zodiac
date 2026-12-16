@@ -506,6 +506,8 @@ example : Zodiac.Marginal.Tensor.Shifted.Factorization := Zodiac.Marginal.Tensor
 example : Zodiac.Marginal.Tensor.Shifted.ExactProduct := Zodiac.Marginal.Tensor.Shifted.exactProduct
 example : Zodiac.Marginal.Tensor.Shifted.JointBound := Zodiac.Marginal.Tensor.Shifted.jointBound
 
+example : Zodiac.Ends.PriorPatterns := Zodiac.Ends.priorPatterns
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
