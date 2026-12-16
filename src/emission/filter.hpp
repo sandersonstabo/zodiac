@@ -99,10 +99,10 @@ struct EstimatePair {
     unsigned resamples{};
 };
 
-class Filter {
-    Kernel const& kernel;
+template<class Particle>
+class Population {
     unsigned n;
-    std::vector<State> at,next;
+    std::vector<Particle> at,next;
     std::vector<double> weights;
 
     void resample(double total,Stream& rng) {
@@ -119,15 +119,16 @@ class Filter {
     }
 
 public:
-    Filter(Kernel const& k,unsigned particles) : kernel(k),n(particles),weights(n) {
+    explicit Population(unsigned particles) : n(particles),weights(n) {
         if (!n) throw std::invalid_argument("Empty particle population");
         at.reserve(n);
         next.reserve(n);
     }
 
-    template<class Project>
-    EstimatePair run(Wheels& w,Observation const& data,uint64_t seed,Project const& project) {
-        at.assign(n,State(w,kernel.sizes,kernel.base));
+    template<class Advance,class Reset,class Project>
+    EstimatePair sample(Particle const& initial,Observation const& data,uint64_t seed,
+                        Advance const& advance,Reset const& reset,Project const& project) {
+        at.assign(n,initial);
         std::fill(weights.begin(),weights.end(),1.0);
         Stream rng(seed);
         EstimatePair out;
@@ -135,10 +136,10 @@ public:
         for (unsigned j=0;j<data.path.size();++j) {
             bool end=j+1==data.path.size();
             unsigned pos=j<data.boundary?j:j-data.boundary;
-            if (j==data.boundary) for (auto& s:at) s.reset(w,kernel.base);
+            if (j==data.boundary) for (auto& s:at) reset(s);
             double total=0,sq=0;
             for (unsigned k=0;k<n;++k) {
-                auto z=kernel.advance(at[k],w,data.path[j],pos,rng);
+                auto z=advance(at[k],data.path[j],pos,rng);
                 double a=weights[k]*=z;
                 total+=a;
                 sq+=a*a;
@@ -157,6 +158,21 @@ public:
         }
         for (unsigned k=0;k<n;++k) project(at[k],weights[k]/prev);
         return out;
+    }
+};
+
+class Filter {
+    Kernel const& kernel;
+    Population<State> population;
+
+public:
+    Filter(Kernel const& k,unsigned particles) : kernel(k),population(particles) {}
+
+    template<class Project>
+    EstimatePair run(Wheels& w,Observation const& data,uint64_t seed,Project const& project) {
+        return population.sample(State(w,kernel.sizes,kernel.base),data,seed,
+            [&](State& s,Cell cell,unsigned pos,Stream& rng){ return kernel.advance(s,w,cell,pos,rng); },
+            [&](State& s){ s.reset(w,kernel.base); },project);
     }
     EstimatePair run(Wheels& w,Observation const& data,uint64_t seed) {
         return run(w,data,seed,[](State const&,double){});

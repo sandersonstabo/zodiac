@@ -1,9 +1,11 @@
 #pragma once
 
 #include "residual.hpp"
+#include "insertion.hpp"
+#include <optional>
 
 namespace emission {
-enum class Operation { integrated, reading, page };
+enum class Operation { integrated, reading, page, insertion };
 
 struct Spec {
     std::string code;
@@ -34,6 +36,7 @@ struct Single {
 class Merger {
     Kernel kernel;
     Filter filter;
+    std::optional<Population<Partial>> adaptive;
     Spec spec;
     Wheels wheels,uniform;
     WheelDraw draw;
@@ -45,6 +48,8 @@ class Merger {
     template<class Store>
     double posterior(Single const& data,Stream& rng,Store const& put) {
         double scale=0;
+        std::optional<Insertion> insertion;
+        if (adaptive) insertion.emplace(kernel,data.page,wheels);
         std::vector<std::pair<std::array<uint8_t,maxCells>,double>> temp;
         for (unsigned i=0;i<blocks;++i) {
             if (wheels.size()>24000 || draw.cache.size()>2000) {
@@ -62,7 +67,9 @@ class Merger {
                     temp.emplace_back(data.rank.positions(s,wheels,draw,rng,integrated),w);
                 }
             };
-            auto result=filter.run(page?uniform:wheels,data.obs,rng.generator(),trace);
+            auto result=insertion ?
+                insertion->run(*adaptive,data.obs,rng.generator(),trace) :
+                filter.run(page?uniform:wheels,data.obs,rng.generator(),trace);
             double p=std::exp(result.pair)/blocks;
             for (auto const& [key,w]:temp) {
                 put(key,w*p);
@@ -78,6 +85,7 @@ public:
          wheels(spec.error),uniform(1),draw(spec.error),blocks(batches),
          integrated(spec.method==Operation::integrated) {
         if (!blocks) throw std::invalid_argument("Empty block count");
+        if (spec.method==Operation::insertion) adaptive.emplace(particles);
         if (integrated && spec.error!=1) throw std::invalid_argument("Only uniform selection can integrate slots");
         a.reserve(size_t(particles)*blocks);
         b.reserve(size_t(particles)*blocks);

@@ -565,6 +565,12 @@ if(BUILD_TESTING)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(test_insertion tests/emission/insertion.cpp)
+    target_compile_options(test_insertion PRIVATE -UNDEBUG)
+    add_test(NAME emission_insertion COMMAND test_insertion WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+endif()
+
+if(BUILD_TESTING)
     add_executable(test_marginal tests/emission/marginal.cpp)
     target_compile_options(test_marginal PRIVATE -UNDEBUG)
     add_test(NAME emission_marginal COMMAND test_marginal WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

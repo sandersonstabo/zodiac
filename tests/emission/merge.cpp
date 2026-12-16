@@ -24,7 +24,7 @@ double exact(Spec const& s,linkage::Model const& p,std::string const& x,std::str
                 prior*=k.row(priorState,i)[c];
                 priorState.context=(priorState.context*2+c)%k.modulus;
             }
-            if (s.method==Operation::page) text=raw;
+            if (s.method==Operation::page || s.method==Operation::insertion) text=raw;
             auto cipher=text;
             for (auto& a:text) a='A'+(key>>names.find(a)&1);
             messages.emplace_back(cipher,text);
@@ -71,6 +71,7 @@ int main() {
     }
     compare({"reading",{3,5},.33,Operation::reading});
     compare({"permuted",{3,5},.66,Operation::page});
+    compare({"inserted",{3,5},.33,Operation::insertion});
     compare({"integrated",{3,5},1,Operation::integrated});
     compare({"uniform",{3,5},1,Operation::reading});
     std::cout<<"Exact positions and all compatible toy keys checked\n";
