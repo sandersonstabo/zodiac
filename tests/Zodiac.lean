@@ -740,6 +740,10 @@ example : Zodiac.Survivor.Domains := Zodiac.Survivor.domains
 example : Zodiac.Survivor.Robust := Zodiac.Survivor.robust
 example : Zodiac.Survivor.Counts := Zodiac.Survivor.counts
 
+example : Zodiac.Transfer.Exact := Zodiac.Transfer.exactResult
+example : Zodiac.Transfer.Classification := Zodiac.Transfer.classification
+example : Zodiac.Transfer.Complete := Zodiac.Transfer.completeResult
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

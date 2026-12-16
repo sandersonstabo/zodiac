@@ -366,3 +366,5 @@ import Zodiac.Visible.Calibration
 import Zodiac.Flips.Individual
 
 import Zodiac.Survivor.Counts
+
+import Zodiac.Transfer.Classification
