@@ -411,6 +411,10 @@ example : Zodiac.Marginal.RejectAnchors := Zodiac.Marginal.rejectAnchors
 example : Zodiac.Marginal.RepairSites := Zodiac.Marginal.repairSites
 example : Zodiac.Marginal.CompleteRepair := Zodiac.Marginal.completeRepair
 
+example : Zodiac.Marginal.DegreeLimit := Zodiac.Marginal.degreeLimit
+example : Zodiac.Marginal.CoefficientRule := Zodiac.Marginal.coefficientRule
+example : Zodiac.Marginal.UniformAverage := Zodiac.Marginal.uniformAverage
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

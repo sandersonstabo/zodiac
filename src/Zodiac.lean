@@ -219,3 +219,5 @@ import Zodiac.Marginal.Reduction
 import Zodiac.Marginal.Cue
 
 import Zodiac.Marginal.AnchorRepair
+
+import Zodiac.Marginal.Quadrature
