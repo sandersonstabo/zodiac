@@ -31,13 +31,16 @@ inline Shared decode(unsigned base,unsigned code) {
     return signs;
 }
 
+enum class Tail {printed,exchanged};
+
 struct LetterTensor {
     static constexpr unsigned stride=32;
     unsigned base,volume;
+    Tail tail;
     std::vector<double> opening,bridge,center,ending;
 
-    explicit LetterTensor(linkage::Model const& p)
-        : base(p.base),volume(linkage::cells(base,4)*stride),
+    explicit LetterTensor(linkage::Model const& p,Tail order=Tail::printed)
+        : base(p.base),volume(linkage::cells(base,4)*stride),tail(order),
           opening(volume),bridge(volume),center(volume),ending(volume) {
         if (base<8) throw std::invalid_argument("Eight letters required for a simple key");
         unsigned modulus=linkage::cells(base,p.degree);
@@ -62,13 +65,24 @@ struct LetterTensor {
                 for (unsigned t=0;t<base;++t) {
                     opening[offset+t]=first(k,i,t,j,l);
                     bridge[offset+t]=(k==l || k==t || l==t)?0:word(i,l,j,k,t)*word(l,j,k,t,k);
-                    center[offset+t]=word(i,l,t,l,j)*word(l,t,l,j,l)*word(t,l,j,l,k);
-                    ending[offset+t]=word(l,i,l,j,t)*word(i,l,j,t,k)*word(l,j,t,k,i);
+                    if (tail==Tail::printed) {
+                        center[offset+t]=word(i,l,t,l,j)*word(l,t,l,j,l)*word(t,l,j,l,k);
+                        ending[offset+t]=word(l,i,l,j,t)*word(i,l,j,t,k)*word(l,j,t,k,i);
+                    } else {
+                        center[offset+t]=word(i,k,t,k,j)*word(k,t,k,j,k)*word(t,k,j,k,l);
+                        ending[offset+t]=word(l,i,l,t,j)*word(i,l,t,j,k)*word(l,t,j,k,i);
+                    }
                 }
             }
     }
 
-    double integrate(Shared const& shared,Availability weights) const {
+    double const* centerRow(unsigned z,unsigned m,unsigned h,unsigned o,unsigned n) const {
+        auto offset=tail==Tail::printed?radix(base,z,m,h,o):radix(base,z,m,o,n);
+        return center.data()+offset*stride;
+    }
+
+    template<Tail order>
+    double integral(Shared const& shared,Availability weights) const {
         auto [h,a,m,e,z]=shared;
         for (auto i:shared) {
             if (weights[i]<0) return 0;
@@ -77,28 +91,40 @@ struct LetterTensor {
         for (auto i:shared) weights[i]=0;
         auto const* start=opening.data()+radix(base,e,z,a,0)*stride;
         auto const* stop=ending.data()+radix(base,m,h,a,0)*stride;
-        auto const* mid=center.data()+radix(base,z,m,h,0)*stride;
+        auto const* mid=center.data()+radix(base,z,m,order==Tail::printed?h:0,0)*stride;
         auto const* matrix=bridge.data()+radix(base,e,z,0,0)*stride;
         double result=0;
         for (unsigned o=0;o<base;++o) {
             if (weights[o]==0) continue;
             alignas(64) double right[stride];
             unsigned t=o*stride;
-            #pragma omp simd
-            for (unsigned k=0;k<stride;++k) right[k]=weights[k]*mid[t+k];
+            if constexpr (order==Tail::printed) {
+                #pragma omp simd
+                for (unsigned k=0;k<stride;++k) right[k]=weights[k]*mid[t+k];
+            }
             auto const* block=matrix+t*base;
             double sum=0;
             for (unsigned n=0;n<base;++n) {
                 if (weights[n]==0) continue;
                 double dot=0;
                 auto const* row=block+n*stride;
-                #pragma omp simd reduction(+:dot)
-                for (unsigned k=0;k<stride;++k) dot+=right[k]*row[k];
+                if constexpr (order==Tail::printed) {
+                    #pragma omp simd reduction(+:dot)
+                    for (unsigned k=0;k<stride;++k) dot+=right[k]*row[k];
+                } else {
+                    auto const* rightRow=mid+t*base+n*stride;
+                    #pragma omp simd reduction(+:dot)
+                    for (unsigned k=0;k<stride;++k) dot+=weights[k]*rightRow[k]*row[k];
+                }
                 sum+=weights[n]*start[t+n]*stop[t+n]*dot;
             }
             result+=weights[o]*sum;
         }
         return result;
+    }
+
+    double integrate(Shared const& shared,Availability weights) const {
+        return tail==Tail::printed?integral<Tail::printed>(shared,weights):integral<Tail::exchanged>(shared,weights);
     }
 
     std::vector<double> table() const {

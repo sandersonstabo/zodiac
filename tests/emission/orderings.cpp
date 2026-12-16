@@ -5,7 +5,7 @@
 using namespace emission;
 using namespace emission::ordering;
 
-int main() {
+void check(Tail tail) {
     constexpr unsigned b=9;
     Stream rng(6189);
     linkage::Model model(b,5);
@@ -17,7 +17,7 @@ int main() {
             for (unsigned k=0;k<b;++k) v[j+k]/=sum;
         }
     }
-    LetterTensor t(model);
+    LetterTensor t(model,tail);
     auto prior=t.table();
     auto mixed=symmetrize(b,prior);
     std::array<double,512> blocks{};
@@ -34,6 +34,7 @@ int main() {
         }
         std::string plaintext;
         for (auto i:{0,1,2,3,4,5,4,6,4,7,2,0,6}) plaintext+=s[i];
+        if (tail==Tail::exchanged) std::swap(plaintext[9],plaintext[10]);
         auto w=languageWeight(model,plaintext);
         blocks[mask]+=w;
         w*=mult[s[2]-'A']*mult[s[4]-'A']*mult[s[5]-'A'];
@@ -69,4 +70,9 @@ int main() {
     auto a=batch.sample(.25),c=batch.sample(.5),d=batch.sample(.25);
     batch.verify();
     assert(a==.25 && c==.5 && d==.25);
+}
+
+int main() {
+    check(Tail::printed);
+    check(Tail::exchanged);
 }

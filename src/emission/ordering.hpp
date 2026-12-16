@@ -49,7 +49,7 @@ inline double slice(LetterTensor const& t,Shared const& x,Availability available
         if (!available[o] || o==n) continue;
         double u=t.opening[radix(b,e,z,a,o)*d+n]*t.ending[radix(b,m,h,a,o)*d+n];
         auto left=t.bridge.data()+radix(b,e,z,o,n)*d;
-        auto right=t.center.data()+radix(b,z,m,h,o)*d;
+        auto right=t.centerRow(z,m,h,o,n);
         double dot=0;
         #pragma omp simd reduction(+:dot)
         for (unsigned k=0;k<d;++k) dot+=available[k]*left[k]*right[k];

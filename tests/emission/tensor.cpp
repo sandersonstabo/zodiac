@@ -3,7 +3,7 @@
 
 using namespace emission;
 
-void check(int span) {
+void check(int span,Tail tail) {
     unsigned b=9;
     Stream random(1234+span);
     linkage::Model model(b,span);
@@ -16,7 +16,7 @@ void check(int span) {
         }
     }
     model.validate();
-    LetterTensor tensor(model);
+    LetterTensor tensor(model,tail);
     auto exact=tensor.table();
     std::vector<double> truth(exact.size()),adjusted(exact.size());
     Availability available=allSlots(b);
@@ -26,6 +26,7 @@ void check(int span) {
         auto [a,e,n,z,o,k,m,h,r]=std::array<char,9>{names[0],names[1],names[2],names[3],names[4],names[5],
                                                      names[6],names[7],names[8]};
         std::string x{a,e,n,z,o,k,o,m,o,h,n,a,m};
+        if (tail==Tail::exchanged) std::swap(x[9],x[10]);
         unsigned code=0;
         for (char c:{h,a,m,e,z}) code=b*code+c-'A';
         double p=languageWeight(model,x);
@@ -68,8 +69,6 @@ void check(int span) {
 }
 
 int main() {
-    check(1);
-    check(3);
-    check(4);
-    check(5);
+    for (Tail tail:{Tail::printed,Tail::exchanged})
+        for (int span:{1,3,4,5}) check(span,tail);
 }
