@@ -338,6 +338,10 @@ example : Zodiac.Precedence.Totals := Zodiac.Precedence.totals
 example : Zodiac.Planting.Calibration := Zodiac.Planting.calibration
 example : Zodiac.Planting.Bound := Zodiac.Planting.bound
 
+example : Zodiac.Substitution.Coefficient := Zodiac.Substitution.coefficient
+example : Zodiac.Substitution.Product := Zodiac.Substitution.product
+example : Zodiac.Substitution.Normalized := Zodiac.Substitution.normalized
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
