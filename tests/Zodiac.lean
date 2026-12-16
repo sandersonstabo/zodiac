@@ -645,6 +645,12 @@ example : Zodiac.Sections.Size := Zodiac.Sections.size
 example : Zodiac.Sections.Condition := Zodiac.Sections.condition
 example : Zodiac.Sections.Count := Zodiac.Sections.count
 
+example : Zodiac.Local.Budget := Zodiac.Local.budget
+example : Zodiac.Local.Restriction := Zodiac.Local.restriction
+example : Zodiac.Local.Applies := Zodiac.Local.applies
+example : Zodiac.Local.Alone := Zodiac.Local.classification
+example : Zodiac.Local.Irredundant := Zodiac.Local.irredundant
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
