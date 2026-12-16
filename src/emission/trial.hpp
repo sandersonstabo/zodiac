@@ -34,6 +34,41 @@ inline std::string shift(std::string y,std::string_view links,unsigned step) {
     return y;
 }
 
+class Exchange {
+    std::array<unsigned,5> source;
+    explicit Exchange(std::array<unsigned,5> p):source(p) {}
+public:
+    static std::vector<Exchange> alternatives() {
+        std::array<unsigned,5> p{0,1,2,3,4};
+        std::vector<Exchange> all{Exchange(p)};
+        while (std::next_permutation(p.begin(),p.end())) {
+            unsigned fixed=0;
+            bool self=true;
+            for (unsigned i=0;i<p.size();++i) {
+                fixed+=p[i]==i;
+                self&=p[p[i]]==i;
+            }
+            if (self && fixed==1) all.push_back(Exchange(p));
+        }
+        return all;
+    }
+
+    unsigned code() const {
+        unsigned n=0;
+        for (auto i:source) n=n*10+i+1;
+        return n;
+    }
+
+    std::string apply(std::string y,std::string_view links) const {
+        if (links.size()!=source.size()) throw std::invalid_argument("Expected five shared signs");
+        for (auto& c:y) {
+            auto i=links.find(c);
+            if (i!=links.npos) c=links[source[i]];
+        }
+        return y;
+    }
+};
+
 enum class Tier { exact, right, left, single, other };
 
 inline Tier classify(std::string_view x,std::string_view y,std::string_view links) {

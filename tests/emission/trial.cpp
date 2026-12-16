@@ -5,6 +5,21 @@ using namespace emission;
 
 int main() {
     auto target=examples("target",1).at(0);
+    auto changes=trial::Exchange::alternatives();
+    bool selected=false;
+    std::vector<unsigned> keys;
+    for (auto const& swap:changes) {
+        auto links=trial::common(target.y,target.x);
+        auto y=swap.apply(target.y,links);
+        if (swap.code()==52431) {
+            assert(trial::common(y,target.x)=="zAEM[");
+            selected=true;
+        }
+        assert(swap.apply(y,links)==target.y);
+        assert(std::find(keys.begin(),keys.end(),swap.code())==keys.end());
+        keys.push_back(swap.code());
+    }
+    assert(selected && keys.size()==16);
     std::array<std::string,5> orders{"[AMEz","AE[zM","EzAM[","zME[A","M[zAE"};
     for (unsigned i=0;i<orders.size();++i) {
         auto y=trial::shift(target.y,trial::common(target.x,target.y),i);
@@ -16,6 +31,19 @@ int main() {
         for (auto const& item:trial::examples(code)) {
             auto const& p=item.pair;
             auto links=item.links();
+            auto ordered=trial::common(p.y,p.x);
+            for (auto const& swap:changes) {
+                auto y=swap.apply(p.y,ordered);
+                unsigned fixed=0;
+                for (auto a:ordered) fixed+=y[p.y.find(a)]==a;
+                assert(fixed==(swap.code()==12345?5:1));
+                assert(swap.apply(y,ordered)==p.y);
+                auto original=Observation(p.y,""),other=Observation(y,"");
+                for (size_t t=0;t<p.y.size();++t) {
+                    assert(original.path[t].id==other.path[t].id);
+                    if (ordered.find(p.y[t])==ordered.npos) assert(y[t]==p.y[t]);
+                }
+            }
             auto existing=message.window(p.start-1,13);
             assert(item.possible(m));
             assert(Solution(code).decode(p.x)==existing.literal);
