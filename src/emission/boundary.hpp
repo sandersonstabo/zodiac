@@ -121,9 +121,9 @@ struct Training {
         }
     }
 
-    linkage::Model fitted(bool after) const {
-        language::Model g(sources.train),a(sources.letters);
-        linkage::Model p(g,a,5,.25);
+    void condition(linkage::Model& p,language::Model const& g,language::Model const& a,
+                   bool after,double mix) const {
+        if (p.degree!=5 || p.base!=26 || mix<0 || mix>1) throw std::invalid_argument("Invalid boundary model");
         for (unsigned len=1;len<=4;++len) {
             auto& table=p.probabilities[len];
             for (unsigned i=0;i<table.size();++i) {
@@ -135,11 +135,17 @@ struct Training {
                 }
                 std::string_view context(text.data(),len-1);
                 auto c=char('A'+i%26);
-                table[i]=.75*common.probability(len,i,g.probability(context,c),after)+
-                         .25*author.probability(len,i,a.probability(context,c),after);
+                table[i]=(1-mix)*common.probability(len,i,g.probability(context,c),after)+
+                         mix*author.probability(len,i,a.probability(context,c),after);
             }
         }
         p.validate();
+    }
+
+    linkage::Model fitted(bool after) const {
+        language::Model g(sources.train),a(sources.letters);
+        linkage::Model p(g,a,5,.25);
+        condition(p,g,a,after,.25);
         return p;
     }
 };
