@@ -97,14 +97,14 @@ theorem clean (k : Key Char) (h : Given m) :
     have := h.2.1
     omega
 
-theorem extend (h : Given (pins p)) (sound : Sound k) (viable : Supports k (pins p)) :
-    Works k p := by
+theorem realize (h : Given m) (sound : Sound k) (viable : Supports k m) :
+    ∃ j : Key Char, z13.map j = z13.map k ∧ Matches j m ∧ Cycling j ∧ Upper j (z13 ++ z32) := by
   obtain ⟨nd,covered,len⟩ := clean k h
-  have good : Compatible (attach k (pins p)) := by
+  have good : Compatible (attach k m) := by
     intro a
     apply Inside.allowed
-    have inside (c : Char) (hc : c ∈ fiber (attach k (pins p)) a) :
-        c ∈ group k a ∨ (c,a) ∈ pins p := by
+    have inside (c : Char) (hc : c ∈ fiber (attach k m) a) :
+        c ∈ group k a ∨ (c,a) ∈ m := by
       rw [fiber_iff,attached] at hc
       exact hc.imp group_iff.mpr And.left
     by_cases ha : a ∈ units
@@ -123,7 +123,7 @@ theorem extend (h : Given (pins p)) (sound : Sound k) (viable : Supports k (pins
     · exact (eq i seen).trans (viable.1 (i,a) hi seen)
     exact matchAll (i,a) ((attached _ _).mpr (.inr ⟨hi,seen⟩))
   intro i _
-  by_cases w : i ∈ signs (attach k (pins p))
+  by_cases w : i ∈ signs (attach k m)
   · obtain ⟨a,ha⟩ := sign_iff.mp w
     have same : j i = a := matchAll (i,a) ha
     rw [same]
@@ -131,5 +131,8 @@ theorem extend (h : Given (pins p)) (sound : Sound k) (viable : Supports k (pins
     · exact h2 ▸ sound.1 i h1
     exact domain.2.2.2.2.2.2 (h.2.2 (value_iff.mpr ⟨i,h1⟩))
   exact other i w
+
+theorem extend (h : Given (pins p)) (sound : Sound k) (viable : Supports k (pins p)) :
+    Works k p := realize h sound viable
 
 end Zodiac.Covering

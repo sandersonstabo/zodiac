@@ -41,32 +41,36 @@ theorem escape (k : Key Char) : ∃ q ∈ options, ∀ a ∈ q.2, a ∉ few k :=
     exact ⟨((17,11),['H']),by decide +kernel,by simpa using h⟩
   exact ⟨((12,19),['D']),by decide +kernel,by simpa using d⟩
 
-theorem placeQuiet {k : Key Char} (h : Sound k) (avoid : Avoids k) :
-    ∃ p ∈ core, p ∈ basis ∧ Works k p := by
-  obtain ⟨⟨p,letters⟩,hp,fresh⟩ := escape k
-  obtain ⟨main,mem,given,apart,good⟩ := choices _ hp
-  refine ⟨p,mem,main,extend given h ⟨fun x hx h1 => False.elim (apart x hx h1),?_⟩⟩
+theorem coreOption {k : Key Char} (good : Sound k) (avoid : Avoids k) {p f}
+    (hp : (p,f) ∈ options) (free : ∀ a ∈ f, a ∉ few k) : Works k p := by
+  obtain ⟨_,_,given,apart,inside⟩ := choices _ hp
+  refine extend given good ⟨fun t ht h => False.elim (apart t ht h),?_⟩
   intro a ha
-  obtain ⟨c,hc,inside⟩ := accepts_iff.mp (good a ha)
+  obtain ⟨c,hc,sub⟩ := accepts_iff.mp (inside a ha)
   refine ⟨c,hc,?_⟩
   intro i hi
-  apply inside
+  apply sub
   rcases List.mem_append.mp hi with old|fixed
   · apply List.mem_append_left
-    obtain ⟨inShort,eq⟩ := group_iff.mp old
-    have outside : i ∉ "AN0M".toList := fun z => avoid i z (eq.symm ▸ ha)
-    have only : i ∈ ['E','z','K','['] := by
-      have split : ∀ x ∈ inner, x ∈ "AN0M".toList ∨ x ∈ ['E','z','K','['] := by decide +kernel
-      exact (split i inShort).resolve_left outside
+    obtain ⟨mem,eq⟩ := group_iff.mp old
+    have out : i ∉ "AN0M".toList := fun e => avoid _ e (eq.symm ▸ ha)
+    have split : ∀ x ∈ inner, x ∉ "AN0M".toList → x ∈ ['E','z','K','['] := by decide +kernel
+    have v := split _ mem out
     unfold limit
     split
     next chosen =>
-      have none : a ∉ few k := fresh a chosen
+      have none := free a chosen
       simp [few] at none
-      simp at only ⊢
+      simp at v ⊢
       grind
-    exact only
+    exact v
   exact List.mem_append_right _ fixed
+
+theorem placeQuiet {k : Key Char} (h : Sound k) (avoid : Avoids k) :
+    ∃ p ∈ core, p ∈ basis ∧ Works k p := by
+  obtain ⟨⟨p,letters⟩,hp,fresh⟩ := escape k
+  obtain ⟨main,mem,_⟩ := choices _ hp
+  exact ⟨p,mem,main,coreOption h avoid hp fresh⟩
 
 theorem avoidance : Avoidance := by
   intro k upper cyclesOk

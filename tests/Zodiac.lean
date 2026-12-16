@@ -204,6 +204,10 @@ example : Zodiac.Covering.Avoidance := Zodiac.Covering.avoidance
 example : Zodiac.Covering.Complete := Zodiac.Covering.complete
 example : Zodiac.Covering.Minimal := Zodiac.Covering.minimal
 
+example : Zodiac.Choices.Family := Zodiac.Choices.family
+example : Zodiac.Choices.Census := Zodiac.Choices.census
+example : Zodiac.Choices.Essential := Zodiac.Choices.essential
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
