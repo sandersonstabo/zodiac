@@ -47,10 +47,11 @@ public:
     }
 };
 
-inline std::string text(Assignment const& key,unsigned second,unsigned tenth) {
-    auto [a,n,z,o,m,b,u,v]=key;
+inline std::string text(Factorization const& model,Assignment key,unsigned second,unsigned hook) {
+    key[6]=second;
+    key[7]=hook;
     std::string value;
-    for (auto c:{a,second,n,z,o,b,o,m,o,tenth,n,a,m}) value+=char('A'+c);
+    for (char s:model.signs) value+=char('A'+key.at(model.alphabet.find(s)));
     return value;
 }
 
@@ -63,7 +64,8 @@ inline std::string opening(unsigned base,unsigned index) {
     return value;
 }
 
-inline void complete(Best& best,double* starts,Assignment const& key,unsigned available,Prior const& f) {
+inline void complete(Best& best,double* starts,Assignment const& key,unsigned available,Prior const& f,
+                     Factorization const& model) {
     auto const& e=f.variable[0];
     auto const& h=f.variable[1];
     double total=0,largest=0,maximum=0;
@@ -85,7 +87,7 @@ inline void complete(Best& best,double* starts,Assignment const& key,unsigned av
         for (unsigned rest=available^(1u<<i);rest;rest&=rest-1) {
             auto j=std::countr_zero(rest);
             double mass=score*h[j];
-            if (mass>=best.minimum()) best.add({text(key,i,j),mass});
+            if (mass>=best.minimum()) best.add({text(model,key,i,j),mass});
         }
     }
 }
@@ -122,7 +124,7 @@ inline Result find(Factorization const& f,unsigned size) {
                         for (unsigned k=0;k<b;++k) if (m!=k && (free&(1u<<k))) {
                             Assignment key{a,n,z,o,m,k,0,0};
                             auto possible=free^(1u<<m)^(1u<<k);
-                            complete(local,prefixes.data()+cell,key,possible,f.evaluate(key));
+                            complete(local,prefixes.data()+cell,key,possible,f.evaluate(key),f);
                             ++count;
                         }
                 }

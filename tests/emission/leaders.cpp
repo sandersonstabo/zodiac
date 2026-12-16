@@ -5,7 +5,7 @@
 
 using namespace emission;
 
-void check(unsigned span,bool flat) {
+void check(unsigned span,bool flat,std::string const& cipher="AENz0K0M0[NAM") {
     unsigned base=9;
     Stream random(1983+span);
     linkage::Model model(base,span);
@@ -18,14 +18,14 @@ void check(unsigned span,bool flat) {
         }
     }
     model.validate();
-    Factorization factors(model,"AENz0K0M0[NAM","ANz0MK","E[");
+    Factorization factors(model,cipher,"ANz0MK","E[");
     auto found=leaders::find(factors,137);
     std::string names="ABCDEFGHI";
     std::vector<leaders::Entry> candidates;
     std::map<std::string,double> prefixes;
     do {
         std::string word;
-        for (unsigned i:{0,1,2,3,4,5,4,6,4,7,2,0,6}) word+=names[i];
+        for (char c:cipher) word+=names.at(std::string_view("AENz0KM[").find(c));
         double p=languageWeight(model,word);
         prefixes[word.substr(0,5)]+=p;
         candidates.push_back({word,p});
@@ -48,4 +48,7 @@ int main() {
     check(1,true);
     check(3,false);
     check(5,false);
+    check(3,false,"AENz0K0M0N[AM");
+    check(5,false,"AENz0K0MN0[AM");
+    check(5,false,"AENz0K0M[N0AM");
 }

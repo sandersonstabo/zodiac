@@ -37,8 +37,10 @@ struct Factorization {
         if (alphabet.size()!=8 || Observation(alphabet,"").labels.size()!=8 ||
             (loose.size()!=2 && loose.size()!=3) || Observation(signs,"").labels.size()!=8)
             throw std::invalid_argument("Expected eight signs with two or three free");
+        auto neighborhood=signs.size()==13 && signs.starts_with("AENz0K0M") && signs.ends_with("AM") &&
+            std::ranges::is_permutation(std::string_view(signs).substr(8,3),std::string_view("0[N"));
         if (anchors.first.size()!=3 || anchors.last.size()!=3 || !core.starts_with("ANz0M") ||
-            (core.size()==6 ? alphabet[5] : alphabet[6])!='K' || signs!="AENz0K0M0[NAM")
+            (core.size()==6 ? alphabet[5] : alphabet[6])!='K' || !neighborhood)
             throw std::invalid_argument("Incompatible Z13 query");
         for (unsigned j=0;j<signs.size();++j) {
             unsigned length=std::min<size_t>(j+1+cue.size(),p.degree);
@@ -237,6 +239,7 @@ struct Marginal {
 };
 
 inline std::vector<Marginal> marginalize(Factorization const& f,std::vector<WheelTable> const& wheels) {
+    if (f.signs.substr(10)!="NAM") throw std::invalid_argument("The last anchor requires signs N A M");
     size_t parts=f.base*f.base,inner=linkage::cells(f.base,f.core.size()-2);
     std::vector<std::vector<Marginal>> chunks(parts,std::vector<Marginal>(wheels.size()));
     #pragma omp parallel for schedule(dynamic,1)
