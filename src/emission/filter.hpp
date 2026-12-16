@@ -139,6 +139,7 @@ public:
             if (j==data.boundary) for (auto& s:at) reset(s);
             double total=0,sq=0;
             for (unsigned k=0;k<n;++k) {
+                if (weights[k]==0) continue;
                 auto z=advance(at[k],data.path[j],pos,rng);
                 double a=weights[k]*=z;
                 total+=a;
@@ -156,7 +157,7 @@ public:
                 prev=n;
             }
         }
-        for (unsigned k=0;k<n;++k) project(at[k],weights[k]/prev);
+        for (unsigned k=0;k<n;++k) if (weights[k]>0) project(at[k],weights[k]/prev);
         return out;
     }
 };
