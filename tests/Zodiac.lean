@@ -192,6 +192,9 @@ example : Zodiac.Spacing.Certified := Zodiac.Spacing.certified
 
 example : Zodiac.Spacing.Normalization := Zodiac.Spacing.normalization
 
+example : Zodiac.Blind.Optimal := Zodiac.Blind.optimal
+example : Zodiac.Blind.Selection := Zodiac.Blind.selection
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
