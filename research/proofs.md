@@ -101,6 +101,16 @@ The [completion study](completion.md) proves the exact number of complete upperc
 
 [Appearances](../src/Zodiac/Appearances/Statements.lean) proves the two-variable inversion that [the complete-key study](mass.md) uses to count coinciding placements only once. [Narrow](../src/Zodiac/Narrow/Statements.lean) proves the three-parameter description and exact count of the 6,069 possible readings for the [smallest nonempty placement](narrow.md).
 
+## Word models and spelling
+
+[Mixture](../src/Zodiac/Mixture/Statements.lean) proves the whole-path averaging identity and a lower bound for retention of each component. It also gives a counterexample to unrestricted odds rescaling. [Spacing](../src/Zodiac/Spacing/Statements.lean) proves the substitution counts under a partial observation and how they compose across adjacent text. [Blind](../src/Zodiac/Blind/Statements.lean) proves optimality from the stated row and column costs and checks which candidates in the [fixed screens](sign-check.md) strictly improve the cyclic schedule. The linguistic screens are inputs.
+
+[Boxes](../src/Zodiac/Boxes/Statements.lean) treats general sets of permitted letters, proves the emission count for zero or one discrepancy and gives an addition rule for disjoint alternatives. [Bounds](../src/Zodiac/Bounds/Statements.lean) proves that bounds on exact paths and paths within one change compose across adjacent words and remain valid after summing. The resulting pruning condition retains ties. The [computed word scores](short-words.md) are separate measurements.
+
+## All possible placements of two unit words
+
+[Covering](../src/Zodiac/Covering/Statements.lean) proves that exactly 22 of the 420 placements suffice to cover the short readings, and proves the lower bound. [Choices](../src/Zodiac/Choices/Statements.lean) characterizes every smallest selection, counts the 172,800 distinct sets, and identifies the eleven choices that cannot be removed even if larger selections are allowed. [Panel](../src/Zodiac/Panel/Statements.lean) replaces the existential test by 19 rows of allowed letters and a fixed list of conflicts. [Total](../src/Zodiac/Panel/Total.lean) proves that the union contains 23,023,311,208 short texts. The [explanation](covering.md) distinguishes a cover of short readings from the set of complete pairs.
+
 ## Rechecking the work
 
 Use the version in [lean-toolchain](../lean-toolchain) from the [Lean releases](https://github.com/leanprover/lean4/releases). Run these from the project root with that toolchain on PATH.
