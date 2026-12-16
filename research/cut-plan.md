@@ -1,0 +1,7 @@
+# Can one repeated piece account for a preferred short reading?
+
+In the [boundary search](breaks-plan.md) the two five-letter models give the same X at the placement INCHES at 12, RADIANS at 18, with actual inventories and five shared letters. X begins OVERA, and both long readings finish OVERALL. The match of the first five letters of X to Y26–30 is imposed by design. A score that rewards both copies could help OVERA twice.
+
+Keep every key constraint and literal term. First omit X1–5 from language scoring, scoring the open left edge at X6 from the ordinary unspaced model. Then restore X and omit Y26–30 instead. Keep the remaining words and token boundaries. Treat the new exposed sides of a cut as having no known boundary, with no score for any transition through the cut. This is deliberately stronger than subtracting the probability of a common prefix. It tests the continuation in OVERALL as well. Use the ordinary word-start model on the retained whole ends. Compare the two inventories together as in the original search. No claim about a specific meaning of NAME is part of the test.
+
+Retain the first eight full pairs for the target and for each of the other eight placements under the same five links, including the two for which the last S of RADIANS is at Y26. Compare scores within each placement only. Separately evaluate what the term and key assumptions fix in the shared winners. Check the counterfactuals against how often NAME occurs at any offset in the solved-window controls and in all compatible X readings of the target placement if practical.
