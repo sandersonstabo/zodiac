@@ -245,6 +245,11 @@ example : Zodiac.Regions.Unique := Zodiac.Regions.unique
 example : Zodiac.Regions.Distinguish := Zodiac.Regions.distinguish
 example : Zodiac.Regions.Tagged := Zodiac.Regions.tagged
 
+example : Zodiac.Orders.Inverse := Zodiac.Orders.inverse
+example : Zodiac.Orders.Population := Zodiac.Orders.population
+example : Zodiac.Orders.Fixed := Zodiac.Orders.fixed
+example : Zodiac.Orders.Routes := Zodiac.Orders.routes
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
