@@ -1,0 +1,15 @@
+# Unknown numbers of signs per letter
+
+In the [recovery trial](recovery-plan.md), borrowing exact counts from the other solved cipher can make the true plaintext impossible. Only nine of the 20 primary Z408 examples and four of the 35 primary Z340 examples admit the correct plaintext under the borrowed counts. This is a support check independent of the choice of language distribution. The first Brown run also shows a difference in recovery between borrowed and own counts.
+
+## Alternative
+
+Retain the reading-order noise of the borrowed key. For each of the 26 letters independently, put positive weight on each count m from one to seven. If the adjusted count from the borrowed key is c, use probability proportional to b raised to −|m−c|. Use b=4 first, then b=2 for a wider alternative. Letters can have different numbers of signs. The mean total count is 61.77 or 71.87 for the two centers at b=4 and 71.31 or 79.20 at b=2. There is no conditioning on a specific total inventory. Both choices raise the expected size because there are many more letters at the lower bound than at the upper bound.
+
+Store, for each letter, its probability over counts after the evidence so far. Average the possible next-sign probabilities over counts. After an event, weight each component by its event probability, normalize and advance the states with nonzero mass. A fresh start of the long message keeps the slot assignments already made and their posterior over counts. The short message still uses the restricted rule. A single distinct sign for a short-message letter gives the same evidence under every possible count. Compare the incremental probabilities against direct per-letter sums over the seven counts on complete histories. Check the finite-sum identities in Lean.
+
+## What would improve the method?
+
+Repeat the [same blinded comparisons](recovery-plan.md) with both values of b centered on the other cipher and the same four language settings. Use the 55 primary pairs first and the exact profile subset second. Keep the same numbers of particles and groups. Assess the same squared probability score on the five shared letters. Compare to X alone, wrong links, borrowing exact counts and using the message's own counts. Report the paired differences across short starts and give separate results for the pairs the borrowed exact counts do and do not support. Also compare log probabilities of the observed joint pattern and how often its real links beat all four controls. The two mixtures were proposed after seeing the support failure. The examples are reused and heavily overlap.
+
+For the target, compare marginal letter predictions using the two borrowed inventories, the adaptive counts and the short-only baseline. Compare to rotations of the true links, retaining the same internal repetition patterns. Report changes that survive both corpora and both context spans. Any evidence regarding the size of the alphabet remains model dependent. Do not use the fixed-alphabet likelihood ratio on an average with a varying total number of signs.
