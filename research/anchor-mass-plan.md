@@ -1,0 +1,9 @@
+# Does Z13 itself favor NOT and MAN?
+
+In the [short-message sum](short-plan.md) NOT in cells 4–6 and MAN in cells 11–13 have low absolute mass. A pair of preselected trigrams can also be rare in English. The question is how seeing the sign pattern changes the probability. The [source](anchors.md) suggested these letters after inspecting Z13, so treat the results as descriptive.
+
+For each model use two initial contexts, empty and MYNAMEIS without spaces. Limit the prefix memory to the context of the model. Require no word boundaries. Tabulate a four-by-four distribution of Hamming distances from NOT and MAN. First calculate it using the language process alone by summing out all letters. Then condition the same process on the printed Z13 pattern and each of the five sign-choice laws. The primary contrast is the probability of the exact pair after conditioning divided by its probability before conditioning. Also report each trigram alone, up to one and two combined differences and the conditional effect of adding MAN given NOT. Include all settings regardless of direction.
+
+Repeat the pair contrast with an observation error channel on these six sites. For a distance d use the likelihood (1−p)^(6−d) (p/25)^d, at p of 0.02, 0.05 and 0.10, plus zero as the literal control. These are sensitivity values for uncertain letters, independent of wheel noise. This does not describe dropped letters, word boundaries, or an empirically fitted spelling model.
+
+Check the empty-context results against the previous exact sums. For a small alphabet compare the language recurrence and all the conditional histogram cells to direct enumeration. Prove the distinction between an unconditional mass and a likelihood ratio for an arbitrary finite nonnegative table in Lean. These comparisons address the anchors in ordinary printed order. They cannot by themselves establish a reading of the whole message.
