@@ -651,6 +651,10 @@ example : Zodiac.Local.Applies := Zodiac.Local.applies
 example : Zodiac.Local.Alone := Zodiac.Local.classification
 example : Zodiac.Local.Irredundant := Zodiac.Local.irredundant
 
+example : Zodiac.Controls.Consistency := Zodiac.Controls.consistency
+example : Zodiac.Controls.Coverage := Zodiac.Controls.coverage
+example : Zodiac.Controls.Rejection := Zodiac.Controls.rejection
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
