@@ -570,6 +570,9 @@ example : Zodiac.Terms.BothForms := Zodiac.Terms.bothForms
 example : Zodiac.Projection.Criterion := Zodiac.Projection.criterion
 example : Zodiac.Projection.Cardinalities := Zodiac.Projection.cardinalities
 
+example : Zodiac.Projection.FourSites := Zodiac.Projection.fourSites
+example : Zodiac.Projection.Crossings := Zodiac.Projection.crossings
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

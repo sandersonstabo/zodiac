@@ -12,7 +12,7 @@ set_option synthInstance.maxSize 2048
 variable {k : Key Char} {p : SizeProfile} {pad extend : Bool} {u v w x y : Word} {r t : Nat} {a : Char} {i j n : Nat}
 variable {both : Bool} {b : Char}
 
-def middle := "GX6FDV".toList
+def middle := "TGX6FDVMRE#?H8%j".toList
 
 theorem interior (s : simultaneous pad extend x (z32.map k))
     (p : position (z32.map k) angle r) : ∃ c ∈ middle, k c = 'D' := by
@@ -29,16 +29,16 @@ theorem leaveD (w : witness k extend x) (f : fits k (small pad))
     {c : Char} (m : c ∈ middle) (e : k c = 'D') :
     'D' ∉ (signs.map k).take (leadingCount extend) := by
   obtain ⟨wheel,_,len,xs,ys⟩ := f 'D'
-  have privateSign : ∀ c ∈ middle, c ∈ z32 ∧ c ∉ signs ∧ c ∉ "CLPW".toList := by decide +kernel
-  have other : ∀ d ∈ "CLPW".toList, d ∈ z32 ∧ d ∉ signs := by decide +kernel
-  have only (a : Char) (ha : a ∈ signs) (b : Char) (hb : b ∈ "CLPW".toList)
+  have privateSign : ∀ c ∈ middle, c ∈ z32 ∧ c ∉ "AN0K".toList ∧ c ∉ "CLPW".toList := by decide +kernel
+  have other : ∀ d ∈ "CLPW".toList, d ∈ z32 ∧ d ∉ "AN0K".toList := by decide +kernel
+  have only (a : Char) (ha : a ∈ "AN0K".toList) (b : Char) (hb : b ∈ "CLPW".toList)
       (same : k b = k a) : k a ≠ 'D' := by
     intro eq
     obtain ⟨mc,ca,cb⟩ := privateSign c m
     obtain ⟨mb,ba⟩ := other b hb
     have wc := seenOnWheel xs ys (List.mem_append_right _ mc) e
     have wb := seenOnWheel xs ys (List.mem_append_right _ mb) (same.trans eq)
-    have wa := seenOnWheel xs ys (List.mem_append_left _ ((signsSeen a).mp ha)) eq
+    have wa := seenOnWheel xs ys (List.mem_append_left _ ((show "AN0K".toList ⊆ z13 by decide +kernel) ha)) eq
     have ac : a ≠ c := by rintro rfl; exact ca ha
     have ab : a ≠ b := by rintro rfl; exact ba ha
     have bc : b ≠ c := by rintro rfl; exact cb hb

@@ -300,3 +300,5 @@ import Zodiac.Terms.Trio
 import Zodiac.Terms.Conflict
 
 import Zodiac.Projection.Totals
+
+import Zodiac.Projection.Witnesses
