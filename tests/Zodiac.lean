@@ -696,6 +696,7 @@ example : Zodiac.Diagnosis.Robust := Zodiac.Diagnosis.robust
 example : Zodiac.Diagnosis.Reject := Zodiac.Diagnosis.reject
 example : Zodiac.Diagnosis.Attained := Zodiac.Diagnosis.attained
 example : Zodiac.Diagnosis.Exact := Zodiac.Diagnosis.classification
+example : Zodiac.Diagnosis.FalsePositive := Zodiac.Diagnosis.falsePositive
 
 run_cmd do
   let env ← getEnv
