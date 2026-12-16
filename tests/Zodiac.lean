@@ -375,6 +375,9 @@ example : Zodiac.Emission.Restart := Zodiac.Emission.restart
 example : Zodiac.Emission.ProbabilityLaw := Zodiac.Emission.probabilityLaw
 example : Zodiac.Emission.Forward := Zodiac.Emission.forward
 
+example : Zodiac.Emission.OrbitSymmetry := Zodiac.Emission.orbitSymmetry
+example : Zodiac.Emission.StepReversal := Zodiac.Emission.stepReversal
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

@@ -199,3 +199,5 @@ import Zodiac.Prefix.Totals
 import Zodiac.Diagonal.Singles
 
 import Zodiac.Emission.Law
+
+import Zodiac.Emission.Reversal
