@@ -378,6 +378,10 @@ example : Zodiac.Emission.Forward := Zodiac.Emission.forward
 example : Zodiac.Emission.OrbitSymmetry := Zodiac.Emission.orbitSymmetry
 example : Zodiac.Emission.StepReversal := Zodiac.Emission.stepReversal
 
+example : Zodiac.Emission.Cardinalities := Zodiac.Emission.cardinalities
+example : Zodiac.Emission.Tie := Zodiac.Emission.tie
+example : Zodiac.Emission.SpecificAlignment := Zodiac.Emission.specificAlignment
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
