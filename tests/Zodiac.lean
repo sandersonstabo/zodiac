@@ -719,6 +719,14 @@ example : Zodiac.Keyboard.Recovery := Zodiac.Keyboard.recovery
 example : Zodiac.Keyboard.Historical := Zodiac.Keyboard.historical
 example : Zodiac.Keyboard.Chances := Zodiac.Keyboard.chances
 
+example : Zodiac.LastRow.EndExclusion := Zodiac.LastRow.endExclusion
+example : Zodiac.LastRow.Classification := Zodiac.LastRow.classification
+example : Zodiac.LastRow.Examples := Zodiac.LastRow.examples
+example : Zodiac.LastRow.Relaxed := Zodiac.LastRow.relaxed
+example : Zodiac.LastRow.Pins := Zodiac.LastRow.pins
+example : Zodiac.LastRow.Printed := Zodiac.LastRow.printed
+example : Zodiac.LastRow.Both := Zodiac.LastRow.both
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
