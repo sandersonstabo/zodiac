@@ -29,6 +29,31 @@ inline std::vector<int> singleton() {
     return slots;
 }
 
+inline constexpr std::array<std::string_view,5> groups{"all","permutations","capitals","spacings","actual"};
+
+template<class F>
+void placements(F visit) {
+    auto slots = singleton();
+    std::array<bool,32> fixed{};
+    for (int i : actual) fixed[i] = true;
+    for (int a : slots) for (int e : slots) if (a != e)
+    for (int m : slots) if (m != a && m != e)
+    for (int h : slots) if (h != a && h != e && h != m)
+    for (int z : slots) if (z != a && z != e && z != m && z != h) {
+        Sites key{a,e,m,h,z};
+        visit(key, [&](auto add) {
+            add(0);
+            if (fixed[a] && fixed[e] && fixed[m] && fixed[h] && fixed[z]) add(1);
+            if (h == actual[3] && z == actual[4] &&
+                uppercase(signs[a]) && uppercase(signs[e]) && uppercase(signs[m])) {
+                add(2);
+                if (m == a+1 && z == e+2) add(3);
+            }
+            if (key == actual) add(4);
+        });
+    }
+}
+
 struct Choices {
     Set looser = 0;
     Set rotation = 0;

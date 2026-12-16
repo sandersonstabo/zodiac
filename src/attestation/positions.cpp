@@ -6,7 +6,6 @@
 
 namespace attestation::positions {
 using Path = std::filesystem::path;
-inline constexpr std::array<std::string_view,5> groups{"all","permutations","capitals","spacings","actual"};
 inline constexpr std::array<std::string_view,3> scores{"two","full","simple"};
 
 struct Counts {
@@ -50,25 +49,11 @@ void scan(Path const& table, Path const& out) {
         if (seen.insert(w).second) model.add(w);
     }
     if (!in.eof() || seen.empty()) throw std::invalid_argument("Invalid word list");
-    auto slots = singleton();
-    std::array<bool,32> fixed{};
-    for (int i : actual) fixed[i] = true;
     Counts totals;
-    for (int a : slots) for (int e : slots) if (a != e)
-    for (int m : slots) if (m != a && m != e)
-    for (int h : slots) if (h != a && h != e && h != m)
-    for (int z : slots) if (z != a && z != e && z != m && z != h) {
-        Sites key{a,e,m,h,z};
+    placements([&](Sites const& key, auto each) {
         auto v = model.classify(key);
-        totals.add(0,v);
-        if (fixed[a] && fixed[e] && fixed[m] && fixed[h] && fixed[z]) totals.add(1,v);
-        if (h == actual[3] && z == actual[4] &&
-            uppercase(signs[a]) && uppercase(signs[e]) && uppercase(signs[m])) {
-            totals.add(2,v);
-            if (m == a+1 && z == e+2) totals.add(3,v);
-        }
-        if (key == actual) totals.add(4,v);
-    }
+        each([&](int group) {totals.add(group,v);});
+    });
     totals.write(out,model);
 }
 }
