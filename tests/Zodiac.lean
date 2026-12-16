@@ -735,6 +735,11 @@ example : Zodiac.Visible.Family := Zodiac.Visible.family
 example : Zodiac.Flips.Physical := Zodiac.Flips.physical
 example : Zodiac.Flips.Individual := Zodiac.Flips.individual
 
+example : Zodiac.Survivor.Attained := Zodiac.Survivor.attained
+example : Zodiac.Survivor.Domains := Zodiac.Survivor.domains
+example : Zodiac.Survivor.Robust := Zodiac.Survivor.robust
+example : Zodiac.Survivor.Counts := Zodiac.Survivor.counts
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
