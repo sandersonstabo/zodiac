@@ -225,6 +225,9 @@ example : Zodiac.Repairs.Sharp := Zodiac.Repairs.sharp
 example : Zodiac.Repairs.Circle := Zodiac.Repairs.circle
 example : Zodiac.Repairs.Example := Zodiac.Repairs.examplePhrase
 
+example : Zodiac.Sites.Necessary := Zodiac.Sites.necessary
+example : Zodiac.Sites.Full := Zodiac.Sites.full
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
