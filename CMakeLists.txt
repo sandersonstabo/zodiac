@@ -536,7 +536,7 @@ if(BUILD_TESTING)
     add_test(NAME filter COMMAND test_filter WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
 
-foreach(name IN ITEMS measure target links merge predict marginal)
+foreach(name IN ITEMS measure target links merge predict marginal anchors)
     add_executable(emission_${name} src/emission/${name}.cpp)
     if(OpenMP_CXX_FOUND)
         target_link_libraries(emission_${name} PRIVATE OpenMP::OpenMP_CXX)

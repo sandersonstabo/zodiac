@@ -6,11 +6,17 @@ namespace emission {
 using Axis=std::array<double,26>;
 using Assignment=std::array<unsigned,8>;
 using Mask=std::array<unsigned,26>;
+using Distances=std::array<std::array<double,4>,4>;
+
+struct Anchors {
+    std::string first,last;
+};
 
 struct Factor {
     double const* table;
     std::array<unsigned,8> stride{};
     unsigned marginal;
+    unsigned offset{};
 };
 
 struct Prior {
@@ -21,18 +27,31 @@ struct Prior {
 struct Factorization {
     std::string signs,core,loose,alphabet;
     unsigned base;
+    Anchors anchors;
     std::vector<Factor> parts;
 
-    Factorization(linkage::Model const& p,std::string s,std::string fixed,std::string free)
-        :signs(std::move(s)),core(std::move(fixed)),loose(std::move(free)),alphabet(core+loose),base(p.base) {
+    Factorization(linkage::Model const& p,std::string s,std::string fixed,std::string free,
+                  std::string_view cue={},Anchors query={"NOT","MAN"})
+        :signs(std::move(s)),core(std::move(fixed)),loose(std::move(free)),alphabet(core+loose),base(p.base),
+         anchors(std::move(query)) {
         if (alphabet.size()!=8 || Observation(alphabet,"").labels.size()!=8 ||
             (loose.size()!=2 && loose.size()!=3) || Observation(signs,"").labels.size()!=8)
             throw std::invalid_argument("Expected eight signs with two or three free");
+        if (anchors.first.size()!=3 || anchors.last.size()!=3 || !core.starts_with("ANz0M") ||
+            (core.size()==6 ? alphabet[5] : alphabet[6])!='K' || signs!="AENz0K0M0[NAM")
+            throw std::invalid_argument("Incompatible Z13 query");
         for (unsigned j=0;j<signs.size();++j) {
-            unsigned length=std::min(j+1,unsigned(p.degree));
+            unsigned length=std::min<size_t>(j+1+cue.size(),p.degree);
             Factor f{p.probabilities[length].data(),{},3};
             unsigned step=1;
             for (unsigned k=0;k<length;++k) {
+                if (k>j) {
+                    unsigned c=cue[cue.size()+j-k]-'A';
+                    if (c>=base) throw std::invalid_argument("Unexpected context letter");
+                    f.offset+=c*step;
+                    step*=base;
+                    continue;
+                }
                 auto a=alphabet.find(signs[j-k]);
                 if (a==alphabet.npos) throw std::invalid_argument("Unexpected sign");
                 f.stride[a]+=step;
@@ -51,7 +70,7 @@ struct Factorization {
         Prior result;
         for (unsigned j=0;j<loose.size();++j) result.variable[j].fill(1);
         for (auto const& part:parts) {
-            unsigned offset=0;
+            unsigned offset=part.offset;
             for (unsigned j=0;j<core.size();++j) offset+=part.stride[j]*key[j];
             if (part.marginal==3) result.scale*=part.table[offset];
             else {
@@ -170,7 +189,7 @@ struct Marginal {
     double mass{};
     std::array<Axis,8> scores{};
     std::array<std::array<double,26>,26> am{};
-    double notMan{},endsMan{},hasNot{};
+    Distances distance{};
 
     void add(Factorization const& f,WheelTable const& profile,Assignment const& key,Mask const& used,
              Prior const& factors) {
@@ -182,39 +201,33 @@ struct Marginal {
         if (!base) return;
         Weights w;
         w.populate(factors,profile,used);
-        double m;
+        double m,matched=0;
+        unsigned target=f.anchors.first[2]-'A';
         if (profile.count==5) {
             m=w.triple<1,2,4>(f.base,base,scores[5]);
-            w.triple<2,1,4>(f.base,base,scores[6]);
+            Axis middle{};
+            w.triple<2,1,4>(f.base,base,middle);
+            for (unsigned i=0;i<f.base;++i) scores[6][i]+=middle[i];
+            if (target<f.base) matched=middle[target];
             w.triple<4,1,2>(f.base,base,scores[7]);
         } else {
             m=w.pair<1,2>(f.base,base,scores[6]);
+            if (key[5]==target) matched=m;
             w.pair<2,1>(f.base,base,scores[7]);
         }
         mass+=m;
         for (unsigned j=0;j<profile.count;++j) scores[j][key[j]]+=m;
         am[key[0]][key[4]]+=m;
-        if (f.base==26 && f.core.starts_with("ANz0M")) {
-            bool end=key[1]=='M'-'A' && key[0]==0 && key[4]=='N'-'A';
-            if (end) endsMan+=m;
-            if (key[2]=='N'-'A' && key[3]=='O'-'A') {
-                double value=0;
-                if (profile.count==5) {
-                    Axis row{};
-                    w.triple<2,1,4>(f.base,base,row);
-                    value=row['T'-'A'];
-                } else if (key[5]=='T'-'A') value=m;
-                hasNot+=value;
-                if (end) notMan+=value;
-            }
-        }
+        auto const& q=f.anchors;
+        unsigned d=(key[2]+'A'!=q.first[0])+(key[3]+'A'!=q.first[1]);
+        unsigned e=(key[1]+'A'!=q.last[0])+(key[0]+'A'!=q.last[1])+(key[4]+'A'!=q.last[2]);
+        distance[d][e]+=matched;
+        distance[d+1][e]+=m-matched;
     }
 
     void join(Marginal const& part) {
         mass+=part.mass;
-        notMan+=part.notMan;
-        hasNot+=part.hasNot;
-        endsMan+=part.endsMan;
+        for (unsigned i=0;i<4;++i) for (unsigned j=0;j<4;++j) distance[i][j]+=part.distance[i][j];
         for (unsigned i=0;i<8;++i) for (unsigned j=0;j<26;++j) scores[i][j]+=part.scores[i][j];
         for (unsigned i=0;i<26;++i) for (unsigned j=0;j<26;++j) am[i][j]+=part.am[i][j];
     }

@@ -22,9 +22,14 @@ int main(int argc,char** argv) {
             std::cout<<spec.code<<'\t'<<spec.error<<'\t'<<kind<<'\t'<<data<<'\t'<<weight<<'\n';
         };
         report("cipher","Z13",row.mass);
-        report("phrase","NOT",row.hasNot/row.mass);
-        report("phrase","MAN",row.endsMan/row.mass);
-        report("phrase","NOT_MAN",row.notMan/row.mass);
+        double first=0,last=0;
+        for (unsigned d=0;d<=3;++d) {
+            first+=row.distance[0][d];
+            last+=row.distance[d][0];
+        }
+        report("phrase","NOT",first/row.mass);
+        report("phrase","MAN",last/row.mass);
+        report("phrase","NOT_MAN",row.distance[0][0]/row.mass);
         for (unsigned i=0;i<8;++i) {
             auto total=std::accumulate(row.scores[i].begin(),row.scores[i].end(),0.);
             if (std::abs(total/row.mass-1)>1e-9) throw std::runtime_error("Marginal sum mismatch");
