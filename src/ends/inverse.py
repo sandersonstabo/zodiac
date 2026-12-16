@@ -15,7 +15,9 @@ def turned(word):
 def aligned(signs, columns, size):
     for rotation in range(size):
         for subset in combinations(signs, 4):
-            yield {(columns[signs[c]] + rotation) % size: c for c in subset}
+            assignment = {(columns[signs[c]] + rotation) % size: c for c in subset}
+            if len(assignment) == len(subset):
+                yield assignment
 
 
 def completions(reference, given, fillings):
