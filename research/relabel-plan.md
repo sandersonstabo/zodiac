@@ -1,0 +1,9 @@
+# Does the long text select the short phrase?
+
+The six language scores, both error limits and Z13 are fixed after seeing [the competition](results/turns/competition.tsv). Use all 5,577,676 distinct 13-letter phrases within two discrepancies of a substitution key, with NOT and MAN as whole words in the intended reading. For each arrangement of the long signs recompute the best skip cost over all matching keys and placements of both unit words. Use at most four skips. A reading either fits or fails, independently of how many keys work. Use the original books and writer models in both adjacent and prompted forms for scoring.
+
+* Exhaust all 120 ways to assign the five shared signs A E M [ z to their five observed Z32 positions. This includes the actual assignment. Preserve the complete repeat pattern, the short text, the positions of the shared signs and their identity as a set.
+* Keep the long repeat pattern and put the five shared signs at random distinct long singleton positions. Use 1024 draws.
+* Shuffle all 32 cells of the long text. Use 1024 draws. Singletons that do not occur in the short text are interchangeable. Use the same shuffles for all language models.
+
+Report the number of controls admitting IAMNOTONLYMAN, choosing it first and giving it at least the observed share of mass. Also report how often *any* winner has at least that share and how often four models agree. Record the same metrics for a winner with both at least the actual raw score and at least the actual share. Compare total allowed mass, with and without that one reading, and counts. If no text is eligible count zero wins and zero mass. Treat the models as correlated. A large share can result from a very small total. Selections that led to these anchors, allowances and language models make these diagnostics exploratory. None of the three nulls is a distribution of genuine Zodiac letters.
