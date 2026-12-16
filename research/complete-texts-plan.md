@@ -1,0 +1,9 @@
+# Can complete Z13 separate the full Z32 spellings?
+
+Keep the complete set of 118 spellings classified in [Lean](../src/Zodiac/Whole/Classification.lean) and the [two-unit plan](whole-terms-plan.md). Ignore the proposed C link, which excludes every one of them by theorem. Read all thirteen signs of X with the canonical transcription. Free the three private signs N, 0 and K. Hold the five common signs fixed by Y. Take every assignment to the three private signs, with the same deterministic substitution for both texts. Keep X with eight distinct letters as a nested comparison. Retain the other optional links individually and in combination.
+
+Measure three rotation assumptions, without constraining historical inventory sizes. Compare Y alone, [the first occurrence of each X sign](floating-plan.md) with eight distinct letters, and complete X with Y with independent starting places and a common order. Count how many different plaintext letters violate an order. A letter violating both messages counts once. Check how much of any loss is driven by letters necessarily repeated elsewhere. Test both exact and relaxed cycles.
+
+Use the [earlier vocabulary controls](attestation.md) with exactly the same single-edit allowance and token-length limits. Count surviving readings and pairs independently. Include diagnostics on likely broken word boundaries and multiple matches. Print no suspect identification or physical prediction. Treat the letters at an endpoint inserted before or after a complete phrase as extra characters, without presuming they are meaningful.
+
+If the constraints prove weak or mutually hostile, retain this as a falsifiable baseline. Look for an independent test using evidence from outside the candidate generation. Avoid further spelling adjustments selected on the winning text.
