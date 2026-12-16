@@ -499,6 +499,8 @@ example : Zodiac.Ends.Connection := Zodiac.Ends.connection
 example : Zodiac.Ends.Five := Zodiac.Ends.fiveExact
 example : Zodiac.Ends.CountFive := Zodiac.Ends.countFive
 
+example : Zodiac.Ends.Moves := Zodiac.Ends.moves
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
