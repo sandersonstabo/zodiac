@@ -65,7 +65,8 @@ theorem complete {q' : SizeProfile} (hp : between pad p) (hq : between pad q) (h
     (little : ∀ a, p a ≤ q a) (little' : ∀ a, p a ≤ q' a)
     (b : basic pad extend (signs.map k)) (agree : shares extend k l)
     (pl : pack l r p) (ql : pack l r q) (ql' : pack l r q') :
-    ∃ u, witness u extend (z13.map k) ∧ fits u q ∧ fits u q' := by
+    ∃ u, witness u extend (z13.map k) ∧ fits u q ∧ fits u q' ∧
+      (∀ s ∈ "C9O".toList, u s = l s) := by
   have pre : basic pad extend (signs.map l) := agree.1.symm ▸ b
   obtain ⟨f,same,filled⟩ := reserve hp (startsRoom hp pre agree.2) pl
   let t := merge l f r
@@ -98,6 +99,7 @@ theorem complete {q' : SizeProfile} (hp : between pad p) (hq : between pad q) (h
     rw [show t c = f c from ite_eq_right h]
     exact filled.1.1 (List.mem_map.mpr ⟨c,mem,rfl⟩)
   exact ⟨t,⟨typed,distinct,makesRun overlap,old⟩,
-    keep filled ql hq.2 little distinct,keep filled ql' hq'.2 little' distinct⟩
+    keep filled ql hq.2 little distinct,keep filled ql' hq'.2 little' distinct,
+    fun s hs => ite_eq_left (pl.2.2.1 _ ((show "C9O".toList ⊆ "C9OA".toList by decide +kernel) hs))⟩
 
 end Zodiac.Window

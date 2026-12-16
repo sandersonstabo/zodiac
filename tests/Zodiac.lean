@@ -522,6 +522,11 @@ example : Zodiac.Runs.TightSizes := Zodiac.Runs.tightSizes
 example : Zodiac.Runs.RobustThree := Zodiac.Runs.robustThree
 example : Zodiac.Runs.RobustCounts := Zodiac.Runs.robustCounts
 
+example : Zodiac.Window.Limit := Zodiac.Window.limit
+example : Zodiac.Window.Pairs := Zodiac.Window.pairs
+example : Zodiac.Window.Extension := Zodiac.Window.extension
+example : Zodiac.Window.Variable := Zodiac.Window.variableKey
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
