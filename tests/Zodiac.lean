@@ -616,6 +616,10 @@ example : Zodiac.Conjunction.Criterion := Zodiac.Conjunction.criterion
 example : Zodiac.Conjunction.Totals := Zodiac.Conjunction.totals
 example : Zodiac.Conjunction.Separation := Zodiac.Conjunction.separation
 
+example : Zodiac.Ambiguity.All := Zodiac.Ambiguity.allCases
+example : Zodiac.Ambiguity.Distribution := Zodiac.Ambiguity.distribution
+example : Zodiac.Ambiguity.Exhaustion := Zodiac.Ambiguity.exhaustion
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

@@ -320,3 +320,5 @@ import Zodiac.Grammar.Classification
 import Zodiac.Forward.Classification
 
 import Zodiac.Conjunction.Totals
+
+import Zodiac.Ambiguity.Distribution
