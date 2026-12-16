@@ -213,3 +213,5 @@ import Zodiac.Emission.Product
 import Zodiac.Marginal.Coverage
 
 import Zodiac.Emission.Schedule
+
+import Zodiac.Marginal.Reduction
