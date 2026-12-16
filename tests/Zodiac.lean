@@ -437,6 +437,11 @@ example : Zodiac.Marginal.Tensor.Factorization := Zodiac.Marginal.Tensor.factori
 example : Zodiac.Marginal.Tensor.ExactProduct := Zodiac.Marginal.Tensor.exactProduct
 example : Zodiac.Marginal.Tensor.Bound := Zodiac.Marginal.Tensor.bound
 
+example : Zodiac.Marginal.Recovery.Average := Zodiac.Marginal.Recovery.average
+example : Zodiac.Marginal.Recovery.Formula := Zodiac.Marginal.Recovery.formula
+example : Zodiac.Marginal.Recovery.Displacement := Zodiac.Marginal.Recovery.displacement
+example : Zodiac.Marginal.Recovery.Excess := Zodiac.Marginal.Recovery.excess
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

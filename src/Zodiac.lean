@@ -231,3 +231,5 @@ import Zodiac.Marginal.Extension
 import Zodiac.Marginal.Bundles
 
 import Zodiac.Marginal.Product
+
+import Zodiac.Marginal.Scores
