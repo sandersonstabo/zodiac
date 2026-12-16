@@ -1,0 +1,9 @@
+# Are the two O positions distinctive?
+
+After the two-position result for a [copied sign](transferred-errors.md), use the [same 84 reversal sets](transfer-controls.md) as controls. The new statistic is the set of **original printed signs** for which a correction is possible. The historical pattern permitted two printed positions but only one sign. This test follows that discovery.
+
+Hold the signs and vocabulary fixed, including the article and number conventions. For each set of flags repeat all 561 pairs of omissions on Y and use its own projection onto the first 13 positions of X. Include unchanged Y as its own outcome, and count insertion and adjacent exchange separately from substitution and deletion. Screen with the rotation condition on Y alone, then add printed X, projected X and both X orders. Count a phrase once per template when assessing uniqueness. Count corrected signs and sites by mapping any changed position back to the printed Y, even when the word order changes. Distinguish a solution without an edit, a deletion or substitution on a single named sign, a swap or insertion, and a set of solutions confined to one sign. Report controls restricted to changes using only signs previously observed. Break out the one-turn subset for the same reason as in the main experiment.
+
+Count how many templates isolate O or isolate any one pair, how often each individual position can be repaired, and how often the observed four phrases recur. Include the actual order in every denominator. Compare the three primary placements with the full sensitivity search. No correction to X, location or identity inference is part of this experiment.
+
+Independently check against the prior Python enumeration on the observed flags, including all unfiltered counts. Check reduced examples exhaustively before relying on grouping of positions or key choices. Seek a structural proof for results that appear to depend on omitted sites or flags.
