@@ -219,6 +219,12 @@ example : Zodiac.Panel.Separated := Zodiac.Panel.separated
 example : Zodiac.Panel.Count := Zodiac.Panel.count
 example : Zodiac.Panel.CoreCount := Zodiac.Panel.coreCount
 
+example : Zodiac.Repairs.Interval := Zodiac.Repairs.interval
+example : Zodiac.Repairs.Saturated := Zodiac.Repairs.saturated
+example : Zodiac.Repairs.Sharp := Zodiac.Repairs.sharp
+example : Zodiac.Repairs.Circle := Zodiac.Repairs.circle
+example : Zodiac.Repairs.Example := Zodiac.Repairs.examplePhrase
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

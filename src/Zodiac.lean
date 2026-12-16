@@ -121,3 +121,5 @@ import Zodiac.Choices.Essential
 import Zodiac.Bounds.Composition
 
 import Zodiac.Panel.Total
+
+import Zodiac.Repairs.Extremes
