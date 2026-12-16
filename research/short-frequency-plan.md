@@ -1,0 +1,8 @@
+# Is the E effect just letter frequency?
+
+The [site comparison](short-sites.md) found a large difference between counting possible texts and weighting whole word sequences. A single frequent letter can occupy three places in Z13. A null model that ignores word order can help separate that effect from the effect of spelling.
+
+1. Use independent letters at the thirteen plaintext positions. Count a reading once under the same shared cycle rules. Its weight is the product of letter frequencies at all positions, including repeats. Extract the frequencies directly from the token counts of each existing vocabulary, weighting a token by its count times its length. Use the whole, literally spelled writer mixture as the primary comparison. For the spelling comparison include all one-letter alternatives via the same 325-to-one ratio as before.
+2. As sensitivity checks use one frequency factor per distinct sign, the 390 interpretable Z408 letters and the 340 Z340 letters with one added count for each capital. Include the uniform alphabet as a numerical check. All short readings, even nonsensical ones, belong in the comparison.
+3. For substitution and deletion compare the mass on which E is the single available site among the readings newly admitted by that type of change. Separate the contribution of the circle. Also report the fractions that permit exact spelling and that can be rescued. Check the calculation by counting the short sign partitions independently and by comparing all uniform class sizes to the site experiment.
+4. These controls use no new evidence. They test an explanation for the observed language-model effect. They cannot determine whether either unit word was intended.
