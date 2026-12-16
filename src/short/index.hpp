@@ -15,6 +15,24 @@ struct Stats {
     bool operator==(Stats const&) const = default;
 };
 
+struct Arrangement {
+    static constexpr std::string_view original = "AENz0K0M0[NAM";
+    std::string signs;
+    std::array<unsigned,13> cells{};
+
+    explicit Arrangement(std::string_view order = original) : signs(order) {
+        if (!std::ranges::is_permutation(signs,original))
+            throw std::invalid_argument("Expected the Z13 signs in a reading order");
+        for (unsigned i = 0; i < cells.size(); ++i) cells[i] = original.find(signs[i]);
+    }
+
+    Mask apply(Mask const& source) const {
+        Mask result;
+        for (unsigned i = 0; i < cells.size(); ++i) result[i] = source[cells[i]];
+        return result;
+    }
+};
+
 struct Tile {
     Index const& forms;
     unsigned start, end;
@@ -26,8 +44,9 @@ struct Tile {
     unsigned open = 0;
     std::vector<uint32_t> offsets, members;
 
-    Tile(Index const& word, unsigned i, unsigned j) : forms(word), start(i), end(j) {
-        constexpr std::string_view signs = "AENz0K0M0[NAM";
+    Tile(Index const& word, unsigned i, unsigned j, Arrangement const& order) :
+        forms(word), start(i), end(j) {
+        auto const& signs = order.signs;
         if (i>=j || j>13 || forms.size() >= spacing::absent/2) throw std::invalid_argument("Unexpected word span");
         for (unsigned u = i; u < j; ++u) {
             if (auto p = repeated.find(signs[u]); p != repeated.npos) {
@@ -140,19 +159,19 @@ struct Lexicon {
     std::vector<Tile> entries;
     std::array<size_t,locations> clipped{}, whole{};
 
-    explicit Lexicon(Corpus const& corpus) {
+    explicit Lexicon(Corpus const& corpus, Arrangement const& order = Arrangement{}) {
         entries.reserve(2*locations);
         for (unsigned j = 1; j <= 13; ++j) for (unsigned i = 0; i < j; ++i) {
             auto part = spacing::part(i,j,13);
             auto ix = slot(i,j);
             whole[ix] = entries.size();
-            entries.emplace_back(corpus.index(Part::Word,j-i),i,j);
+            entries.emplace_back(corpus.index(Part::Word,j-i),i,j,order);
             if (part == Part::Word) {
                 clipped[ix] = whole[ix];
                 continue;
             }
             clipped[ix] = entries.size();
-            entries.emplace_back(corpus.index(part,j-i),i,j);
+            entries.emplace_back(corpus.index(part,j-i),i,j,order);
         }
     }
 
