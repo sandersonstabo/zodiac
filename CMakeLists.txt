@@ -9,8 +9,10 @@ add_executable(frequencies src/infill/frequencies.cpp)
 find_package(OpenMP)
 
 add_executable(masked_order src/ends/randomization.cpp)
+add_executable(column_scores src/ends/columns.cpp)
 if(OpenMP_CXX_FOUND)
     target_link_libraries(masked_order PRIVATE OpenMP::OpenMP_CXX)
+    target_link_libraries(column_scores PRIVATE OpenMP::OpenMP_CXX)
 endif()
 
 find_library(GMP_LIBRARY gmp REQUIRED)
@@ -26,6 +28,7 @@ option(NATIVE "Enable SIMD instructions supported on this machine" ON)
 
 if(NATIVE AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(masked_order PRIVATE -march=native)
+    target_compile_options(column_scores PRIVATE -march=native)
 endif()
 
 if(BUILD_TESTING)
