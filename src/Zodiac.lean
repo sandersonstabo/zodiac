@@ -165,3 +165,5 @@ import Zodiac.Free.Count
 import Zodiac.Pruning.Feasible
 
 import Zodiac.Competition.Coverage
+
+import Zodiac.Numbers.Proof

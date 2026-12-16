@@ -319,6 +319,10 @@ example : Zodiac.Competition.Scanned := Zodiac.Competition.scanned
 example : Zodiac.Competition.Coverage := Zodiac.Competition.coverage
 example : Zodiac.Competition.Census := Zodiac.Competition.census
 
+example : Zodiac.Numbers.First := Zodiac.Numbers.first
+example : Zodiac.Numbers.Second := Zodiac.Numbers.second
+example : Zodiac.Numbers.Minimum := Zodiac.Numbers.minimum
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]
