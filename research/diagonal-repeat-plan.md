@@ -1,0 +1,7 @@
+# Four hits in one condition
+
+The initial table has exactly one nonempty cell when the short pool consists of historical and mechanical strings and the long pool consists of full phrases. The short order is unchanged. On the two-row grid, move down one and right 14 modulo 17. All four hits use one submitted short string and one shared signature. That condition was found by search. None of the three specific short readings or the NOT and MAN anchor test matches a long phrase exactly in any order tested.
+
+Retain the old pool definitions. Count exact pairs, keeping the short and long pools distinct. Repeat with the hook and crosshair fixed and the three shared capitals assigned to distinct capital singletons, with the five shared sites permuted, and with just the three capital sites permuted. Include the actual case in each set. For each reassignment record the largest hit count in any one route and pool combination and the total over distinct choices, allowing all previously tested diagonal arrangements. Compare the maximum with four and count how often one signature carries four pairs by itself. Count separately the best score in the selected native route. Use a variant that selects from the submitted strings alone, because the four examples share a source in that list. Also report the same search among generated strings alone.
+
+This is a calibration of search flexibility. Earlier key and grammar tests remain potential sources of selection bias. No real name will be reported as evidence of identity.
