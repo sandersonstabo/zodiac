@@ -1,0 +1,9 @@
+# How easily can a single error change the grammar result?
+
+The [exact grammar](grammar-plan.md) has one placement with AND or PLUS and a fixed start for INCH or INCHES throughout the joint model. The [formal result](../src/Zodiac/Grammar/Statements.lean) makes no allowance for errors. Check whether the fixed start and the order persist.
+
+Keep the same 138 phrases for each unit and the same cipher assumptions. Try each possible replacement, adjacent unequal-letter swap, missing letter, or extra letter in either complete unspaced term. Include the boundary between a quantity and its unit. Treat the displaced letters as the literal reading and retain the original phrase separately. Keep both number phrases wholly inside Y. Count distinct interpretations including the intended wording, the site and the actual letters. Deduplicate the identical result of an insertion or deletion next to equal letters within a term. Ranking never silently corrects X or Y.
+
+1. With the other term exact and all other slots open, enumerate every resulting disjoint placement. Look for instances with an intact INCH at a different position. For the order test compare the starts of the entire terms. Distinguish cases where the I itself changed.
+2. For AND and PLUS, require a contiguous expression. Put the same single edit anywhere inside one of the two terms or inside the joining word. Also check a swap across either of the two joins. When one event spans two possible segmentations, keep the analyses distinct. Report the counts for all four inventory and width choices.
+3. Hold on to explicit solutions of the constraints that overturn any absolute statement about position or order. Check the strongest such examples in Lean against the literal input. For language comparisons expose both the exact and intended texts. Treat a candidate with many compatible readings or text that falls apart outside the supplied words as weak evidence.
