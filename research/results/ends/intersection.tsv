@@ -1,0 +1,7 @@
+x	y	earlier	later	positions	full	shared	full_distance	shared_distance
+z408	z340	MAEz	EMzA	2,39,49,150	zEAM	zMEA	3	3
+z408	z13	MAEz	AEzM	1,2,4,8	zEAM	zMEA	3	5
+z408	z32	MAEz	AMEz	9,10,27,29	zEAM	zMEA	5	5
+z340	z13	EMzA	AEzM	1,2,4,8	AEzM	AEzM	0	0
+z340	z32	EMzA	AMEz	9,10,27,29	AEzM	AEzM	2	2
+z13	z32	AEzM	AMEz	9,10,27,29	AMEz	MAzE	0	2

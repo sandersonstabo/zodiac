@@ -1,0 +1,17 @@
+set	rule	distance	assignments	first_near	second_exact	both_exact	as_close	sum_at_most
+all	shared	2	40320	1120	336	16	120	136
+all	full	1	40320	336	336	5	17	26
+all	either	1	40320				75	78
+all	either	2	40320				144	176
+special	shared	2	120	5	12	0	3	3
+special	full	1	120	4	20	0	2	3
+special	either	1	120				3	3
+special	either	2	120				5	5
+counts	shared	2	144	8	4	0	1	1
+counts	full	1	144	4	3	0	1	1
+counts	either	1	144				1	1
+counts	either	2	144				2	2
+both	shared	2	12	1	1	0	1	1
+both	full	1	12	1	2	0	1	1
+both	either	1	12				1	1
+both	either	2	12				1	1
