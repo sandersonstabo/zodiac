@@ -415,6 +415,11 @@ example : Zodiac.Marginal.DegreeLimit := Zodiac.Marginal.degreeLimit
 example : Zodiac.Marginal.CoefficientRule := Zodiac.Marginal.coefficientRule
 example : Zodiac.Marginal.UniformAverage := Zodiac.Marginal.uniformAverage
 
+example : Zodiac.Emission.SingleLikelihood := Zodiac.Emission.singleLikelihood
+example : Zodiac.Emission.Reweighting := Zodiac.Emission.reweighting
+example : Zodiac.Emission.Switch := Zodiac.Emission.switch
+example : Zodiac.Emission.Scaling := Zodiac.Emission.scaling
+
 run_cmd do
   let env ← getEnv
   let allowed := #[``propext, ``Quot.sound, ``Classical.choice]

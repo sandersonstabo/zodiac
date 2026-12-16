@@ -221,3 +221,5 @@ import Zodiac.Marginal.Cue
 import Zodiac.Marginal.AnchorRepair
 
 import Zodiac.Marginal.Quadrature
+
+import Zodiac.Emission.Posterior
