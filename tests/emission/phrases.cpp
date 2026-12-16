@@ -129,7 +129,18 @@ void boundaryCounts() {
     assert(std::abs(counts.probability(starts,2,1,true)-q)<1e-12);
 }
 
+void shiftedBoundaries() {
+    std::istringstream data("id x y canonical\nabc 8193 4294967297 8589934593\nxyz 8193 96 32\n");
+    auto pairs=Breaks::parse(data,true);
+    assert(pairs.at("abc").canonical==2*pairs.at("abc").y-1);
+    assert(pairs.at("xyz").y==3*pairs.at("xyz").canonical);
+    std::istringstream plain("id x y\nabc 8193 96\n");
+    auto entry=Breaks::parse(plain,false).at("abc");
+    assert(entry.canonical==entry.y);
+}
+
 int main() {
+    shiftedBoundaries();
     std::mt19937 rng(17837);
     boundaryCounts();
     for (int span=1;span<=5;++span) for (bool omit:{false,true}) segmented(rng,span,omit);

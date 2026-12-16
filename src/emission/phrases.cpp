@@ -7,12 +7,13 @@
 #include <sstream>
 
 namespace emission::phrases {
-std::string solve(Group const& group,Reading a,Reading b,unsigned k,bool literal) {
+std::string solve(Group const& group,Reading a,Reading original,Reading restored,unsigned k,bool literal) {
     std::ostringstream res;
     res<<std::setprecision(13);
     std::vector<std::pair<Score,size_t>> priority;
     for (bool normalize:{false,true}) {
         if (normalize && literal) break;
+        auto const& b=normalize?restored:original;
         Best best(k);
         priority.clear();
         auto len=(normalize?group.cases[0].canonical:group.cases[0].longText).size();
@@ -30,7 +31,7 @@ std::string solve(Group const& group,Reading a,Reading b,unsigned k,bool literal
         if (best.top.empty()) throw std::logic_error("No reading");
         unsigned rank=0;
         for (auto const& p:best.top) {
-            double sx=p.xscore/scale,sy=p.yscore/scale,actual=b.score(p.y)/scale;
+            double sx=p.xscore/scale,sy=p.yscore/scale,actual=original.score(p.y)/scale;
             res<<group.id<<'\t'<<(normalize?"normalized":"literal")<<'\t'<<++rank
                <<'\t'<<p.x<<'\t'<<p.y<<'\t'<<p.canonical<<'\t'<<sx<<'\t'<<actual<<'\t'<<sy
                <<'\t'<<p.total/(scale*len)<<'\t'<<best.nodes<<'\t'<<best.leaves<<'\n';
@@ -49,11 +50,12 @@ void main_run(char** v,bool literal,bool split) {
     std::unique_ptr<Bounds> a,b;
     std::unique_ptr<Breaks> marks;
     if (split) {
-        marks=std::make_unique<Breaks>(v[1],v[3],v[8],v[5]);
+        marks=std::make_unique<Breaks>(v[1],v[3],v[8],v[5],!literal);
         if (marks->masks.size()!=all.size()) throw std::invalid_argument("Boundary group count");
         for (auto const& q:all) {
             marks->model(q.id,true).each(q.cases[0].shortText,[](auto&,View,bool){});
             marks->model(q.id,false).each(q.cases[0].longText,[](auto&,View,bool){});
+            if (!literal) marks->model(q.id,false,true).each(q.cases[0].canonical,[](auto&,View,bool){});
         }
     } else if (after) {
         Training train(v[1],v[3]);
@@ -65,8 +67,8 @@ void main_run(char** v,bool literal,bool split) {
     #pragma omp parallel for schedule(dynamic,1)
     for (unsigned i=0;i<all.size();++i) {
         auto const& q=all[i];
-        answer[i]=marks?solve(q,marks->model(q.id,true),marks->model(q.id,false),k,literal)
-            :solve(q,*a,b?*b:*a,k,literal);
+        answer[i]=marks?solve(q,marks->model(q.id,true),marks->model(q.id,false),marks->model(q.id,false,true),k,literal)
+            :solve(q,*a,b?*b:*a,b?*b:*a,k,literal);
         #pragma omp critical
         if (++done%100==0 || all.size()<100) std::cerr<<all[i].id<<' '<<done<<" / "<<all.size()<<'\n';
     }
@@ -76,7 +78,9 @@ void main_run(char** v,bool literal,bool split) {
 }
 
 int main(int argc,char** argv) {
-    if (argc!=7 && ((argc!=8 && argc!=9) || std::string_view(argv[7])!="literal"))
-        throw std::invalid_argument("Expected inputs cases corpus span condition keep [literal [boundaries]]");
-    emission::phrases::main_run(argv,argc>=8,argc==9);
+    bool literal=(argc==8 || argc==9) && std::string_view(argv[7])=="literal";
+    bool paired=argc==9 && std::string_view(argv[7])=="both";
+    if (argc!=7 && !literal && !paired)
+        throw std::invalid_argument("Expected inputs cases corpus span condition keep [literal [boundaries] | both boundaries]");
+    emission::phrases::main_run(argv,literal,argc==9);
 }

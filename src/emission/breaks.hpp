@@ -5,6 +5,7 @@
 
 #include <map>
 #include <memory>
+#include <sstream>
 
 namespace emission::phrases {
 struct Endings {
@@ -51,21 +52,33 @@ struct Endings {
 
 struct Breaks {
     struct Entry {
-        std::uint64_t x,y;
+        std::uint64_t x,y,canonical;
     };
     std::map<Text,Entry> masks;
     Entry omitted{};
     std::unique_ptr<Bounds> continuous,start,after,stop,whole;
 
-    Breaks(language::Path const& source,Text const& corpus,language::Path const& path,Text const& mode) {
-        std::ifstream file(path);
+    static std::map<Text,Entry> parse(std::istream& file,bool paired) {
         Text id,line;
-        Entry item{};
+        std::map<Text,Entry> values;
         std::getline(file,line);
-        while (file>>id>>item.x>>item.y) {
-            if (!masks.emplace(id,item).second) throw std::invalid_argument("Repeated boundary row");
+        while (std::getline(file,line)) {
+            std::istringstream row(line);
+            Entry item{};
+            if (!(row>>id>>item.x>>item.y) || (paired && !(row>>item.canonical)))
+                throw std::invalid_argument("Incomplete boundary row");
+            if (!paired) item.canonical=item.y;
+            row>>std::ws;
+            if (!row.eof()) throw std::invalid_argument("Unexpected boundary field");
+            if (!values.emplace(id,item).second) throw std::invalid_argument("Repeated boundary row");
         }
-        if (!file.eof() || masks.empty()) throw std::invalid_argument("Invalid boundary table");
+        if (!file.eof() || values.empty()) throw std::invalid_argument("Invalid boundary table");
+        return values;
+    }
+
+    Breaks(language::Path const& source,Text const& corpus,language::Path const& path,Text const& mode,bool paired=false) {
+        std::ifstream file(path);
+        masks=parse(file,paired);
         if (mode=="omitX") omitted.x=31;
         else if (mode=="omitY") omitted.y=std::uint64_t(31)<<25;
         else if (mode!="start" && mode!="edges" && mode!="cue") throw std::invalid_argument("Unexpected boundary type");
@@ -96,9 +109,9 @@ struct Breaks {
         }
     }
 
-    Reading model(Text const& id,bool x) const {
+    Reading model(Text const& id,bool x,bool normalize=false) const {
         auto m=masks.at(id);
-        auto bits=x?m.x:m.y;
+        auto bits=x?m.x:(normalize?m.canonical:m.y);
         if (x && after && !(bits&1)) throw std::invalid_argument("Unknown X opening");
         Reading result(*continuous,x && after?*after:*start,stop.get(),whole.get(),bits);
         result.omit=x?omitted.x:omitted.y;
