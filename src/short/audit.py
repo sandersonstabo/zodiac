@@ -134,14 +134,38 @@ def verify(model, row, marks):
     return (*region, row["boundary"], row["model"]), int(row["readings"])
 
 
+def verify_optimum(model, previous, row, marks):
+    for k in ("domain", "radians", "inches", "boundary", "model"):
+        if previous[k] != row[k]:
+            raise ValueError("Wrong optimum domain")
+    region = row["domain"], int(row["radians"]), int(row["inches"])
+    target = row["reading"]
+    if not legal(target, region, marks):
+        raise ValueError(("Ineligible optimum", target, region))
+    a, b = model.mass(target, row["boundary"] == "clipped")
+    score = a*325+b if row["model"] == "spelling" else a
+    floor = int(row["floor"])
+    if score != int(row["maximum"]) or int(previous["chosen"]) != floor or not floor <= score <= int(previous["total"]):
+        raise ValueError("Incorrect optimum score")
+    higher = int(row["better"])
+    peak = int(row["top_ties"])
+    ties = int(row["at_floor"])
+    if peak < 1 or ties < 1 or (peak > higher if score > floor else (higher or ties != peak)):
+        raise ValueError("Inconsistent ranks")
+
+
 def audit(options):
     marks = dict(layouts())
     expected = {(*p, b, m): n for p, n in sizes() for b in ["clipped", "whole"] for m in ["literal", "spelling"]}
     for name, words in vocabularies(options.inputs, options.terms):
         model = Model(words)
-        checks = [verify(model, row, marks) for row in table(options.results/(name+".tsv"))]
+        results = list(table(options.results/(name+".tsv")))
+        checks = [verify(model, row, marks) for row in results]
         if len(checks) != len(expected) or dict(checks) != expected:
             raise ValueError("Coverage mismatch")
+        if options.optima:
+            for original, entry in zip(results, table(options.optima/(name+"-best.tsv")), strict=True):
+                verify_optimum(model, original, entry, marks)
         print(name, len(checks), "verified", flush=True)
         del model
 
@@ -151,4 +175,5 @@ if __name__ == "__main__":
     parser.add_argument("inputs", type=Path)
     parser.add_argument("terms", type=Path)
     parser.add_argument("results", type=Path)
+    parser.add_argument("--optima", type=Path)
     audit(parser.parse_args())
