@@ -2,6 +2,7 @@
 #include <cassert>
 #include <map>
 #include <random>
+#include <sstream>
 
 using namespace attestation;
 using Terms = std::map<std::string,Prices>;
@@ -45,6 +46,17 @@ void check(Dictionary const& lexicon, Terms const& words, std::string const& x) 
         if (result.allowed()) {
             assert(result.edits == edits);
             auto y = a.split(result);
+            std::istringstream parts(y);
+            std::string word, joined;
+            double actual = 0;
+            size_t small = 0;
+            while (parts >> word) {
+                actual += words.at(word)[k];
+                if (!joined.empty()) joined += ' ';
+                joined += word;
+                small += word.size() <= 2;
+            }
+            assert(y == joined && actual == cost && small <= size_t(budget));
             std::erase(y,' ');
             assert(cost == direct(words,y,k,budget));
         }
@@ -57,6 +69,13 @@ int main() {
                 {"CCB",{2,infinity,3}},{"BCBAC",{1,9,5}},{"ABBAC",{2,5,7}}};
     Dictionary lexicon;
     for (auto& [w,p] : words) lexicon.add(w,p);
+    Terms crossed{{"COB",{1,1,1}},{"ABC",{1,1,1}}};
+    Dictionary both;
+    for (auto& [w,p] : crossed) both.add(w,p);
+    Analysis swap(both,"COABBC");
+    assert(swap.split(swap.best(0,true)) == "COB ABC");
+    Analysis before(both,"COABBCABC");
+    assert(before.split(before.best(2,false)) == "COB ABC ABC");
     for (auto s : {"ABACBB","ACBBCB","ABACCB","ABBCAB","ABABA","CBABACB","BABBCACB","C","BBCBABAB"})
         check(lexicon,words,s);
     std::mt19937 rng(65537);

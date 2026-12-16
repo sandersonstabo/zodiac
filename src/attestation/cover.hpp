@@ -160,7 +160,7 @@ public:
             auto const& t = paths[i][r.state];
             if (!t.first || t.source >= i) throw std::logic_error("Unreachable break");
             if (!s.empty()) s.insert(0," ");
-            if (t.second) s.insert(0,dict.word(t.second).value+" ");
+            if (t.second) s.insert(0," "+dict.word(t.second).value);
             s.insert(0,dict.word(t.first).value);
             r.state = t.prior;
             i = t.source;
