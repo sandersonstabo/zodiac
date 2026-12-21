@@ -25,11 +25,11 @@ def normalized(p, se, fit):
     return posterior, hypot(se, posterior * float(fit["se"])) / total
 
 
-def shortlist(build, folder, label):
+def leaders(path):
     selections = {}
     cumulative = 0.0
     mass = 0.0
-    for j, r in enumerate(read(build / "leaders" / f"{label}.tsv"), 1):
+    for j, r in enumerate(read(path), 1):
         text = r["text"]
         if int(r["rank"]) != j or text in selections:
             raise ValueError("Duplicate text or missing rank")
@@ -43,6 +43,11 @@ def shortlist(build, folder, label):
         check_mass(cumulative, float(r["cumulative"]))
     if len(selections) != 32768:
         raise ValueError("Incomplete short selection")
+    return selections, cumulative, mass
+
+
+def shortlist(build, folder, label):
+    selections, cumulative, mass = leaders(build / "leaders" / f"{label}.tsv")
     gap = max(
         abs(mass / float(profile["8/8"]["mass"]) - 1) for profile in sparse(folder, *label.split("-")).values()
     )
