@@ -12,7 +12,7 @@ from ranking import read
 from templates import final, panels
 from transfer import primary
 
-actions = "same drop replace insert swap".split()
+actions = ["same", "drop", "replace", "insert", "swap"]
 focus = (
     "SEVENTYTWOINCHESPLUSEIGHTRADIANS",
     "SEVENTYFOURINCHESANDEIGHTRADIANS",
