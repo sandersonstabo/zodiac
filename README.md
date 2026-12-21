@@ -1,20 +1,6 @@
-# Zodiac Cipher Research Archive
+# Zodiac Ciphers
 
-A formal mathematical and computational investigation into the four Zodiac Killer cryptograms (Z408, Z340, Z13, and Z32), combining **Lean 4** proofs with **C++20** and **Python** search and control experiments.
-
-**Bottom line:** Neither Z13 nor Z32 is solved here, and this repository makes no claim about plaintext intent, authorship, or physical locations. It is left public as a reproducible archive of verified theorems, negative results, controls, and open threads for anyone who wants to continue the work.
-
----
-
-## Status at a glance
-
-- **Lean 4 (`v4.37.0`):** 949 `.lean` files across 104 modules under [`src/Zodiac/`](src/Zodiac/), with kernel-checked proofs audited to use only standard axioms (`propext`, `Quot.sound`, `Classical.choice`). See [`research/proofs.md`](research/proofs.md).
-- **Research notes:** 130 pre-registered/working plans (`research/*-plan.md`) and 119 result notes (`research/*.md`), backed by TSV outputs in [`research/results/`](research/results/).
-- **Code:** C++20 (CMake, OpenMP, AVX-512 with scalar fallback) and Python scripts under [`src/`](src/), with tests under [`tests/`](tests/).
-
----
-
-## What progress has been made
+Since OpenAI has introduced cryptanalysis safeguards that flag eagerly, this work can not continue and will be archived. The following has been done:
 
 ### 1. Corpus, shared keys, and rotation model
 - **Transcriptions and keys:** Normalized raw grids and solved readings for Z408 and Z340, plus the Z340 reading route and documented spelling hypotheses. See [`data/sources.md`](data/sources.md).
